@@ -1,0 +1,134 @@
+{
+  "word": "道",
+  "initial_passage_ids": [
+    "LY01.02",
+    "LY01.05",
+    "LY01.12",
+    "LY01.14"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.02",
+        "LY01.05",
+        "LY01.12",
+        "LY01.14"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "道",
+      "excluded_ids": [
+        "LY01.02",
+        "LY01.05",
+        "LY01.12",
+        "LY01.14"
+      ],
+      "candidate_count": 30,
+      "result_ids": [
+        "LY02.03",
+        "LY04.05",
+        "LY04.08",
+        "LY04.09",
+        "LY04.15",
+        "LY04.20",
+        "LY05.06",
+        "LY05.20",
+        "LY08.13",
+        "LY09.26",
+        "LY11.19",
+        "LY12.23",
+        "LY13.25",
+        "LY14.04",
+        "LY14.20",
+        "LY14.30",
+        "LY14.38",
+        "LY15.06",
+        "LY15.24",
+        "LY15.28",
+        "LY15.39",
+        "LY15.41",
+        "LY16.02",
+        "LY16.05",
+        "LY16.11",
+        "LY17.14",
+        "LY18.02",
+        "LY19.02",
+        "LY19.04",
+        "LY19.22"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY04.08",
+        "LY04.09",
+        "LY04.15",
+        "LY05.06"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "道",
+      "sense_count": 4
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "01_step0_request.json",
+      "response_file": "01_step0_response.json",
+      "seen_passage_ids": [
+        "LY01.02",
+        "LY01.05",
+        "LY01.12",
+        "LY01.14"
+      ],
+      "selected_next_ids": [
+        "LY04.08",
+        "LY04.09",
+        "LY04.15",
+        "LY05.06"
+      ],
+      "decision_reason_zh": "当前证据已支持“道”作为根本原则、治理准则和道德实践的含义，需进一步核查是否还有其他语境下的含义。",
+      "prompt_tokens": 2209,
+      "generated_tokens": 254,
+      "duration_ns": 76349223417
+    },
+    {
+      "step": 1,
+      "request_file": "01_step1_request.json",
+      "response_file": "01_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.02",
+        "LY01.05",
+        "LY01.12",
+        "LY01.14",
+        "LY04.08",
+        "LY04.09",
+        "LY04.15",
+        "LY05.06"
+      ],
+      "selected_next_ids": [],
+      "decision_reason_zh": "本轮已完成所有可追溯的义项，无需进一步补查。",
+      "prompt_tokens": 1540,
+      "generated_tokens": 288,
+      "duration_ns": 67412282792
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY01.02",
+    "LY01.05",
+    "LY01.12",
+    "LY01.14",
+    "LY04.08",
+    "LY04.09",
+    "LY04.15",
+    "LY05.06"
+  ],
+  "final_sense_count": 4
+}

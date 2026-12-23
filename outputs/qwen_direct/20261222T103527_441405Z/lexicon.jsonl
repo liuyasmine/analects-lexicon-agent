@@ -1,0 +1,1 @@
+{"word": "信", "senses": [{"definition_zh": "诚信，诚实守信", "definition_en": "honesty, integrity", "sense_id": "S1"}, {"definition_zh": "信用，信任", "definition_en": "credit, trust", "sense_id": "S2"}], "scope": "Analects", "method": "direct", "model": "qwen3:8b", "run_id": "20261222T103527_441405Z", "review_status": "unreviewed", "evidence_passage_ids": []}

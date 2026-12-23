@@ -1,0 +1,51 @@
+{
+  "method": "agent",
+  "prompt_version": "agent_v1",
+  "run_id": "20261223T005014_994057Z",
+  "words": [
+    "信"
+  ],
+  "model_info": {
+    "name": "qwen3:8b",
+    "model": "qwen3:8b",
+    "modified_at": "2026-12-22T11:34:36.394561182+01:00",
+    "size": 5225388164,
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "ollama_version": {
+    "version": "0.40.25"
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  },
+  "think": false,
+  "initial_k": 4,
+  "max_full_passages": 8,
+  "max_revisions": 1,
+  "retrieval_source": "data/splits/discovery.jsonl",
+  "retrieval_source_sha256": "24e0f6fa0dfc352294fe697d923de92fe0076d5092dd0723fe522c2935ee1181",
+  "scope": "Analects",
+  "review_status": "unreviewed",
+  "note": "Only discovery is read. Candidate snippets are extra visible context beyond the eight full pairs."
+}

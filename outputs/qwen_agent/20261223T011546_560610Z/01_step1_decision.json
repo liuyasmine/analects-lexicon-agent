@@ -1,0 +1,26 @@
+{
+  "word": "信",
+  "senses": [
+    {
+      "definition_zh": "真诚、诚实",
+      "definition_en": "sincerity, honesty",
+      "evidence_passage_ids": [
+        "LY01.04",
+        "LY01.05",
+        "LY01.07"
+      ]
+    },
+    {
+      "definition_zh": "信守承诺、履行约定",
+      "definition_en": "keeping promises, fulfilling agreements",
+      "evidence_passage_ids": [
+        "LY01.13"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY02.22",
+    "LY12.07"
+  ],
+  "decision_reason_zh": "需要进一步核查“信”在“人而無信、不知其可也”和“民信之矣”中的具体含义，以确认是否涉及承诺履行或更广泛的诚信概念。"
+}

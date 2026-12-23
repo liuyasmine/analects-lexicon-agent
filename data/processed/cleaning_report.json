@@ -1,0 +1,130 @@
+{
+  "source_sha256": "e92780d776ce096aac09e8416a70e1d421d3074de9e35c852c0565b456e42d30",
+  "books": 20,
+  "chapter_pairs": 499,
+  "chapter_counts": [
+    16,
+    24,
+    26,
+    26,
+    27,
+    28,
+    37,
+    21,
+    30,
+    18,
+    25,
+    24,
+    30,
+    47,
+    41,
+    14,
+    26,
+    11,
+    25,
+    3
+  ],
+  "chapter_label_repairs": [
+    {
+      "book": 2,
+      "language": "en",
+      "chapter": 18,
+      "original_label": "XVII",
+      "repaired_number": 18,
+      "reason": "Roman-number typo; sequence checked against Gutenberg 3330 during audit"
+    },
+    {
+      "book": 3,
+      "language": "zh",
+      "before": "【一節】王孫賈問曰",
+      "after": "【十三章】【一節】王孫賈問曰",
+      "reason": "missing_or_duplicated_chapter_label; wording unchanged"
+    },
+    {
+      "book": 3,
+      "language": "en",
+      "chapter": 18,
+      "original_label": "XVII",
+      "repaired_number": 18,
+      "reason": "Roman-number typo; sequence checked against Gutenberg 3330 during audit"
+    },
+    {
+      "book": 3,
+      "language": "en",
+      "chapter": 23,
+      "original_label": "XXXII",
+      "repaired_number": 23,
+      "reason": "Roman-number typo; sequence checked against Gutenberg 3330 during audit"
+    },
+    {
+      "book": 4,
+      "language": "zh",
+      "before": "【第八章】子曰、士志於道",
+      "after": "【第九章】子曰、士志於道",
+      "reason": "missing_or_duplicated_chapter_label; wording unchanged"
+    },
+    {
+      "book": 5,
+      "language": "zh",
+      "before": "顏淵季路侍。",
+      "after": "【廿五章】顏淵季路侍。",
+      "reason": "missing_or_duplicated_chapter_label; wording unchanged"
+    },
+    {
+      "book": 7,
+      "language": "zh",
+      "before": "子曰、仁遠乎哉",
+      "after": "【廿九章】子曰、仁遠乎哉",
+      "reason": "missing_or_duplicated_chapter_label; wording unchanged"
+    },
+    {
+      "book": 8,
+      "language": "zh",
+      "before": "子曰、如有周公之才之美",
+      "after": "【十一章】子曰、如有周公之才之美",
+      "reason": "missing_or_duplicated_chapter_label; wording unchanged"
+    },
+    {
+      "book": 9,
+      "language": "en",
+      "chapter": 23,
+      "original_label": "XXV",
+      "repaired_number": 23,
+      "reason": "Roman-number typo; sequence checked against Gutenberg 3330 during audit"
+    },
+    {
+      "book": 12,
+      "language": "zh",
+      "before": "李康子患盜、問於孔子",
+      "after": "【十八章】李康子患盜、問於孔子",
+      "reason": "missing_or_duplicated_chapter_label; wording unchanged"
+    },
+    {
+      "book": 13,
+      "language": "zh",
+      "before": "子曰、善人為邦百年",
+      "after": "【十一章】子曰、善人為邦百年",
+      "reason": "missing_or_duplicated_chapter_label; wording unchanged"
+    },
+    {
+      "book": 14,
+      "language": "en",
+      "chapter": 47,
+      "original_label": "XLVI",
+      "repaired_number": 47,
+      "reason": "Roman-number typo; sequence checked against Gutenberg 3330 during audit"
+    }
+  ],
+  "processing": [
+    "Removed Gutenberg front/back matter, book headings and standalone digitizer locators such as [17.1].",
+    "Reassembled Chinese line wraps without spaces; English wraps with spaces.",
+    "Separated language streams and matched chapters within each book.",
+    "Kept section markers, original wording, punctuation and rare-character descriptions."
+  ],
+  "limits": [
+    "Chapter-level alignment only; not sentence or word alignment.",
+    "Not a modernized/corrected Chinese edition and not manually verified gold data.",
+    "Digitizer character descriptions and other textual errors still require review.",
+    "Text normalization for retrieval must be added separately, preserving originals."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-23T01:12:13.135934Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"道\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"根本、本源，指道德或伦理的根本原则。\",\n      \"definition_en\": \"The fundamental principle or root of morality and ethics.\",\n      \"evidence_passage_ids\": [\"LY01.02\"]\n    },\n    {\n      \"definition_zh\": \"治理国家或社会的准则与方法。\",\n      \"definition_en\": \"The principles and methods for governing a state or society.\",\n      \"evidence_passage_ids\": [\"LY01.05\"]\n    },\n    {\n      \"definition_zh\": \"道德、真理或理想的目标。\",\n      \"definition_en\": \"The moral, true, or ideal goal.\",\n      \"evidence_passage_ids\": [\"LY04.09\"]\n    },\n    {\n      \"definition_zh\": \"真理或正道，指符合天理与人伦的正确原则。\",\n      \"definition_en\": \"The truth or the right way, referring to principles that conform to natural law and human morality.\",\n      \"evidence_passage_ids\": [\"LY04.08\"]\n    }\n  ],\n  \"next_passage_ids\": [],\n  \"decision_reason_zh\": \"本轮已完成所有可追溯的义项，无需进一步补查。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 66069347666,
+  "load_duration": 1664125,
+  "prompt_eval_count": 1631,
+  "prompt_eval_cached_count": 319,
+  "prompt_eval_duration": 23167860000,
+  "eval_count": 274,
+  "eval_duration": 42742504000
+}

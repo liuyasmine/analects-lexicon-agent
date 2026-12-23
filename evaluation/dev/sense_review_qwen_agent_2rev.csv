@@ -1,0 +1,7 @@
+﻿method,word,run_id,sense_id,definition_zh,definition_en,evidence_passage_ids,sense_correct_0_1,sense_error_type,reviewer_notes
+qwen_agent_2rev,道,20261223T010908_022924Z,S1,根本、本源，指道德或伦理的根本原则。,The fundamental principle or root of morality and ethics.,LY01.02,,,
+qwen_agent_2rev,道,20261223T010908_022924Z,S2,治理国家或社会的准则与方法。,The principles and methods for governing a state or society.,LY01.05,,,
+qwen_agent_2rev,道,20261223T010908_022924Z,S3,道德、真理或理想的目标。,"The moral, true, or ideal goal.",LY04.09,,,
+qwen_agent_2rev,道,20261223T010908_022924Z,S4,真理或正道，指符合天理与人伦的正确原则。,"The truth or the right way, referring to principles that conform to natural law and human morality.",LY04.08,,,
+qwen_agent_2rev,信,20261223T011546_560610Z,S1,真诚、诚实,"sincerity, honesty",LY01.04 | LY01.05 | LY01.07,,,
+qwen_agent_2rev,信,20261223T011546_560610Z,S2,信守承诺、履行约定,"keeping promises, fulfilling agreements",LY01.13,,,

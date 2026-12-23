@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-22T10:35:44.722522Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"信\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"诚信，诚实守信\",\n      \"definition_en\": \"honesty, integrity\"\n    },\n    {\n      \"definition_zh\": \"信用，信任\",\n      \"definition_en\": \"credit, trust\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 17278994000,
+  "load_duration": 5594492250,
+  "prompt_eval_count": 266,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 3412778000,
+  "eval_count": 72,
+  "eval_duration": 8254716000
+}

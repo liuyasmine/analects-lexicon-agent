@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“信”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：{\"senses\": [{\"definition_zh\": \"真诚、诚实\", \"definition_en\": \"sincerity, honesty\", \"evidence_passage_ids\": [\"LY01.04\", \"LY01.05\", \"LY01.07\"]}, {\"definition_zh\": \"信守承诺、履行约定\", \"definition_en\": \"keeping promises, fulfilling agreements\", \"evidence_passage_ids\": [\"LY01.13\"]}]}\n你可以从候选预览中选择 0 到 2 个新的 passage_id 进一步核查。优先选看起来可能增加、区分或推翻现有义项的不同语境。如果当前证据已经足够，也可以选择空数组并停止。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY01.04] 古文：曾子曰、吾日三省吾身、為人謀、而不忠乎、與朋友交、而不信乎、傳不習乎。\n英译：The philosopher Tsang said, 'I daily examine myself on three points:-- whether, in transacting business for others, I may have been not faithful;-- whether, in intercourse with friends, I may have been not sincere;-- whether I may have not mastered and practised the instructions of my teacher.'\n\n[LY01.05] 古文：子曰、道千乘之國、敬事而信、節用而愛人、使民以時。\n英译：The Master said, To rule a country of a thousand chariots, there must be reverent attention to business, and sincerity; economy in expenditure, and love for men; and the employment of the people at the proper seasons.'\n\n[LY01.07] 古文：子夏曰、賢賢易色、事父母、能竭其力、事君、能致其身、與朋友交、言而有信、雖曰未學、吾必謂之學矣。\n英译：Tsze-hsia said, 'If a man withdraws his mind from the love of beauty, and applies it as sincerely to the love of the virtuous; if, in serving his parents, he can exert his utmost strength; if, in serving his prince, he can devote his life; if, in his intercourse with his friends, his words are sincere:-- although men say that he has not learned, I will certainly say that he has.'\n\n[LY01.13] 古文：有子曰、信近於義、言可復也、恭近於禮、遠恥辱也、因不失其親、亦可宗也。\n英译：The philosopher Yu said, 'When agreements are made according to what is right, what is spoken can be made good. When respect is shown according to what is proper, one keeps far from shame and disgrace. When the parties upon whom a man leans are proper persons to be intimate with, he can make them his guides and masters.'\n\n[LY02.22] 古文：子曰、人而無信、不知其可也、大車無輗、小車無軏、其何以行之哉。\n英译：The Master said, 'I do not know how a man without truthfulness is to get on. How can a large carriage be made to go without the cross-bar for yoking the oxen to, or a small carriage without the arrangement for yoking the horses?'\n\n[LY12.07] 古文：【一節】子貢問政。子曰足食、足兵、民信之矣。【二節】子貢曰、必不得已而去、於斯三者何先。曰、去兵。子貢曰、必不得已而去、於斯二者何先。曰、去食、自古皆有死、民無信不立。\n英译：1. Tsze-kung asked about government. The Master said, 'The requisites of government are that there be sufficiency of food, sufficiency of military equipment, and the confidence of the people in their ruler.' 2. Tsze-kung said, 'If it cannot be helped, and one of these must be dispensed with, which of the three should be foregone first?' 'The military equipment,' said the Master. 3. Tsze-kung again asked, 'If it cannot be helped, and one of the remaining two must be dispensed with, which of them should be foregone?' The Master answered, 'Part with the food. From of old, death has been the lot of all men; but if the people have no faith in their rulers, there is no standing for the state.'\n\n可选的发现集候选预览（仅供决定下一次查看什么）：\n[LY07.01] 子曰、述而不作、信而好古、竊比於我老彭。\n[LY08.13] 【一節】子曰、篤信好學、守死善道。【二節】危邦不入、亂邦不居、\n[LY12.10] 【一節】子張問崇德、辨惑。子曰、主忠信、徒義、崇德也。【二節】愛之欲其生、惡之欲其\n[LY12.11] 君君、臣臣、父父、子子。【三節】公曰、善哉、信如君不君、臣不臣、父不父、子不子、雖有粟、吾\n[LY14.15] 曰、臧武仲、以防求為後於魯、雖曰不要君、吾不信也。\n[LY14.33] 子曰、不逆詐、不億不信、抑亦先覺者、是賢乎。\n[LY15.17] 子曰、君子義以為質、禮以行之、孫以出之、信以成之、君子哉。\n[LY17.08] 仁不好學、其蔽也愚、好智不好學、其蔽也蕩、好信不好學、其蔽也賊、好直不好學、其蔽也絞、好勇\n[LY19.02] 子張曰、執德不弘、信道不篤、焉能為有、焉能為亡。\n[LY19.10] 子夏曰、君子信而後勞其民、未信、則以為厲己也、信而後諫、未\n[LY20.01] 八節】所重民、食、喪、祭。【九節】寬則得眾、信、則民任焉、敏、則有功、公則說。"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  }
+}

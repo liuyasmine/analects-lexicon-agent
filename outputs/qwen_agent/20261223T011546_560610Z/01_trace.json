@@ -1,0 +1,158 @@
+{
+  "word": "信",
+  "initial_passage_ids": [
+    "LY01.04",
+    "LY01.05",
+    "LY01.07",
+    "LY01.13"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.04",
+        "LY01.05",
+        "LY01.07",
+        "LY01.13"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "信",
+      "excluded_ids": [
+        "LY01.04",
+        "LY01.05",
+        "LY01.07",
+        "LY01.13"
+      ],
+      "candidate_count": 13,
+      "result_ids": [
+        "LY02.22",
+        "LY07.01",
+        "LY08.13",
+        "LY12.07",
+        "LY12.10",
+        "LY12.11",
+        "LY14.15",
+        "LY14.33",
+        "LY15.17",
+        "LY17.08",
+        "LY19.02",
+        "LY19.10",
+        "LY20.01"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY02.22",
+        "LY12.07"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "信",
+      "excluded_ids": [
+        "LY01.04",
+        "LY01.05",
+        "LY01.07",
+        "LY01.13",
+        "LY02.22",
+        "LY12.07"
+      ],
+      "candidate_count": 11,
+      "result_ids": [
+        "LY07.01",
+        "LY08.13",
+        "LY12.10",
+        "LY12.11",
+        "LY14.15",
+        "LY14.33",
+        "LY15.17",
+        "LY17.08",
+        "LY19.02",
+        "LY19.10",
+        "LY20.01"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "信",
+      "sense_count": 2
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "01_step0_request.json",
+      "response_file": "01_step0_response.json",
+      "seen_passage_ids": [
+        "LY01.04",
+        "LY01.05",
+        "LY01.07",
+        "LY01.13"
+      ],
+      "requested_next_ids": [
+        "LY02.22",
+        "LY12.07",
+        "LY12.10",
+        "LY15.17",
+        "LY17.08",
+        "LY19.02",
+        "LY19.10",
+        "LY20.01"
+      ],
+      "selected_next_ids": [
+        "LY02.22",
+        "LY12.07"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 2,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "当前证据已支持“信”的两个主要义项，但需进一步核查是否还有其他含义或语境需要补充。",
+      "prompt_tokens": 1481,
+      "generated_tokens": 229,
+      "duration_ns": 36229825375
+    },
+    {
+      "step": 1,
+      "request_file": "01_step1_request.json",
+      "response_file": "01_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.04",
+        "LY01.05",
+        "LY01.07",
+        "LY01.13",
+        "LY02.22",
+        "LY12.07"
+      ],
+      "requested_next_ids": [
+        "LY02.22",
+        "LY12.07"
+      ],
+      "selected_next_ids": [],
+      "ignored_next_ids": [
+        "LY02.22",
+        "LY12.07"
+      ],
+      "search_budget": 2,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "需要进一步核查“信”在“人而無信、不知其可也”和“民信之矣”中的具体含义，以确认是否涉及承诺履行或更广泛的诚信概念。",
+      "prompt_tokens": 1846,
+      "generated_tokens": 196,
+      "duration_ns": 32099568542
+    }
+  ],
+  "stop_reason": "no_novel_passage_requested",
+  "final_seen_passage_ids": [
+    "LY01.04",
+    "LY01.05",
+    "LY01.07",
+    "LY01.13",
+    "LY02.22",
+    "LY12.07"
+  ],
+  "final_sense_count": 2
+}

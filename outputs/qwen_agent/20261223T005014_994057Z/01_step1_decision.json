@@ -1,0 +1,37 @@
+{
+  "word": "信",
+  "senses": [
+    {
+      "definition_zh": "真诚、诚实",
+      "definition_en": "sincerity, honesty",
+      "evidence_passage_ids": [
+        "LY01.04",
+        "LY01.05",
+        "LY01.07"
+      ]
+    },
+    {
+      "definition_zh": "信守承诺、履行约定",
+      "definition_en": "keeping promises, fulfilling agreements",
+      "evidence_passage_ids": [
+        "LY01.13"
+      ]
+    },
+    {
+      "definition_zh": "信任、民众对统治者的信赖",
+      "definition_en": "trust, confidence of the people in their ruler",
+      "evidence_passage_ids": [
+        "LY12.07"
+      ]
+    },
+    {
+      "definition_zh": "以诚信为本、完成事务",
+      "definition_en": "to complete matters with sincerity",
+      "evidence_passage_ids": [
+        "LY15.17"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已完成所有可追溯的义项，无需进一步补查。"
+}

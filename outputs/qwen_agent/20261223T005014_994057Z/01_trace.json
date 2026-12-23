@@ -1,0 +1,130 @@
+{
+  "word": "信",
+  "initial_passage_ids": [
+    "LY01.04",
+    "LY01.05",
+    "LY01.07",
+    "LY01.13"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.04",
+        "LY01.05",
+        "LY01.07",
+        "LY01.13"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "信",
+      "excluded_ids": [
+        "LY01.04",
+        "LY01.05",
+        "LY01.07",
+        "LY01.13"
+      ],
+      "candidate_count": 13,
+      "result_ids": [
+        "LY02.22",
+        "LY07.01",
+        "LY08.13",
+        "LY12.07",
+        "LY12.10",
+        "LY12.11",
+        "LY14.15",
+        "LY14.33",
+        "LY15.17",
+        "LY17.08",
+        "LY19.02",
+        "LY19.10",
+        "LY20.01"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY02.22",
+        "LY12.07",
+        "LY12.10",
+        "LY15.17"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "信",
+      "sense_count": 4
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "01_step0_request.json",
+      "response_file": "01_step0_response.json",
+      "seen_passage_ids": [
+        "LY01.04",
+        "LY01.05",
+        "LY01.07",
+        "LY01.13"
+      ],
+      "requested_next_ids": [
+        "LY02.22",
+        "LY12.07",
+        "LY12.10",
+        "LY15.17",
+        "LY17.08",
+        "LY19.02",
+        "LY19.10",
+        "LY20.01"
+      ],
+      "selected_next_ids": [
+        "LY02.22",
+        "LY12.07",
+        "LY12.10",
+        "LY15.17"
+      ],
+      "search_budget": 4,
+      "decision_reason_zh": "当前证据已支持“信”的两个主要义项，但需进一步核查是否还有其他含义或语境需要补充。",
+      "prompt_tokens": 1481,
+      "generated_tokens": 229,
+      "duration_ns": 34656159458
+    },
+    {
+      "step": 1,
+      "request_file": "01_step1_request.json",
+      "response_file": "01_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.04",
+        "LY01.05",
+        "LY01.07",
+        "LY01.13",
+        "LY02.22",
+        "LY12.07",
+        "LY12.10",
+        "LY15.17"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "search_budget": 0,
+      "decision_reason_zh": "本轮已完成所有可追溯的义项，无需进一步补查。",
+      "prompt_tokens": 1638,
+      "generated_tokens": 252,
+      "duration_ns": 61477283625
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY01.04",
+    "LY01.05",
+    "LY01.07",
+    "LY01.13",
+    "LY02.22",
+    "LY12.07",
+    "LY12.10",
+    "LY15.17"
+  ],
+  "final_sense_count": 4
+}

@@ -1,0 +1,47 @@
+{
+  "word": "信",
+  "candidate_count": 17,
+  "rule": "Exact character match in discovery zh; passage_id ascending; first 8 chapters",
+  "selected_passages": [
+    {
+      "passage_id": "LY01.04",
+      "zh": "曾子曰、吾日三省吾身、為人謀、而不忠乎、與朋友交、而不信乎、傳不習乎。",
+      "en": "The philosopher Tsang said, 'I daily examine myself on three points:-- whether, in transacting business for others, I may have been not faithful;-- whether, in intercourse with friends, I may have been not sincere;-- whether I may have not mastered and practised the instructions of my teacher.'"
+    },
+    {
+      "passage_id": "LY01.05",
+      "zh": "子曰、道千乘之國、敬事而信、節用而愛人、使民以時。",
+      "en": "The Master said, To rule a country of a thousand chariots, there must be reverent attention to business, and sincerity; economy in expenditure, and love for men; and the employment of the people at the proper seasons.'"
+    },
+    {
+      "passage_id": "LY01.07",
+      "zh": "子夏曰、賢賢易色、事父母、能竭其力、事君、能致其身、與朋友交、言而有信、雖曰未學、吾必謂之學矣。",
+      "en": "Tsze-hsia said, 'If a man withdraws his mind from the love of beauty, and applies it as sincerely to the love of the virtuous; if, in serving his parents, he can exert his utmost strength; if, in serving his prince, he can devote his life; if, in his intercourse with his friends, his words are sincere:-- although men say that he has not learned, I will certainly say that he has.'"
+    },
+    {
+      "passage_id": "LY01.13",
+      "zh": "有子曰、信近於義、言可復也、恭近於禮、遠恥辱也、因不失其親、亦可宗也。",
+      "en": "The philosopher Yu said, 'When agreements are made according to what is right, what is spoken can be made good. When respect is shown according to what is proper, one keeps far from shame and disgrace. When the parties upon whom a man leans are proper persons to be intimate with, he can make them his guides and masters.'"
+    },
+    {
+      "passage_id": "LY02.22",
+      "zh": "子曰、人而無信、不知其可也、大車無輗、小車無軏、其何以行之哉。",
+      "en": "The Master said, 'I do not know how a man without truthfulness is to get on. How can a large carriage be made to go without the cross-bar for yoking the oxen to, or a small carriage without the arrangement for yoking the horses?'"
+    },
+    {
+      "passage_id": "LY07.01",
+      "zh": "子曰、述而不作、信而好古、竊比於我老彭。",
+      "en": "The Master said, 'A transmitter and not a maker, believing in and loving the ancients, I venture to compare myself with our old P'ang.'"
+    },
+    {
+      "passage_id": "LY08.13",
+      "zh": "【一節】子曰、篤信好學、守死善道。【二節】危邦不入、亂邦不居、天下有道則見、無道則隱。【三節】邦有道、貧且賤焉、恥也、邦無道、富且貴焉、恥也。",
+      "en": "1. The Master said, 'With sincere faith he unites the love of learning; holding firm to death, he is perfecting the excellence of his course. 2. 'Such an one will not enter a tottering State, nor dwell in a disorganized one. When right principles of government prevail in the kingdom, he will show himself; when they are prostrated, he will keep concealed. 3. 'When a country is well-governed, poverty and a mean condition are things to be ashamed of. When a country is ill- governed, riches and honour are things to be ashamed of.'"
+    },
+    {
+      "passage_id": "LY12.07",
+      "zh": "【一節】子貢問政。子曰足食、足兵、民信之矣。【二節】子貢曰、必不得已而去、於斯三者何先。曰、去兵。子貢曰、必不得已而去、於斯二者何先。曰、去食、自古皆有死、民無信不立。",
+      "en": "1. Tsze-kung asked about government. The Master said, 'The requisites of government are that there be sufficiency of food, sufficiency of military equipment, and the confidence of the people in their ruler.' 2. Tsze-kung said, 'If it cannot be helped, and one of these must be dispensed with, which of the three should be foregone first?' 'The military equipment,' said the Master. 3. Tsze-kung again asked, 'If it cannot be helped, and one of the remaining two must be dispensed with, which of them should be foregone?' The Master answered, 'Part with the food. From of old, death has been the lot of all men; but if the people have no faith in their rulers, there is no standing for the state.'"
+    }
+  ]
+}

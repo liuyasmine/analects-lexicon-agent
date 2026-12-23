@@ -1,0 +1,32 @@
+{
+  "word": "信",
+  "senses": [
+    {
+      "definition_zh": "真诚、诚实",
+      "definition_en": "sincerity, honesty",
+      "evidence_passage_ids": [
+        "LY01.04",
+        "LY01.05",
+        "LY01.07"
+      ]
+    },
+    {
+      "definition_zh": "信守承诺、履行约定",
+      "definition_en": "keeping promises, fulfilling agreements",
+      "evidence_passage_ids": [
+        "LY01.13"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY02.22",
+    "LY12.07",
+    "LY12.10",
+    "LY15.17",
+    "LY17.08",
+    "LY19.02",
+    "LY19.10",
+    "LY20.01"
+  ],
+  "decision_reason_zh": "当前证据已支持“信”的两个主要义项，但需进一步核查是否还有其他含义或语境需要补充。"
+}

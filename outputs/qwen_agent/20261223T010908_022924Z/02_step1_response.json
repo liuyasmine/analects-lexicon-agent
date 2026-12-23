@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-23T01:14:03.846342Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"信\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"真诚、诚实\",\n      \"definition_en\": \"sincerity, honesty\",\n      \"evidence_passage_ids\": [\"LY01.04\", \"LY01.05\", \"LY01.07\"]\n    },\n    {\n      \"definition_zh\": \"信守承诺、履行约定\",\n      \"definition_en\": \"keeping promises, fulfilling agreements\",\n      \"evidence_passage_ids\": [\"LY01.13\"]\n    }\n  ],\n  \"next_passage_ids\": [\"LY02.22\", \"LY12.07\"],\n  \"decision_reason_zh\": \"需要进一步核查“信”在“人而無信、不知其可也”和“民信之矣”中的具体含义，以确认是否涉及承诺履行或更广泛的诚信概念。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 51495213291,
+  "load_duration": 1467333,
+  "prompt_eval_count": 1846,
+  "prompt_eval_cached_count": 182,
+  "prompt_eval_duration": 24814514000,
+  "eval_count": 196,
+  "eval_duration": 26599335000
+}

@@ -1,0 +1,9 @@
+﻿method,word,run_id,sense_id,definition_zh,definition_en,evidence_passage_ids,sense_correct_0_1,sense_error_type,reviewer_notes
+qwen_agent_1rev,道,20261223T004449_358192Z,S1,根本、本源，指道德或伦理的根本原则。,The fundamental principle or root of morality and ethics.,LY01.02,,,
+qwen_agent_1rev,道,20261223T004449_358192Z,S2,治理国家或社会的准则与方法。,The principles and methods for governing a state or society.,LY01.05,,,
+qwen_agent_1rev,道,20261223T004449_358192Z,S3,道德、伦理的实践与规范。,The practice and norms of morality and ethics.,LY01.12,,,
+qwen_agent_1rev,道,20261223T004449_358192Z,S4,真理、正道，指追求和实现道德与理想的途径。,"Truth or the right way, referring to the pursuit and realization of moral and ideal principles.",LY04.08 | LY04.09 | LY04.15,,,
+qwen_agent_1rev,信,20261223T005014_994057Z,S1,真诚、诚实,"sincerity, honesty",LY01.04 | LY01.05 | LY01.07,,,
+qwen_agent_1rev,信,20261223T005014_994057Z,S2,信守承诺、履行约定,"keeping promises, fulfilling agreements",LY01.13,,,
+qwen_agent_1rev,信,20261223T005014_994057Z,S3,信任、民众对统治者的信赖,"trust, confidence of the people in their ruler",LY12.07,,,
+qwen_agent_1rev,信,20261223T005014_994057Z,S4,以诚信为本、完成事务,to complete matters with sincerity,LY15.17,,,

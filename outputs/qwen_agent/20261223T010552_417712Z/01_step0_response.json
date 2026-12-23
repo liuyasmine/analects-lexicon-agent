@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-23T01:07:15.859395Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"道\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"根本、本源，指道德或伦理的根本原则。\",\n      \"definition_en\": \"The fundamental principle or root of morality and ethics.\",\n      \"evidence_passage_ids\": [\"LY01.02\"]\n    },\n    {\n      \"definition_zh\": \"治理国家或社会的准则与方法。\",\n      \"definition_en\": \"The principles and methods for governing a state or society.\",\n      \"evidence_passage_ids\": [\"LY01.05\"]\n    },\n    {\n      \"definition_zh\": \"道德、真理或理想的目标。\",\n      \"definition_en\": \"The moral, true, or ideal goal.\",\n      \"evidence_passage_ids\": [\"LY04.08\"]\n    }\n  ],\n  \"next_passage_ids\": [\"LY04.05\", \"LY04.09\", \"LY04.15\"],\n  \"decision_reason_zh\": \"当前证据已支持三种主要义项，需进一步核查是否还有其他含义或区分现有义项。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 83439211292,
+  "load_duration": 5590893667,
+  "prompt_eval_count": 2209,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 37486151000,
+  "eval_count": 237,
+  "eval_duration": 40328521000
+}

@@ -1,0 +1,32 @@
+{
+  "word": "道",
+  "senses": [
+    {
+      "definition_zh": "根本、本源，指道德或伦理的根本原则。",
+      "definition_en": "The fundamental principle or root of morality and ethics.",
+      "evidence_passage_ids": [
+        "LY01.02"
+      ]
+    },
+    {
+      "definition_zh": "治理国家或社会的准则与方法。",
+      "definition_en": "The principles and methods for governing a state or society.",
+      "evidence_passage_ids": [
+        "LY01.05"
+      ]
+    },
+    {
+      "definition_zh": "道德、真理或理想的目标。",
+      "definition_en": "The moral, true, or ideal goal.",
+      "evidence_passage_ids": [
+        "LY04.08"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY04.05",
+    "LY04.09",
+    "LY04.15"
+  ],
+  "decision_reason_zh": "当前证据已支持三种主要义项，需进一步核查是否还有其他含义或区分现有义项。"
+}

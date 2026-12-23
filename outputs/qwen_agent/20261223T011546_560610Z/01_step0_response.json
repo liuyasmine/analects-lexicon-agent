@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-23T01:16:22.793411Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"信\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"真诚、诚实\",\n      \"definition_en\": \"sincerity, honesty\",\n      \"evidence_passage_ids\": [\"LY01.04\", \"LY01.05\", \"LY01.07\"]\n    },\n    {\n      \"definition_zh\": \"信守承诺、履行约定\",\n      \"definition_en\": \"keeping promises, fulfilling agreements\",\n      \"evidence_passage_ids\": [\"LY01.13\"]\n    }\n  ],\n  \"next_passage_ids\": [\"LY02.22\", \"LY12.07\", \"LY12.10\", \"LY15.17\", \"LY17.08\", \"LY19.02\", \"LY19.10\", \"LY20.01\"],\n  \"decision_reason_zh\": \"当前证据已支持“信”的两个主要义项，但需进一步核查是否还有其他含义或语境需要补充。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 36229825375,
+  "load_duration": 2361875,
+  "prompt_eval_count": 1481,
+  "prompt_eval_cached_count": 1480,
+  "prompt_eval_duration": 74976000,
+  "eval_count": 229,
+  "eval_duration": 35911195000
+}
