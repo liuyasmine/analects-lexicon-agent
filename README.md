@@ -2,8 +2,6 @@
 
 **Classical Chinese–English lexicon construction from *The Analects***
 
-The main BNU candidate table is generated locally from the supplied workbook. To recreate it, use the test preparation command below with a fresh output directory.
-
 ## Table of contents
 
 1. [Introduction](#introduction)
@@ -385,7 +383,7 @@ These destination names must be unused. `split_data.py` is the original split co
 
 ### 1. Establish the reference meanings
 
-Complete [reference_annotations.csv](evaluation/main_30_chars/test/reference_annotations.csv) without using generated dictionary definitions as the answer key. Enter `meaning_zh`, an appropriate `bnu_sense_id` if available, and `notes_zh` where needed. Consult the locally generated BNU candidates and retain the original occurrence IDs and source columns. Detailed instructions are in the [evaluation guide](evaluation/main_30_chars/test/README.md).
+Complete [reference_annotations.csv](evaluation/main_30_chars/test/reference_annotations.csv) without using generated dictionary definitions as the answer key. Enter `meaning_zh`, an appropriate `bnu_sense_id` if available, and `notes_zh` where needed. Consult [BNU candidates](evaluation/main_30_chars/test/bnu_candidate_senses.csv) and retain the original occurrence IDs and source columns. Detailed instructions are in the [evaluation guide](evaluation/main_30_chars/test/README.md).
 
 ### 2. Join each real lexicon to that reference
 
