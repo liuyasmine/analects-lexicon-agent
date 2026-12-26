@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:13:33.403323Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"居\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"居住，安身之处\",\n      \"definition_en\": \"to dwell, to reside\",\n      \"evidence_passage_ids\": [\"LY01.14\", \"LY03.26\", \"LY07.04\"]\n    },\n    {\n      \"definition_zh\": \"处于某种状态或位置\",\n      \"definition_en\": \"to be in a state or position\",\n      \"evidence_passage_ids\": [\"LY03.26\", \"LY07.04\"]\n    },\n    {\n      \"definition_zh\": \"安于某种生活或状态\",\n      \"definition_en\": \"to be content with a certain way of life or condition\",\n      \"evidence_passage_ids\": [\"LY07.04\"]\n    }\n  ],\n  \"next_passage_ids\": [\"LY09.13\", \"LY12.14\", \"LY14.03\", \"LY15.09\", \"LY17.21\"],\n  \"decision_reason_zh\": \"当前证据支持“居”有居住、处于某种状态、安于某种生活等含义，需进一步核查是否还有其他语境或含义。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 40311459167,
+  "load_duration": 22144417,
+  "prompt_eval_count": 1681,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 15188316000,
+  "eval_count": 273,
+  "eval_duration": 24787856000
+}

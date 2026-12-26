@@ -1,0 +1,38 @@
+{
+  "word": "多",
+  "senses": [
+    {
+      "definition_zh": "数量多，数量大",
+      "definition_en": "large in number or quantity",
+      "evidence_passage_ids": [
+        "LY04.12",
+        "LY08.05",
+        "LY09.06"
+      ]
+    },
+    {
+      "definition_zh": "丰富，多才多艺",
+      "definition_en": "rich in knowledge or skills",
+      "evidence_passage_ids": [
+        "LY08.05",
+        "LY09.06"
+      ]
+    },
+    {
+      "definition_zh": "多闻，广博地学习",
+      "definition_en": "to hear much and select the good",
+      "evidence_passage_ids": [
+        "LY07.27"
+      ]
+    },
+    {
+      "definition_zh": "多识，广泛认识事物",
+      "definition_en": "to have extensive knowledge of things",
+      "evidence_passage_ids": [
+        "LY17.09"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已完成所有可追溯的义项，无需进一步补查。"
+}

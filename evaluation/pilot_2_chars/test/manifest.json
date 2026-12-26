@@ -1,0 +1,26 @@
+{
+  "purpose": "Human review templates only; no automatic sense labels and no model access",
+  "target_words": [
+    "道",
+    "信"
+  ],
+  "occurrences_by_word": {
+    "道": 17,
+    "信": 8
+  },
+  "bnu_candidates_by_word": {
+    "道": 18,
+    "信": 14
+  },
+  "input_sha256": {
+    "test.jsonl": "d7060f5624e21fabf13e6f6ed81847630332570aff1619879db1016421671381",
+    "discovery.jsonl": "24e0f6fa0dfc352294fe697d923de92fe0076d5092dd0723fe522c2935ee1181",
+    "bnu_workbook.xlsx": "82e09ea138e4cb12187ea4c6c65b970d7eab23ce40f2c550b266b9bb99629c25",
+    "target_words_pilot_2.json": "9662aacac60c48c6c4162fc69549aa61bcc2a445d3c642d7879c505911f9094f"
+  },
+  "targets_file": "data/splits/target_words_pilot_2.json",
+  "naming_migration": {
+    "previous_target_sha256": "54eb98f861664578ad1995f6ffd44faa82eeaba809f1d19294c161363f649cdd",
+    "note": "Only experiment labels and paths changed. Target characters, order, split assignment, occurrence IDs and human CSV contents are unchanged."
+  }
+}

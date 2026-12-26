@@ -1,0 +1,116 @@
+{
+  "word": "多",
+  "initial_passage_ids": [
+    "LY04.12",
+    "LY07.27",
+    "LY08.05",
+    "LY09.06"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY04.12",
+        "LY07.27",
+        "LY08.05",
+        "LY09.06"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "多",
+      "excluded_ids": [
+        "LY04.12",
+        "LY07.27",
+        "LY08.05",
+        "LY09.06"
+      ],
+      "candidate_count": 4,
+      "result_ids": [
+        "LY16.04",
+        "LY16.05",
+        "LY17.09",
+        "LY19.24"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY16.04",
+        "LY16.05",
+        "LY17.09"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "多",
+      "sense_count": 4
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "28_step0_request.json",
+      "response_file": "28_step0_response.json",
+      "seen_passage_ids": [
+        "LY04.12",
+        "LY07.27",
+        "LY08.05",
+        "LY09.06"
+      ],
+      "requested_next_ids": [
+        "LY16.04",
+        "LY16.05",
+        "LY17.09"
+      ],
+      "selected_next_ids": [
+        "LY16.04",
+        "LY16.05",
+        "LY17.09"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "需要进一步核查是否还有其他含义或语境可能影响现有义项。",
+      "prompt_tokens": 1214,
+      "generated_tokens": 238,
+      "duration_ns": 32630839333
+    },
+    {
+      "step": 1,
+      "request_file": "28_step1_request.json",
+      "response_file": "28_step1_response.json",
+      "seen_passage_ids": [
+        "LY04.12",
+        "LY07.27",
+        "LY08.05",
+        "LY09.06",
+        "LY16.04",
+        "LY16.05",
+        "LY17.09"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "本轮已完成所有可追溯的义项，无需进一步补查。",
+      "prompt_tokens": 1625,
+      "generated_tokens": 260,
+      "duration_ns": 37220496417
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY04.12",
+    "LY07.27",
+    "LY08.05",
+    "LY09.06",
+    "LY16.04",
+    "LY16.05",
+    "LY17.09"
+  ],
+  "final_sense_count": 4
+}

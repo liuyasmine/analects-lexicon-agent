@@ -1,0 +1,113 @@
+{
+  "word": "使",
+  "initial_passage_ids": [
+    "LY01.05",
+    "LY02.20",
+    "LY03.21",
+    "LY04.06"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.05",
+        "LY02.20",
+        "LY03.21",
+        "LY04.06"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "使",
+      "excluded_ids": [
+        "LY01.05",
+        "LY02.20",
+        "LY03.21",
+        "LY04.06"
+      ],
+      "candidate_count": 11,
+      "result_ids": [
+        "LY05.07",
+        "LY06.03",
+        "LY07.31",
+        "LY10.03",
+        "LY11.24",
+        "LY11.25",
+        "LY12.02",
+        "LY12.22",
+        "LY13.25",
+        "LY14.26",
+        "LY14.44"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY14.44"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "使",
+      "sense_count": 5
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "16_step0_request.json",
+      "response_file": "16_step0_response.json",
+      "seen_passage_ids": [
+        "LY01.05",
+        "LY02.20",
+        "LY03.21",
+        "LY04.06"
+      ],
+      "requested_next_ids": [
+        "LY14.44"
+      ],
+      "selected_next_ids": [
+        "LY14.44"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "当前证据已覆盖“使”的主要含义，但需进一步核查“使”在政治或治理语境中的其他用法。",
+      "prompt_tokens": 1603,
+      "generated_tokens": 323,
+      "duration_ns": 38860814500
+    },
+    {
+      "step": 1,
+      "request_file": "16_step1_request.json",
+      "response_file": "16_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.05",
+        "LY02.20",
+        "LY03.21",
+        "LY04.06",
+        "LY14.44"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "本轮已完成所有相关义项的补查，无需继续。",
+      "prompt_tokens": 1366,
+      "generated_tokens": 365,
+      "duration_ns": 38159074250
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY01.05",
+    "LY02.20",
+    "LY03.21",
+    "LY04.06",
+    "LY14.44"
+  ],
+  "final_sense_count": 5
+}

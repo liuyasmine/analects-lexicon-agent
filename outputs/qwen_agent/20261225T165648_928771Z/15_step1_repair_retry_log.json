@@ -1,0 +1,102 @@
+{
+  "word": "過",
+  "initial_passage_ids": [
+    "LY04.07",
+    "LY05.06",
+    "LY05.26",
+    "LY07.16"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY04.07",
+        "LY05.06",
+        "LY05.26",
+        "LY07.16"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "過",
+      "excluded_ids": [
+        "LY04.07",
+        "LY05.06",
+        "LY05.26",
+        "LY07.16"
+      ],
+      "candidate_count": 14,
+      "result_ids": [
+        "LY07.30",
+        "LY09.09",
+        "LY10.04",
+        "LY11.15",
+        "LY13.02",
+        "LY14.26",
+        "LY14.29",
+        "LY15.29",
+        "LY16.01",
+        "LY16.13",
+        "LY18.05",
+        "LY19.08",
+        "LY19.21",
+        "LY20.01"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY14.29",
+        "LY16.01",
+        "LY19.08"
+      ]
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "15_step0_request.json",
+      "response_file": "15_step0_response.json",
+      "seen_passage_ids": [
+        "LY04.07",
+        "LY05.06",
+        "LY05.26",
+        "LY07.16"
+      ],
+      "requested_next_ids": [
+        "LY14.29",
+        "LY16.01",
+        "LY19.08"
+      ],
+      "selected_next_ids": [
+        "LY14.29",
+        "LY16.01",
+        "LY19.08"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [
+        "LY07.30",
+        "LY15.29",
+        "LY19.21"
+      ],
+      "decision_reason_zh": "当前证据已覆盖“過”的主要义项，但需进一步核查是否还有其他语境可能区分或补充义项。",
+      "prompt_tokens": 1415,
+      "generated_tokens": 279,
+      "duration_ns": 45364827625
+    }
+  ],
+  "stop_reason": null,
+  "citation_retries": [
+    {
+      "step": 1,
+      "rejected_response": "15_step1_response.json",
+      "prompt_tokens": 2069,
+      "generated_tokens": 243,
+      "duration_ns": 44027693917,
+      "error": "Invalid evidence IDs for 過; inspect the saved response."
+    }
+  ]
+}

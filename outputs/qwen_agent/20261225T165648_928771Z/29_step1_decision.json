@@ -1,0 +1,25 @@
+{
+  "word": "忠",
+  "senses": [
+    {
+      "definition_zh": "忠诚，对他人或事务的忠实。",
+      "definition_en": "Faithfulness to others or to a task.",
+      "evidence_passage_ids": [
+        "LY01.04",
+        "LY02.20",
+        "LY12.14"
+      ]
+    },
+    {
+      "definition_zh": "真诚，不虚伪。",
+      "definition_en": "Sincerity, without hypocrisy.",
+      "evidence_passage_ids": [
+        "LY04.15",
+        "LY12.10",
+        "LY14.08"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "已通过所有查看章节确认“忠”的两个义项，无需进一步补查。"
+}

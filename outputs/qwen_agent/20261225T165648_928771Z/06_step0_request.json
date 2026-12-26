@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“言”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：无；这是第一次提出词义。\n你可以从候选预览中选择 0 到 4 个新的 passage_id 进一步核查。优先选看起来可能增加、区分或推翻现有义项的不同语境。如果当前证据已经足够，也可以选择空数组并停止。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY01.03] 古文：子曰、巧言令色、鮮矣仁。\n英译：The Master said, 'Fine words and an insinuating appearance are seldom associated with true virtue.'\n\n[LY01.07] 古文：子夏曰、賢賢易色、事父母、能竭其力、事君、能致其身、與朋友交、言而有信、雖曰未學、吾必謂之學矣。\n英译：Tsze-hsia said, 'If a man withdraws his mind from the love of beauty, and applies it as sincerely to the love of the virtuous; if, in serving his parents, he can exert his utmost strength; if, in serving his prince, he can devote his life; if, in his intercourse with his friends, his words are sincere:-- although men say that he has not learned, I will certainly say that he has.'\n\n[LY01.13] 古文：有子曰、信近於義、言可復也、恭近於禮、遠恥辱也、因不失其親、亦可宗也。\n英译：The philosopher Yu said, 'When agreements are made according to what is right, what is spoken can be made good. When respect is shown according to what is proper, one keeps far from shame and disgrace. When the parties upon whom a man leans are proper persons to be intimate with, he can make them his guides and masters.'\n\n[LY01.14] 古文：子曰、君子食無求飽、居無求安、敏於事、而慎於言、就有道、而正焉、可謂好學也已。\n英译：The Master said, 'He who aims to be a man of complete virtue in his food does not seek to gratify his appetite, nor in his dwelling place does he seek the appliances of ease; he is earnest in what he is doing, and careful in his speech; he frequents the company of men of principle that he may be rectified:-- such a person may be said indeed to love to learn.'\n\n可选的发现集候选预览（仅供决定下一次查看什么）：\n[LY01.15] 如磨、其斯之謂與。【三節】子曰、賜也、始可與言詩已矣、告諸往而知來者。\n[LY02.09] 子曰、吾與回言終日、不違、如愚。退兒省其私、亦足以發、回也\n[LY03.08] 【三節】曰、禮後乎。子曰、起予者商也、始可與言詩已矣。\n[LY03.09] 子曰、夏禮吾能言之、杞不足徵也、殷禮吾能言之、宋不足徵也、文\n[LY04.22] 子曰、古者言之不出、恥躬之不逮也。\n[LY04.24] 子曰、君子欲訥於言、而敏於行。\n[LY05.07] 赤也何如。子曰、赤也、束帶立於朝、可使與賓客言也、不知其仁也。\n[LY07.17] 子所雅言、詩､書､執禮、皆雅言也。\n[LY07.28] 【一節】互鄉難與言、童子見、門人惑。【二節】子曰、與其進也、不\n[LY09.01] 子罕言、利、與命、與仁。\n[LY09.23] 子曰、法語之言、能無從乎、改之為貴、巽與之言、能無說乎、繹\n[LY10.01] 【一節】孔子於鄉黨、恂恂如也、似不能言者。【二節】其在宗廟朝廷、便便然、唯謹爾。\n[LY10.02] 【一節】朝、與下大夫言、侃侃如也、與上大夫言、誾誾如也。【二節】君\n[LY10.04] 不履閾。【三節】過位、色勃如也、足躩如也、其言似不足者。【四節】攝齊升堂、鞠躬如也、屏氣似\n[LY10.17] 車、必正立、執綏。【二節】車中、不內顧、不疾言、不親指。\n[LY11.02] 。【二節】德行、顏淵、閔子騫、冉伯牛、仲弓。言語、宰我、子貢。政事、冉有、李路。文學、子游\n[LY11.03] 子曰、回也、非助我者也、於吾言、無所不說。\n[LY11.04] 子曰、孝哉閔子騫、人不間於其父母昆弟之言。\n[LY11.07] 木+享、與槨同)。【二節】子曰、才不才、亦各言其子也、鯉也死、有棺而無(guo3 木+享、\n[LY11.25] 作、對曰、異乎三子者之撰。子曰、何傷乎、赤各言其志也。曰、莫春者、春服既成、冠者五六人、童\n[LY12.01] 、請問其目。子曰、非禮勿視、非禮勿聽、非禮勿言、非禮勿動。顏淵曰、回雖不敏、請事斯語矣。\n[LY12.03] 【一節】司馬牛問仁。【二節】子曰、仁者其言也訒。【三節】曰、其言也訒、斯謂之仁矣乎。子\n[LY12.12] 【一節】子曰、片言可以折獄者、其由也與。【二節】子路無宿諾。\n[LY12.20] 也、非達也。【五節】夫達也者、質直而好義、察言而觀色、慮以下人、在邦必達、在家必達。【六節\n[LY12.22] 枉、能使枉者直、何謂也。【五節】子夏曰、富哉言乎。【六節】舜有天下、選於眾、舉皋陶、不仁者\n[LY13.03] 君子於其所不知、蓋闕如也。【五節】名不正、則言不順、言不順、則事不成。【六節】事不成、則禮\n[LY13.15] 【一節】定公問一言而可以興邦、有諸。孔子對曰、言不可以若是其幾\n[LY13.22] 【一節】子曰、南人有言曰、人而無恆、不可以作巫醫、善夫。【二節】不\n[LY14.04] 子曰、邦有道、危言危行、邦無道、危行言孫。\n[LY14.10] 曰、人也、奪伯氏駢邑三百、飯疏食、沒齒、無怨言。\n[LY14.13] 、何必然、見利思義、見危授命、久要不忘平生之言、亦可以為成人矣。\n[LY14.20] 【一節】子言衛靈公之無道也、康子曰、夫如是、奚而不喪。【\n[LY14.21] 子曰、其言之不怍、則為之也難。\n[LY14.29] 子曰、君子恥其言而過其行。\n[LY14.43] 【一節】子張曰、書云、高宗諒陰三年不言、何謂也。【二節】子曰、何必高宗、古之人皆然\n[LY15.07] 子曰、可與言、而不與之言、失人、不可與言、而與之言、失言\n[LY15.16] 子曰、群居終日、言不及義、好行小慧、難矣哉。\n[LY15.22] 子曰、君子不以言舉人、不以人廢言。\n[LY15.26] 子曰、巧言亂德、小不忍、則亂大謀。\n[LY15.41] 在斯、某在斯。【二節】師冕出、子張問曰、與師言之道與。【三節】子曰、然、固相師之道也。\n[LY16.01] 二臣者、皆不欲也。【六節】孔子曰、求、周任有言曰、陳力就列、不能者止、危而不持、顛而不扶、\n[LY16.06] 孔子曰、侍於君子有三愆、言未及之而言、謂之躁、言及之而不言、謂之隱、未\n[LY16.10] 君子有九思、視思明、聽思聰、色思溫、貌思恭、言思忠、事思敬、疑思問、忿思難、見得思義。\n[LY16.13] 而過庭、曰、學詩乎。對曰、未也。不學詩、無以言。鯉退而學詩。【三節】他日、又獨立、鯉趨而過\n[LY17.01] 往拜之。遇諸塗。【二節】謂孔子曰、來、予與爾言、曰、懷其寶而迷其邦、可謂仁乎。曰、不可。好\n[LY17.07] 畔、子之往也、如之何。【三節】子曰、然、有是言也、不曰堅乎、磨而不磷、不曰白乎、涅而不緇。\n[LY17.08] 【一節】子曰、由也、女聞六言六蔽矣乎。對曰、未也。【二節】居、吾語女。【\n[LY17.17] 子曰、攷言令色鮮矣仁。\n[LY17.19] 【一節】子曰、予欲無言。子貢曰、子如不言、則小子何述焉。【三節】子\n[LY18.05] 已而、今之從政者殆而。【二節】孔子下、欲與之言。趨而辟之、不得與之言。\n[LY18.08] 夷叔齊與。【三節】謂柳下惠少連、降志辱身矣、言中倫、行中慮、其斯而已矣。【四節】謂虞仲夷逸"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

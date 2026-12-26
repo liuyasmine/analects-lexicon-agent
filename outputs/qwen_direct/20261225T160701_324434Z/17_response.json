@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:09:10.845429Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"非\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"否定，不\",\n      \"definition_en\": \"negate, not\"\n    },\n    {\n      \"definition_zh\": \"责备，批评\",\n      \"definition_en\": \"reproach, criticize\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 5561285750,
+  "load_duration": 681625,
+  "prompt_eval_count": 266,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 1507553000,
+  "eval_count": 72,
+  "eval_duration": 4045224000
+}

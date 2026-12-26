@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“說”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY01.01] 古文：【一節】子曰、 學而時習之、不亦說乎。【二節】有朋自遠方來、不亦樂乎。【三節】人不知而不慍、不亦君子乎。\n英译：1. The Master said, 'Is it not pleasant to learn with a constant perseverance and application? 2. 'Is it not delightful to have friends coming from distant quarters?' 3. 'Is he not a man of complete virtue, who feels no discomposure though men may take no note of him?'\n\n[LY03.21] 古文：【一節】哀公問社於宰我。宰我對曰、夏后氏以松、殷人以柏、周人以栗、曰、使民戰栗。【二節】子聞之曰、成事不說、遂事不諫、既往不咎。\n英译：1. The Duke Ai asked Tsai Wo about the altars of the spirits of the land. Tsai Wo replied, 'The Hsia sovereign planted the pine tree about them; the men of the Yin planted the cypress; and the men of the Chau planted the chestnut tree, meaning thereby to cause the people to be in awe.' 2. When the Master heard it, he said, 'Things that are done, it is needless to speak about; things that have had their course, it is needless to remonstrate about; things that are past, it is needless to blame.'\n\n[LY09.23] 古文：子曰、法語之言、能無從乎、改之為貴、巽與之言、能無說乎、繹之為貴、說而不繹、從而不改、吾末如之何也已矣。\n英译：The Master said, 'Can men refuse to assent to the words of strict admonition? But it is reforming the conduct because of them which is valuable. Can men refuse to be pleased with words of gentle advice? But it is unfolding their aim which is valuable. If a man be pleased with these words, but does not unfold their aim, and assents to those, but does not reform his conduct, I can really do nothing with him.'\n\n[LY11.03] 古文：子曰、回也、非助我者也、於吾言、無所不說。\n英译：The Master said, 'Hui gives me no assistance. There is nothing that I say in which he does not delight.'\n\n[LY13.16] 古文：【一節】葉公問政。【二節】子曰、近者說、遠者來。\n英译：1. The Duke of Sheh asked about government. 2. The Master said, 'Good government obtains, when those who are near are made happy, and those who are far off are attracted.'\n\n[LY13.25] 古文：子曰、君子易事而難說也、說之不以道、不說也、及其使人也、器之。小人難事而易說也、說之雖不以道、說也、及其使人也、求備焉。\n英译：The Master said, 'The superior man is easy to serve and difficult to please. If you try to please him in any way which is not accordant with right, he will not be pleased. But in his employment of men, he uses them according to their capacity. The mean man is difficult to serve, and easy to please. If you try to please him, though it be in a way which is not accordant with right, he may be pleased. But in his employment of men, he wishes them to be equal to everything.'\n\n[LY17.14] 古文：子曰、道聽而塗說、德之棄也。\n英译：The Master said, 'To tell, as we go along, what we have heard on the way, is to cast away our virtue.'\n\n[LY20.01] 古文：【一節】堯曰、咨、爾舜、天之曆數在爾躬、允執其中、四海困窮、天祿永終。【二節】舜亦以命禹。【三節】曰、予小子履、敢用玄牡、敢昭告于皇皇后帝、有罪不敢赦、帝臣不蔽、簡在帝心、朕躬有罪、無以萬方、萬方有罪、罪在朕躬。【四節】周有大賚、善人是富。【五節】雖有周親、不如仁人、百姓有過、在予一人。【六節】謹權量、審法度、修廢官、四方之政行焉。【七節】興滅國、繼絕世、舉逸民、天下之民歸心焉。【八節】所重民、食、喪、祭。【九節】寬則得眾、信、則民任焉、敏、則有功、公則說。\n英译：1. Yao said, 'Oh! you, Shun, the Heaven- determined order of succession now rests in your person. Sincerely hold fast the due Mean. If there shall be distress and want within the four seas, the Heavenly revenue will come to a perpetual end.' 2. Shun also used the same language in giving charge to Yu. 3. T'ang said, 'I the child Li, presume to use a dark- coloured victim, and presume to announce to Thee, O most great and sovereign God, that the sinner I dare not pardon, and thy ministers, O God, I do not keep in obscurity. The examination of them is by thy mind, O God. If, in my person, I commit offences, they are not to be attributed to you, the people of the myriad regions. If you in the myriad regions commit offences, these offences must rest on my person.' 4. Chau conferred great gifts, and the good were enriched. 5. 'Although he has his near relatives, they are not equal to my virtuous men. The people are throwing blame upon me, the One man.' 6. He carefully attended to the weights and measures, examined the body of the laws, restored the discarded officers, and the good government of the kingdom took its course. 7. He revived States that had been extinguished, restored families whose line of succession had been broken, and called to office those who had retired into obscurity, so that throughout the kingdom the hearts of the people turned towards him. 8. What he attached chief importance to, were the food of the people, the duties of mourning, and sacrifices. 9. By his generosity, he won all. By his sincerity, he made the people repose trust in him. By his earnest activity, his achievements were great. By his justice, all were delighted."
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

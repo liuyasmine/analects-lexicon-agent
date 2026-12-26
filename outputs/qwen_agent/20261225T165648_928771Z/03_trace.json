@@ -1,0 +1,181 @@
+{
+  "word": "與",
+  "initial_passage_ids": [
+    "LY01.02",
+    "LY01.04",
+    "LY01.07",
+    "LY01.10"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.02",
+        "LY01.04",
+        "LY01.07",
+        "LY01.10"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "與",
+      "excluded_ids": [
+        "LY01.02",
+        "LY01.04",
+        "LY01.07",
+        "LY01.10"
+      ],
+      "candidate_count": 66,
+      "result_ids": [
+        "LY01.15",
+        "LY02.09",
+        "LY03.04",
+        "LY03.06",
+        "LY03.08",
+        "LY03.12",
+        "LY03.13",
+        "LY04.05",
+        "LY04.09",
+        "LY04.10",
+        "LY05.06",
+        "LY05.07",
+        "LY05.08",
+        "LY05.16",
+        "LY05.21",
+        "LY05.23",
+        "LY06.03",
+        "LY07.10",
+        "LY07.23",
+        "LY07.28",
+        "LY07.31",
+        "LY07.33",
+        "LY08.06",
+        "LY08.18",
+        "LY09.01",
+        "LY09.05",
+        "LY09.06",
+        "LY09.09",
+        "LY09.12",
+        "LY09.19",
+        "LY09.23",
+        "LY09.26",
+        "LY10.02",
+        "LY10.03",
+        "LY10.16",
+        "LY11.07",
+        "LY11.15",
+        "LY11.19",
+        "LY11.20",
+        "LY11.25",
+        "LY12.05",
+        "LY12.09",
+        "LY12.12",
+        "LY13.14",
+        "LY14.18",
+        "LY14.26",
+        "LY14.38",
+        "LY14.47",
+        "LY15.04",
+        "LY15.07",
+        "LY15.13",
+        "LY15.41",
+        "LY16.01",
+        "LY16.12",
+        "LY17.01",
+        "LY17.03",
+        "LY17.10",
+        "LY17.12",
+        "LY17.15",
+        "LY17.25",
+        "LY18.05",
+        "LY18.08",
+        "LY19.03",
+        "LY19.16",
+        "LY19.18",
+        "LY20.02"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY03.04",
+        "LY03.06",
+        "LY03.08"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "與",
+      "sense_count": 2
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "03_step0_request.json",
+      "response_file": "03_step0_response.json",
+      "seen_passage_ids": [
+        "LY01.02",
+        "LY01.04",
+        "LY01.07",
+        "LY01.10"
+      ],
+      "requested_next_ids": [
+        "LY03.04",
+        "LY03.06",
+        "LY03.08"
+      ],
+      "selected_next_ids": [
+        "LY03.04",
+        "LY03.06",
+        "LY03.08"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [
+        "LY05.08",
+        "LY05.16"
+      ],
+      "decision_reason_zh": "当前证据已足够区分“與”的不同含义，无需进一步核查。",
+      "prompt_tokens": 3846,
+      "generated_tokens": 286,
+      "duration_ns": 50852521833
+    },
+    {
+      "step": 1,
+      "request_file": "03_step1_request.json",
+      "response_file": "03_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.02",
+        "LY01.04",
+        "LY01.07",
+        "LY01.10",
+        "LY03.04",
+        "LY03.06",
+        "LY03.08"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "本轮已完成词条补查，无更多证据支持其他义项。",
+      "prompt_tokens": 1659,
+      "generated_tokens": 155,
+      "duration_ns": 19509465375
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY01.02",
+    "LY01.04",
+    "LY01.07",
+    "LY01.10",
+    "LY03.04",
+    "LY03.06",
+    "LY03.08"
+  ],
+  "final_sense_count": 2
+}

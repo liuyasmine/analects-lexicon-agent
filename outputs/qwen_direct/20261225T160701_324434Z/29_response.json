@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:10:29.216957Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"忠\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"尽心尽力，不欺骗，诚实守信。\",\n      \"definition_en\": \"To be sincere and loyal, without deceit or falsehood.\"\n    },\n    {\n      \"definition_zh\": \"对君主或上级的忠诚。\",\n      \"definition_en\": \"Loyalty to the sovereign or superior.\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 6931999333,
+  "load_duration": 801917,
+  "prompt_eval_count": 266,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 1623242000,
+  "eval_count": 91,
+  "eval_duration": 5299722000
+}

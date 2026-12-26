@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“亡”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY03.05] 古文：子曰、夷狄之有君、不如諸夏之亡也。\n英译：The Master said, 'The rude tribes of the east and north have their princes, and are not like the States of our great land which are without them.'\n\n[LY06.08] 古文：伯牛有疾、子問之、自牖執其手、曰、亡之、命矣夫、斯人也、而有斯疾也、斯人也、而有斯疾也。\n英译：Po-niu being ill, the Master went to ask for him. He took hold of his hand through the window, and said, 'It is killing him. It is the appointment of Heaven, alas! That such a man should have such a sickness! That such a man should have such a sickness!'\n\n[LY07.25] 古文：【一節】子曰、聖人吾不得而見之矣、得見君子者、斯可矣。【二節】子曰、善人吾不得而見之矣、得見有恆者、斯可矣。【三節】亡而為有、虛而為盈、約而為泰、難乎有恆矣。\n英译：1. The Master said, 'A sage it is not mine to see; could I see a man of real talent and virtue, that would satisfy me.' 2. The Master said, 'A good man it is not mine to see; could I see a man possessed of constancy, that would satisfy me. 3. 'Having not and yet affecting to have, empty and yet affecting to be full, straitened and yet affecting to be at ease:-- it is difficult with such characteristics to have constancy.'\n\n[LY11.06] 古文：李康子問弟子孰為好學。孔子對曰、有顏回者好學、不幸短命死矣、今也則亡。\n英译：Chi K'ang asked which of the disciples loved to learn. Confucius replied to him, 'There was Yen Hui; he loved to learn. Unfortunately his appointed time was short, and he died. Now there is no one who loves to learn, as he did.'\n\n[LY12.05] 古文：【一節】司馬牛憂曰、人皆有兄弟、我獨亡。【二節】子夏曰、商聞之矣。【三節】死生有命、富貴在天。【四節】君子敬而無失、與人恭而有禮、四海之內、皆兄弟也、君子何患乎無兄弟也。\n英译：1. Sze-ma Niu, full of anxiety, said, 'Other men all have their brothers, I only have not.' 2. Tsze-hsia said to him, 'There is the following saying which I have heard:-- 3. '\"Death and life have their determined appointment; riches and honours depend upon Heaven.\" 4. 'Let the superior man never fail reverentially to order his own conduct, and let him be respectful to others and observant of propriety:-- then all within the four seas will be his brothers. What has the superior man to do with being distressed because he has no brothers?'\n\n[LY17.01] 古文：【一節】陽貨欲見孔子、孔子不見、歸孔子豚、孔子時其亡也、而往拜之。遇諸塗。【二節】謂孔子曰、來、予與爾言、曰、懷其寶而迷其邦、可謂仁乎。曰、不可。好從事而亟失時、可謂知乎。曰、不可。日月逝矣、歲不我與。孔子曰、諾、吾將仕矣。\n英译：1. Yang Ho wished to see Confucius, but Confucius would not go to see him. On this, he sent a present of a pig to Confucius, who, having chosen a time when Ho was not at home, went to pay his respects for the gift. He met him, however, on the way. 2. Ho said to Confucius, 'Come, let me speak with you.' He then asked, 'Can he be called benevolent who keeps his jewel in his bosom, and leaves his country to confusion?' Confucius replied, 'No.' 'Can he be called wise, who is anxious to be engaged in public employment, and yet is constantly losing the opportunity of being so?' Confucius again said, 'No.' 'The days and months are passing away; the years do not wait for us.' Confucius said, 'Right; I will go into office.'\n\n[LY17.16] 古文：【一節】子曰、古者、民有三疾、今也或是之亡也。【二節】古之狂也肆、今之狂也蕩、古之矜也廉、今之矜也忿戾、古之愚也直、今之愚也詐而已矣。\n英译：1. The Master said, 'Anciently, men had three failings, which now perhaps are not to be found. 2. 'The high-mindedness of antiquity showed itself in a disregard of small things; the high-mindedness of the present day shows itself in wild license. The stern dignity of antiquity showed itself in grave reserve; the stern dignity of the present day shows itself in quarrelsome perverseness. The stupidity of antiquity showed itself in straightforwardness; the stupidity of the present day shows itself in sheer deceit.'\n\n[LY19.02] 古文：子張曰、執德不弘、信道不篤、焉能為有、焉能為亡。\n英译：Tsze-chang said, 'When a man holds fast to virtue, but without seeking to enlarge it, and believes right principles, but without firm sincerity, what account can be made of his existence or non-existence?'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  }
+}

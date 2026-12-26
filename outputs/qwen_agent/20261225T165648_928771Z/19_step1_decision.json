@@ -1,0 +1,30 @@
+{
+  "word": "上",
+  "senses": [
+    {
+      "definition_zh": "上级、地位高的人",
+      "definition_en": "a superior or person in a higher position",
+      "evidence_passage_ids": [
+        "LY03.26",
+        "LY14.44",
+        "LY17.03"
+      ]
+    },
+    {
+      "definition_zh": "高处、上方",
+      "definition_en": "a high place or above",
+      "evidence_passage_ids": [
+        "LY09.03"
+      ]
+    },
+    {
+      "definition_zh": "上等、高级",
+      "definition_en": "superior or of high quality",
+      "evidence_passage_ids": [
+        "LY06.19"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "已根据提供的章节完成所有可追溯的义项，无需进一步补查。"
+}

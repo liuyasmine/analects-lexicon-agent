@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:30:22.361953Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"舉\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"选拔、任用正直的人\",\n      \"definition_en\": \"to promote the upright and set aside the crooked\",\n      \"evidence_passage_ids\": [\"LY02.19\"]\n    },\n    {\n      \"definition_zh\": \"举出、提出某事\",\n      \"definition_en\": \"to present or bring up a subject\",\n      \"evidence_passage_ids\": [\"LY07.08\"]\n    },\n    {\n      \"definition_zh\": \"飞起、升起\",\n      \"definition_en\": \"to rise or fly up\",\n      \"evidence_passage_ids\": [\"LY10.18\"]\n    },\n    {\n      \"definition_zh\": \"选拔贤才\",\n      \"definition_en\": \"to select and promote virtuous and talented people\",\n      \"evidence_passage_ids\": [\"LY13.02\"]\n    },\n    {\n      \"definition_zh\": \"不因言辞而举荐人\",\n      \"definition_en\": \"not to promote a person solely on the basis of his words\",\n      \"evidence_passage_ids\": [\"LY15.22\"]\n    }\n  ],\n  \"next_passage_ids\": [],\n  \"decision_reason_zh\": \"本轮已完成所有可追溯的义项，无需进一步补查。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 38707005583,
+  "load_duration": 19888667,
+  "prompt_eval_count": 1907,
+  "prompt_eval_cached_count": 182,
+  "prompt_eval_duration": 12782326000,
+  "eval_count": 295,
+  "eval_duration": 25820908000
+}

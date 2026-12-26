@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“後”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY03.08] 古文：子夏問曰、巧笑倩兮、美目盼兮、素以為絢兮。何為也。【二節】子曰、繪事後素。【三節】曰、禮後乎。子曰、起予者商也、始可與言詩已矣。\n英译：1. Tsze-hsia asked, saying, 'What is the meaning of the passage-- \"The pretty dimples of her artful smile! The well-defined black and white of her eye! The plain ground for the colours?\"' 2. The Master said, 'The business of laying on the colours follows (the preparation of) the plain ground.' 3. 'Ceremonies then are a subsequent thing?' The Master said, 'It is Shang who can bring out my meaning. Now I can begin to talk about the odes with him.'\n\n[LY05.19] 古文：季文子三思而後行。子聞之曰、再、斯可矣。\n英译：Chi Wan thought thrice, and then acted. When the Master was informed of it, he said, 'Twice may do.'\n\n[LY06.13] 古文：子曰、孟之反不伐、奔而殿、將入門、策其馬、曰、非敢後也、馬不進也。\n英译：The Master said, 'Mang Chih-fan does not boast of his merit. Being in the rear on an occasion of flight, when they were about to enter the gate, he whipped up his horse, saying, \"It is not that I dare to be last. My horse would not advance.\"'\n\n[LY06.16] 古文：子曰、質勝文則野、文勝質則史、文質彬彬、然後君子。\n英译：The Master said, 'Where the solid qualities are in excess of accomplishments, we have rusticity; where the accomplishments are in excess of the solid qualities, we have the manners of a clerk. When the accomplishments and solid qualities are equally blended, we then have the man of virtue.'\n\n[LY06.20] 古文：樊遲問知。子曰、務民之義、敬鬼神而遠之、可謂知矣。問仁。曰、仁者先難而後獲、可謂仁矣。\n英译：Fan Ch'ih asked what constituted wisdom. The Master said, 'To give one's self earnestly to the duties due to men, and, while respecting spiritual beings, to keep aloof from them, may be called wisdom.' He asked about perfect virtue. The Master said, 'The man of virtue makes the difficulty to be overcome his first business, and success only a subsequent consideration;-- this may be called perfect virtue.'\n\n[LY07.31] 古文：子與人歌、而善、必使反之、而後和之。\n英译：When the Master was in company with a person who was singing, if he sang well, he would make him repeat the song, while he accompanied it with his own voice.\n\n[LY08.03] 古文：曾子有疾、召門弟子曰、啟予足、啟予手、詩云、戰戰兢兢、如臨深淵、如履薄冰、而今而後、吾知免夫、小子。\n英译：The philosopher Tsang being ill, he called to him the disciples of his school, and said, 'Uncover my feet, uncover my hands. It is said in the Book of Poetry, \"We should be apprehensive and cautious, as if on the brink of a deep gulf, as if treading on thin ice,\" and so have I been. Now and hereafter, I know my escape from all injury to my person, O ye, my little children.'\n\n[LY09.05] 古文：【一節】子畏於匡。【二節】曰、文王既沒、文不在茲乎。【三節】天之將喪斯文也、後死者不得與於斯文也、天之未喪斯文也、匡人其如予何。\n英译：1. The Master was put in fear in K'wang. 2. He said, 'After the death of King Wan, was not the cause of truth lodged here in me? 3. 'If Heaven had wished to let this cause of truth perish, then I, a future mortal, should not have got such a relation to that cause. While Heaven does not let the cause of truth perish, what can the people of K'wang do to me?'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

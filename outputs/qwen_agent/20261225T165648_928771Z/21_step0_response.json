@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:22:37.489752Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"直\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"正直，不偏不倚，符合道德规范。\",\n      \"definition_en\": \"Upright, unbiased, conforming to moral standards.\",\n      \"evidence_passage_ids\": [\"LY02.19\", \"LY06.17\", \"LY12.20\"]\n    },\n    {\n      \"definition_zh\": \"正直的人或行为，与虚伪、谄媚相对。\",\n      \"definition_en\": \"A person or action that is upright, in contrast to hypocrisy or flattery.\",\n      \"evidence_passage_ids\": [\"LY05.23\", \"LY12.20\"]\n    }\n  ],\n  \"next_passage_ids\": [\"LY14.36\", \"LY15.06\", \"LY16.04\", \"LY17.08\", \"LY17.16\", \"LY17.24\", \"LY18.02\"],\n  \"decision_reason_zh\": \"当前证据已支持“直”作为正直和正直行为的含义，但需进一步核查其他章节以区分或补充义项。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 31073170625,
+  "load_duration": 1833042,
+  "prompt_eval_count": 1479,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 10141917000,
+  "eval_count": 264,
+  "eval_duration": 20805526000
+}

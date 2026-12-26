@@ -1,0 +1,21 @@
+{
+  "word": "諸",
+  "senses": [
+    {
+      "definition_zh": "代词，用于句末，表示'这些'或'那些'，常用于指代前文提到的事物。",
+      "definition_en": "A pronoun used at the end of a sentence to refer to previously mentioned things, meaning 'these' or 'those'.",
+      "evidence_passage_ids": [
+        "LY03.05"
+      ]
+    },
+    {
+      "definition_zh": "代词，用于引出话题或对象，表示'关于'或'对于'。",
+      "definition_en": "A pronoun used to introduce a topic or object, meaning 'about' or 'regarding'.",
+      "evidence_passage_ids": [
+        "LY14.17"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已完成词条补查，无需进一步查找。"
+}

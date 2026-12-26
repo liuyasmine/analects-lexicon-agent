@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“言”生成一个古汉语—英语双语词条。\n依靠你已有的知识，只列出你认为在《论语》中使用的不同词义。\n每个词义用简短现代汉语解释，并给出对应的英文定义；不要把同义改写拆成多个义项。\n本次不提供语料，也不使用检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

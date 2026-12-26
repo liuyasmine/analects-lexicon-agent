@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“疾”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：{\"senses\": [{\"definition_zh\": \"疾病，身体不适\", \"definition_en\": \"illness, physical discomfort\", \"evidence_passage_ids\": [\"LY06.08\", \"LY07.34\"]}, {\"definition_zh\": \"疾患，指对某种状态的厌恶或反感\", \"definition_en\": \"dislike, aversion\", \"evidence_passage_ids\": [\"LY07.12\"]}]}\n本轮必须完成词条；next_passage_ids 返回空数组。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY06.08] 古文：伯牛有疾、子問之、自牖執其手、曰、亡之、命矣夫、斯人也、而有斯疾也、斯人也、而有斯疾也。\n英译：Po-niu being ill, the Master went to ask for him. He took hold of his hand through the window, and said, 'It is killing him. It is the appointment of Heaven, alas! That such a man should have such a sickness! That such a man should have such a sickness!'\n\n[LY07.12] 古文：子之所慎、齊、戰、疾。\n英译：The things in reference to which the Master exercised the greatest caution were -- fasting, war, and sickness.\n\n[LY07.34] 古文：子疾病。子路請禱。子曰、有諸。子路對曰、有之、誄曰、禱爾於上下神祗 。子曰、丘之禱久矣。\n英译：The Master being very sick, Tsze-lu asked leave to pray for him. He said, 'May such a thing be done?' Tsze-lu replied, 'It may. In the Eulogies it is said, \"Prayer has been made for thee to the spirits of the upper and lower worlds.\"' The Master said, 'My praying has been for a long time.'\n\n[LY08.03] 古文：曾子有疾、召門弟子曰、啟予足、啟予手、詩云、戰戰兢兢、如臨深淵、如履薄冰、而今而後、吾知免夫、小子。\n英译：The philosopher Tsang being ill, he called to him the disciples of his school, and said, 'Uncover my feet, uncover my hands. It is said in the Book of Poetry, \"We should be apprehensive and cautious, as if on the brink of a deep gulf, as if treading on thin ice,\" and so have I been. Now and hereafter, I know my escape from all injury to my person, O ye, my little children.'\n\n[LY08.10] 古文：子曰、好勇疾貧、亂也、人而不仁、疾之已甚、亂也。\n英译：The Master said, 'The man who is fond of daring and is dissatisfied with poverty, will proceed to insubordination. So will the man who is not virtuous, when you carry your dislike of him to an extreme.'\n\n[LY15.19] 古文：子曰、君子疾沒世、而名不稱焉。\n英译：The Master said, 'The superior man dislikes the thought of his name not being mentioned after his death.'\n\n[LY16.01] 古文：【一節】李氏將伐顓臾。【二節】冉有李路見於孔子曰、李氏將有事於顓臾。【三節】孔子曰、求、無乃爾是過與。【四節】夫顓臾、昔者、先王以為東蒙主、且在邦域之中矣、是社稷之臣也、何以伐為。【五節】冉有曰、夫子欲之、吾二臣者、皆不欲也。【六節】孔子曰、求、周任有言曰、陳力就列、不能者止、危而不持、顛而不扶、則將焉用彼相矣。【七節】且爾言過矣、虎兕出於柙、龜玉毀於櫝中、是誰之過與。【八節】冉有曰、今夫顓臾、固而近於費、今不取、後世必為子孫憂。【九節】孔子曰、求、君子疾夫舍曰欲之、而必為之辭。【十節】丘也、聞有國有家者、不患寡、而患不均、不患貧、而患不安、蓋均無貧、和無寡、安無傾。【十一節】夫如是、故遠人不服、則修文德以來之、既來之、則安之。【十二節】今由與求也、相夫子、遠人不服、而不能來也、邦分崩離析、而不能守也。【十三節】而謀動干戈於邦內、吾恐李孫之憂、不在顓臾、而在蕭牆之內也。\n英译：1. The head of the Chi family was going to attack Chwan-yu. 2. Zan Yu and Chi-lu had an interview with Confucius, and said, 'Our chief, Chi, is going to commence operations against Chwan-yu.' 3. Confucius said, 'Ch'iu, is it not you who are in fault here? 4. 'Now, in regard to Chwan-yu, long ago, a former king appointed its ruler to preside over the sacrifices to the eastern Mang; moreover, it is in the midst of the territory of our State; and its ruler is a minister in direct connexion with the sovereign:-- What has your chief to do with attacking it?' 5. Zan Yu said, 'Our master wishes the thing; neither of us two ministers wishes it.' 6. Confucius said, 'Ch'iu, there are the words of Chau Zan,-- \"When he can put forth his ability, he takes his place in the ranks of office; when he finds himself unable to do so, he retires from it. How can he be used as a guide to a blind man, who does not support him when tottering, nor raise him up when fallen?\" 7. 'And further, you speak wrongly. When a tiger or rhinoceros escapes from his cage; when a tortoise or piece of jade is injured in its repository:-- whose is the fault?' 8. Zan Yu said, 'But at present, Chwan-yu is strong and near to Pi; if our chief do not now take it, it will hereafter be a sorrow to his descendants.' 9. Confucius said. 'Ch'iu, the superior man hates that declining to say-- \"I want such and such a thing,\" and framing explanations for the conduct. 10. 'I have heard that rulers of States and chiefs of families are not troubled lest their people should be few, but are troubled lest they should not keep their several places; that they are not troubled with fears of poverty, but are troubled with fears of a want of contented repose among the people in their several places. For when the people keep their several places, there will be no poverty; when harmony prevails, there will be no scarcity of people; and when there is such a contented repose, there will be no rebellious upsettings. 11. 'So it is.-- Therefore, if remoter people are not submissive, all the influences of civil culture and virtue are to be cultivated to attract them to be so; and when they have been so attracted, they must be made contented and tranquil. 12. 'Now, here are you, Yu and Ch'iu, assisting your chief. Remoter people are not submissive, and, with your help, he cannot attract them to him. In his own territory there are divisions and downfalls, leavings and separations, and, with your help, he cannot preserve it. 13. 'And yet he is planning these hostile movements within the State.-- I am afraid that the sorrow of the Chi-sun family will not be on account of Chwan-yu, but will be found within the screen of their own court.'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

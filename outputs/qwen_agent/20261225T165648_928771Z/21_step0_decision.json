@@ -1,0 +1,32 @@
+{
+  "word": "直",
+  "senses": [
+    {
+      "definition_zh": "正直，不偏不倚，符合道德规范。",
+      "definition_en": "Upright, unbiased, conforming to moral standards.",
+      "evidence_passage_ids": [
+        "LY02.19",
+        "LY06.17",
+        "LY12.20"
+      ]
+    },
+    {
+      "definition_zh": "正直的人或行为，与虚伪、谄媚相对。",
+      "definition_en": "A person or action that is upright, in contrast to hypocrisy or flattery.",
+      "evidence_passage_ids": [
+        "LY05.23",
+        "LY12.20"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY14.36",
+    "LY15.06",
+    "LY16.04",
+    "LY17.08",
+    "LY17.16",
+    "LY17.24",
+    "LY18.02"
+  ],
+  "decision_reason_zh": "当前证据已支持“直”作为正直和正直行为的含义，但需进一步核查其他章节以区分或补充义项。"
+}

@@ -1,0 +1,47 @@
+{
+  "word": "德",
+  "candidate_count": 19,
+  "rule": "Exact character match in discovery zh; passage_id ascending; first 8 chapters",
+  "selected_passages": [
+    {
+      "passage_id": "LY01.09",
+      "zh": "曾子曰、慎終追遠、民德歸厚矣。",
+      "en": "The philosopher Tsang said, 'Let there be a careful attention to perform the funeral rites to parents, and let them be followed when long gone with the ceremonies of sacrifice;-- then the virtue of the people will resume its proper excellence.'"
+    },
+    {
+      "passage_id": "LY02.03",
+      "zh": "【一節】子曰、道之以政、齊之以刑、民免而無恥。【二節】道之以德、齊之以禮、有恥且格。",
+      "en": "1. The Master said, 'If the people be led by laws, and uniformity sought to be given them by punishments, they will try to avoid the punishment, but have no sense of shame. 2. 'If they be led by virtue, and uniformity sought to be given them by the rules of propriety, they will have the sense of shame, and moreover will become good.'"
+    },
+    {
+      "passage_id": "LY04.11",
+      "zh": "子曰、君子懷德、小人懷土、君子懷刑、小人懷惠。",
+      "en": "The Master said, 'The superior man thinks of virtue; the small man thinks of comfort. The superior man thinks of the sanctions of law; the small man thinks of favours which he may receive.'"
+    },
+    {
+      "passage_id": "LY07.22",
+      "zh": "子曰、天生德於予、桓魋其如予何。",
+      "en": "The Master said, 'Heaven produced the virtue that is in me. Hwan T'ui-- what can he do to me?'"
+    },
+    {
+      "passage_id": "LY08.01",
+      "zh": "子曰、太伯其可謂至德也已矣、三以天下讓、民無得而稱焉。",
+      "en": "The Master said, 'T'ai-po may be said to have reached the highest point of virtuous action. Thrice he declined the kingdom, and the people in ignorance of his motives could not express their approbation of his conduct.'"
+    },
+    {
+      "passage_id": "LY09.17",
+      "zh": "子曰、吾未見好德、如好色者也。",
+      "en": "The Master said, 'I have not seen one who loves virtue as he loves beauty.'"
+    },
+    {
+      "passage_id": "LY11.02",
+      "zh": "【一節】子曰、從我於陳蔡者、皆不及門也。【二節】德行、顏淵、閔子騫、冉伯牛、仲弓。言語、宰我、子貢。政事、冉有、李路。文學、子游、子夏。",
+      "en": "1. The Master said, 'Of those who were with me in Ch'an and Ts'ai, there are none to be found to enter my door.' 2. Distinguished for their virtuous principles and practice, there were Yen Yuan, Min Tsze-ch'ien, Zan Po-niu, and Chung- kung; for their ability in speech, Tsai Wo and Tsze-kung; for their adminis- trative talents, Zan Yu and Chi Lu; for their literary acquirements, Tsze-yu and Tsze-hsia."
+    },
+    {
+      "passage_id": "LY12.10",
+      "zh": "【一節】子張問崇德、辨惑。子曰、主忠信、徒義、崇德也。【二節】愛之欲其生、惡之欲其死、既欲其生、又欲其死、是惑也。誠不以富亦祇以異。",
+      "en": "1. Tsze-chang having asked how virtue was to be exalted, and delusions to be discovered, the Master said, 'Hold faithfulness and sincerity as first principles, and be moving continually to what is right;-- this is the way to exalt one's virtue. 2. 'You love a man and wish him to live; you hate him and wish him to die. Having wished him to live, you also wish him to die. This is a case of delusion. 3. '\"It may not be on account of her being rich, yet you come to make a difference.\"'"
+    }
+  ]
+}

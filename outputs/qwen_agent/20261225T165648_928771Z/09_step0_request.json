@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“下”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：无；这是第一次提出词义。\n你可以从候选预览中选择 0 到 4 个新的 passage_id 进一步核查。优先选看起来可能增加、区分或推翻现有义项的不同语境。如果当前证据已经足够，也可以选择空数组并停止。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY03.13] 古文：【一節】王孫賈問曰、與其媚於奧、寧媚於(zao4 上穴，中土，下黽)、何謂也。【二節】子曰、不然、獲罪於天、無所禱也。\n英译：1. Wang-sun Chia asked, saying, 'What is the meaning of the saying, \"It is better to pay court to the furnace than to the south-west corner?\"' 2. The Master said, 'Not so. He who offends against Heaven has none to whom he can pray.'\n\n[LY04.10] 古文：子曰、君子之於天下也、無適也、無莫也、義之與比。\n英译：The Master said, 'The superior man, in the world, does not set his mind either for anything, or against anything; what is right he will follow.'\n\n[LY05.14] 古文：子貢問曰、孔文子、何以謂之文也。子曰、敏而好學、不恥下問、是以謂之文也。\n英译：Tsze-kung asked, saying, 'On what ground did Kung-wan get that title of Wan?' The Master said, 'He was of an active nature and yet fond of learning, and he was not ashamed to ask and learn of his inferiors!-- On these grounds he has been styled Wan.'\n\n[LY06.19] 古文：子曰、中人以上、可以語上也、中人以下、不可以語上也。\n英译：The Master said, 'To those whose talents are above mediocrity, the highest subjects may be announced. To those who are below mediocrity, the highest subjects may not be announced.'\n\n可选的发现集候选预览（仅供决定下一次查看什么）：\n[LY07.34] 。子曰、有諸。子路對曰、有之、誄曰、禱爾於上下神祗 。子曰、丘之禱久矣。\n[LY08.01] 子曰、太伯其可謂至德也已矣、三以天下讓、民無得而稱焉。\n[LY08.13] 學、守死善道。【二節】危邦不入、亂邦不居、天下有道則見、無道則隱。【三節】邦有道、貧且賤焉\n[LY08.18] 子曰、巍巍乎、舜禹之有天下也、而不與焉。\n[LY09.03] 、麻冕、禮也、今也純、儉、吾從眾。【二節】拜下、禮也。今拜乎上、泰也、雖遠眾、吾從下。\n[LY10.02] 【一節】朝、與下大夫言、侃侃如也、與上大夫言、誾誾如也。【二\n[LY11.25] 【一節】子路、曾(上析、下日、與晰同)、冉有、公西華、侍坐。【二節】子\n[LY12.01] 淵問仁。子曰、克己復禮為仁、一日克己復禮、天下歸仁焉、為仁由己、而由人乎哉。【二節】顏淵曰\n[LY12.20] 五節】夫達也者、質直而好義、察言而觀色、慮以下人、在邦必達、在家必達。【六節】夫聞也者、色\n[LY12.22] 也。【五節】子夏曰、富哉言乎。【六節】舜有天下、選於眾、舉皋陶、不仁者遠矣、湯有天下、選於\n[LY13.10] 子曰、苟有用我者、（上其下月, ji1）月而已可也、三年有成。\n[LY14.06] 善射、奡盪舟、俱不得其死然、禹稷躬稼、而有天下夫子不答。南宮适出。子曰、君子哉若人、尚德哉\n[LY14.18] 之。【二節】子曰、管仲相桓公、霸諸侯、一匡天下、民到于今、受其賜、微管仲、吾其被髮左衽矣。\n[LY14.37] 貢曰、何為其莫知子也。子曰、不怨天、不尤人、下學而上達、知我者其天乎。\n[LY15.13] 子曰、臧文仲、其竊位者與、知柳下惠之賢、而不與立也。\n[LY16.02] 【一節】孔子曰、天下有道、則禮樂征伐、自天子出、天下無道、則禮樂\n[LY16.12] 、死之日、民無德而稱焉、伯夷叔齊、餓于首陽之下、民到于今稱之。【二節】其斯之謂與。\n[LY17.03] 子曰、唯上知與下愚不移。\n[LY17.21] 、子生三年、然後免於父母之懷、夫三年之喪、天下之通喪也、予也、有三年之愛於其父母乎。\n[LY17.24] 君子亦有惡乎。子曰、有惡、惡稱人之惡者、惡居下流而訕上者、惡勇而無禮者、惡果敢而窒者。【二\n[LY18.02] 柳下惠為士師、三黜、人曰、子未可以去乎。曰、直道\n[LY18.05] 可追。已而已而、今之從政者殆而。【二節】孔子下、欲與之言。趨而辟之、不得與之言。\n[LY18.08] 一節】逸民、伯夷、叔齊、虞仲、夷逸、朱張、柳下惠、少連。【二節】子曰、不降其志、不辱其身、\n[LY18.09] 【三節】鼓方叔、入於河。播(tao2, 上兆下鼓)武、入於漢。【五節】少師陽、擊磬襄、入於\n[LY19.20] 子貢曰、紂之不善、不如是之甚也、是以君子惡居下流、天下之惡皆歸焉。\n[LY20.01] 之政行焉。【七節】興滅國、繼絕世、舉逸民、天下之民歸心焉。【八節】所重民、食、喪、祭。【九"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

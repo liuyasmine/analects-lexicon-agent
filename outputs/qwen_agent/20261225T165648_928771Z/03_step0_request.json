@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“與”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：无；这是第一次提出词义。\n你可以从候选预览中选择 0 到 4 个新的 passage_id 进一步核查。优先选看起来可能增加、区分或推翻现有义项的不同语境。如果当前证据已经足够，也可以选择空数组并停止。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY01.02] 古文：【一節】有子曰、其為人也孝弟、而好犯上者鮮矣、不好犯上、而好作亂者、未之有也。【二節】君子務本、本立、而道生、孝弟也者、其為仁之本與。\n英译：1. The philosopher Yu said, 'They are few who, being filial and fraternal, are fond of offending against their superiors. There have been none, who, not liking to offend against their superiors, have been fond of stirring up confusion. 2. 'The superior man bends his attention to what is radical. That being established, all practical courses naturally grow up. Filial piety and fraternal submission!-- are they not the root of all benevolent actions?'\n\n[LY01.04] 古文：曾子曰、吾日三省吾身、為人謀、而不忠乎、與朋友交、而不信乎、傳不習乎。\n英译：The philosopher Tsang said, 'I daily examine myself on three points:-- whether, in transacting business for others, I may have been not faithful;-- whether, in intercourse with friends, I may have been not sincere;-- whether I may have not mastered and practised the instructions of my teacher.'\n\n[LY01.07] 古文：子夏曰、賢賢易色、事父母、能竭其力、事君、能致其身、與朋友交、言而有信、雖曰未學、吾必謂之學矣。\n英译：Tsze-hsia said, 'If a man withdraws his mind from the love of beauty, and applies it as sincerely to the love of the virtuous; if, in serving his parents, he can exert his utmost strength; if, in serving his prince, he can devote his life; if, in his intercourse with his friends, his words are sincere:-- although men say that he has not learned, I will certainly say that he has.'\n\n[LY01.10] 古文：【一節】子禽問於子貢曰、夫子至於是邦也、必聞其政、求之與、抑與之與。【二節】子貢曰、夫子溫､良､恭､儉､讓、以得之、夫子之求之也、其諸異乎人之求之與。\n英译：1. Tsze-ch'in asked Tsze-kung, saying, 'When our master comes to any country, he does not fail to learn all about its government. Does he ask his information? or is it given to him?' 2. Tsze-kung said, 'Our master is benign, upright, courteous, temperate, and complaisant, and thus he gets his information. The master's mode of asking information!-- is it not different from that of other men?'\n\n可选的发现集候选预览（仅供决定下一次查看什么）：\n[LY01.15] 】子貢曰、詩云、如切如磋、如琢如磨、其斯之謂與。【三節】子曰、賜也、始可與言詩已矣、告諸往\n[LY02.09] 子曰、吾與回言終日、不違、如愚。退兒省其私、亦足以發、\n[LY03.04] 問禮之本。【二節】子曰、大哉問。【三節】禮、與其奢也、寧儉、喪、與其易也、寧戚。\n[LY03.06] 季氏旅於泰山。子謂冉有曰、女弗能救與。對曰、不能。子曰、嗚呼、曾謂泰山、不如林放\n[LY03.08] 。【三節】曰、禮後乎。子曰、起予者商也、始可與言詩已矣。\n[LY03.12] 一節】祭如在、祭神如神在。【二節】子曰、吾不與祭、如不祭。\n[LY03.13] 【一節】王孫賈問曰、與其媚於奧、寧媚於(zao4 上穴，中土，下黽\n[LY04.05] 【一節】子曰、富與貴、是人之所欲也、不以其道得之、不處也。貧與\n[LY04.09] 子曰、士志於道、而恥惡衣惡食者、未足與議也。\n[LY04.10] 子曰、君子之於天下也、無適也、無莫也、義之與比。\n[LY05.06] 子曰、道不行、乘桴浮于海、從我者、其由與。子路聞之喜。子曰、由也、好勇過我、無所取材\n[LY05.07] 四節】赤也何如。子曰、赤也、束帶立於朝、可使與賓客言也、不知其仁也。\n[LY05.08] 【一節】子謂子貢曰、女與回也、孰愈。【二節】對曰、賜也、何敢望回、回\n[LY05.16] 子曰、晏平仲善與人交、久而敬之。\n[LY05.21] 子在陳曰、歸與歸與、吾黨之小子狂簡、斐然成章、不知所以裁之\n[LY05.23] 子曰、孰謂微生高直、或乞醃焉、乞諸鄰而與之。\n[LY06.03] 【一節】子華使於齊、冉子為其母請粟。子曰、與之釜。請益。曰、與之庾。冉子與之粟五秉。【二\n[LY07.10] 【一節】子謂顏淵曰、用之則行、舍之則藏、惟我與爾有是夫。【二節】子路曰、子行三軍則誰與。【\n[LY07.23] 、二三子、以我為隱乎、吾無隱乎爾、吾無行而不與二三子者、是丘也、\n[LY07.28] 【一節】互鄉難與言、童子見、門人惑。【二節】子曰、與其進也、\n[LY07.31] 子與人歌、而善、必使反之、而後和之。\n[LY07.33] 子曰、若聖與仁、則吾豈敢、抑為之不厭、誨人不倦、則可謂云\n[LY08.06] 、可以寄百里之命、臨大節、而不可奪也、君子人與、君子人也。\n[LY08.18] 子曰、巍巍乎、舜禹之有天下也、而不與焉。\n[LY09.01] 子罕言、利、與命、與仁。\n[LY09.05] 不在茲乎。【三節】天之將喪斯文也、後死者不得與於斯文也、天之未喪斯文也、匡人其如予何。\n[LY09.06] 【一節】大宰問於子貢、曰、夫子聖者與、何其多能也。【二節】子貢曰、固天縱之將聖、\n[LY09.09] 子見齊衰者、冕衣裳者、與瞽者、見之、雖少必作、過之必趨。\n[LY09.12] 子貢曰、有美玉於斯、韞(du2 匚＋賣、與「櫝」同)而藏諸、求善賈而沽諸。子曰、沽之哉\n[LY09.19] 子曰、語之而不惰者、其回也與。\n[LY09.23] 子曰、法語之言、能無從乎、改之為貴、巽與之言、能無說乎、繹之為貴、說而不繹、從而不改\n[LY09.26] 【一節】子曰、衣敝縕袍、與衣孤貉者立、而不恥者、其由也與。【二節】不忮\n[LY10.02] 【一節】朝、與下大夫言、侃侃如也、與上大夫言、誾誾如也。【\n[LY10.03]  君召使擯、色勃如也、足躩如也。【二節】揖所與立、左右手、衣前後、檐如也。【三節】趨進、翼\n[LY10.16] 居不容。【二節】見齊衰者、雖狎必變、見冕者、與瞽者、雖褻必以貌。【三節】凶服者式之、式負版\n[LY11.07] 死、顏路請子之車、以為之(guo3 木+享、與槨同)。【二節】子曰、才不才、亦各言其子也、\n[LY11.15] 【一節】子貢問師與商也孰賢。子曰、師也過、商也不及。【二節】曰\n[LY11.19] 子張問善人之道。子曰、不踐(ji1、迂+亦、與跡同)、亦不入於室。\n[LY11.20] 子曰、論篤是與、君子者乎、色莊者乎。\n[LY11.25] 【一節】子路、曾(上析、下日、與晰同)、冉有、公西華、侍坐。【二節】子曰、以\n[LY12.05] 】死生有命、富貴在天。【四節】君子敬而無失、與人恭而有禮、四海之內、皆兄弟也、君子何患乎無\n[LY12.09] 足、如之何其徹也。【四節】對曰、百姓足、君孰與不足、百姓不足、君孰與足。\n[LY12.12] 【一節】子曰、片言可以折獄者、其由也與。【二節】子路無宿諾。\n[LY13.14] 、有政。子曰、其事也、如有政、雖不吾以、吾其與聞之。\n[LY14.18] 【一節】子貢曰、管仲非仁者與、桓公殺公子糾、不能死、又相之。【二節】子曰\n[LY14.26] 【一節】蘧伯玉使人於孔子。【二節】孔子與之坐、而問焉、曰、夫子何為。對曰、夫子欲寡其\n[LY14.38] 、吾力猶能肆諸市朝。【二節】子曰、道之將行也與、命也、道之將廢也與、命也、公伯寮其如命何。\n[LY14.47] 【一節】闕黨童子將命、或問之曰、益者與。【二節】子曰、吾見其居於位也、見其與先生並\n[LY15.04] 子曰、無為而治者、其舜也與、夫何為哉、恭己正南面而已矣。\n[LY15.07] 子曰、可與言、而不與之言、失人、不可與言、而與之言、失\n[LY15.13] 子曰、臧文仲、其竊位者與、知柳下惠之賢、而不與立也。\n[LY15.41] 、某在斯、某在斯。【二節】師冕出、子張問曰、與師言之道與。【三節】子曰、然、固相師之道也。\n[LY16.01] 將有事於顓臾。【三節】孔子曰、求、無乃爾是過與。【四節】夫顓臾、昔者、先王以為東蒙主、且在\n[LY16.12] 餓于首陽之下、民到于今稱之。【二節】其斯之謂與。\n[LY17.01] 、而往拜之。遇諸塗。【二節】謂孔子曰、來、予與爾言、曰、懷其寶而迷其邦、可謂仁乎。曰、不可\n[LY17.03] 子曰、唯上知與下愚不移。\n[LY17.10] 召南矣乎、人而不為周南召南、其猶正牆面而立也與。\n[LY17.12] 子曰、色厲而內荏、譬諸小人、其猶穿窬之盜也與。\n[LY17.15] 【一節】子曰、鄙夫、可與事君也與哉。【二節】其未得之也、患得之、既得\n[LY17.25] 子曰、唯女子與小人、為難養也、近之則不孫、遠之則怨。\n[LY18.05] 已而已而、今之從政者殆而。【二節】孔子下、欲與之言。趨而辟之、不得與之言。\n[LY18.08] 。【二節】子曰、不降其志、不辱其身、伯夷叔齊與。【三節】謂柳下惠少連、降志辱身矣、言中倫、\n[LY19.03] 於子張。子張曰、子夏云何。對曰、子夏曰、可者與之、其不可者拒之。子張曰、異乎吾所聞、君子尊\n[LY19.16] 曾子曰、堂堂乎張也、難與並為仁矣。\n[LY19.18] 子、孟莊子之孝也、其他可能也、其不改父之臣、與父之政、是難能也。\n[LY20.02] 虐、不戒視成、謂之暴、慢令致期、謂之賊、猶之與人也、出納之吝、謂之有司。"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

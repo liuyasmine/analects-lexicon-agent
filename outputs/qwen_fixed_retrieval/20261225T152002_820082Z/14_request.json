@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“德”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY01.09] 古文：曾子曰、慎終追遠、民德歸厚矣。\n英译：The philosopher Tsang said, 'Let there be a careful attention to perform the funeral rites to parents, and let them be followed when long gone with the ceremonies of sacrifice;-- then the virtue of the people will resume its proper excellence.'\n\n[LY02.03] 古文：【一節】子曰、道之以政、齊之以刑、民免而無恥。【二節】道之以德、齊之以禮、有恥且格。\n英译：1. The Master said, 'If the people be led by laws, and uniformity sought to be given them by punishments, they will try to avoid the punishment, but have no sense of shame. 2. 'If they be led by virtue, and uniformity sought to be given them by the rules of propriety, they will have the sense of shame, and moreover will become good.'\n\n[LY04.11] 古文：子曰、君子懷德、小人懷土、君子懷刑、小人懷惠。\n英译：The Master said, 'The superior man thinks of virtue; the small man thinks of comfort. The superior man thinks of the sanctions of law; the small man thinks of favours which he may receive.'\n\n[LY07.22] 古文：子曰、天生德於予、桓魋其如予何。\n英译：The Master said, 'Heaven produced the virtue that is in me. Hwan T'ui-- what can he do to me?'\n\n[LY08.01] 古文：子曰、太伯其可謂至德也已矣、三以天下讓、民無得而稱焉。\n英译：The Master said, 'T'ai-po may be said to have reached the highest point of virtuous action. Thrice he declined the kingdom, and the people in ignorance of his motives could not express their approbation of his conduct.'\n\n[LY09.17] 古文：子曰、吾未見好德、如好色者也。\n英译：The Master said, 'I have not seen one who loves virtue as he loves beauty.'\n\n[LY11.02] 古文：【一節】子曰、從我於陳蔡者、皆不及門也。【二節】德行、顏淵、閔子騫、冉伯牛、仲弓。言語、宰我、子貢。政事、冉有、李路。文學、子游、子夏。\n英译：1. The Master said, 'Of those who were with me in Ch'an and Ts'ai, there are none to be found to enter my door.' 2. Distinguished for their virtuous principles and practice, there were Yen Yuan, Min Tsze-ch'ien, Zan Po-niu, and Chung- kung; for their ability in speech, Tsai Wo and Tsze-kung; for their adminis- trative talents, Zan Yu and Chi Lu; for their literary acquirements, Tsze-yu and Tsze-hsia.\n\n[LY12.10] 古文：【一節】子張問崇德、辨惑。子曰、主忠信、徒義、崇德也。【二節】愛之欲其生、惡之欲其死、既欲其生、又欲其死、是惑也。誠不以富亦祇以異。\n英译：1. Tsze-chang having asked how virtue was to be exalted, and delusions to be discovered, the Master said, 'Hold faithfulness and sincerity as first principles, and be moving continually to what is right;-- this is the way to exalt one's virtue. 2. 'You love a man and wish him to live; you hate him and wish him to die. Having wished him to live, you also wish him to die. This is a case of delusion. 3. '\"It may not be on account of her being rich, yet you come to make a difference.\"'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "word": "仁",
+  "senses": [
+    {
+      "definition_zh": "仁爱、仁德，指内在的道德品质，表现为对他人的关爱与尊重。",
+      "definition_en": "A moral quality of benevolence and respect for others, reflecting inner virtue.",
+      "evidence_passage_ids": [
+        "LY01.02",
+        "LY04.02",
+        "LY04.05",
+        "LY04.06"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "已通过所有相关章节确认‘仁’的核心义项，无需进一步补查。"
+}

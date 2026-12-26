@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:32:03.568262Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"忠\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"忠诚，对他人或事务的忠实。\",\n      \"definition_en\": \"Faithfulness to others or to a task.\",\n      \"evidence_passage_ids\": [\"LY01.04\", \"LY02.20\"]\n    },\n    {\n      \"definition_zh\": \"真诚，不虚伪。\",\n      \"definition_en\": \"Sincerity, without hypocrisy.\",\n      \"evidence_passage_ids\": [\"LY04.15\"]\n    }\n  ],\n  \"next_passage_ids\": [\"LY12.14\", \"LY12.23\", \"LY14.08\", \"LY16.10\"],\n  \"decision_reason_zh\": \"当前证据已支持“忠”的两个义项，但需进一步核查是否还有其他含义或语境。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 31172086416,
+  "load_duration": 160991708,
+  "prompt_eval_count": 1241,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 10919335000,
+  "eval_count": 195,
+  "eval_duration": 19844754000
+}

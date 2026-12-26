@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“忠”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：{\"senses\": [{\"definition_zh\": \"忠诚，对他人或事务的忠实。\", \"definition_en\": \"Faithfulness to others or to a task.\", \"evidence_passage_ids\": [\"LY01.04\", \"LY02.20\"]}, {\"definition_zh\": \"真诚，不虚伪。\", \"definition_en\": \"Sincerity, without hypocrisy.\", \"evidence_passage_ids\": [\"LY04.15\"]}]}\n本轮必须完成词条；next_passage_ids 返回空数组。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY01.04] 古文：曾子曰、吾日三省吾身、為人謀、而不忠乎、與朋友交、而不信乎、傳不習乎。\n英译：The philosopher Tsang said, 'I daily examine myself on three points:-- whether, in transacting business for others, I may have been not faithful;-- whether, in intercourse with friends, I may have been not sincere;-- whether I may have not mastered and practised the instructions of my teacher.'\n\n[LY02.20] 古文：季康子問使民敬忠以勤、如之何。子曰、臨之以莊、則敬、孝慈、則忠、舉善而教不能、則勤。\n英译：Chi K'ang asked how to cause the people to reverence their ruler, to be faithful to him, and to go on to nerve themselves to virtue. The Master said, 'Let him preside over them with gravity;-- then they will reverence him. Let him be filial and kind to all;-- then they will be faithful to him. Let him advance the good and teach the incompetent;-- then they will eagerly seek to be virtuous.'\n\n[LY04.15] 古文：【一節】子曰、參乎、吾道一以貫之。曾子曰、唯。【二節】子出、門人問曰、何謂也。曾子曰、夫子之道、忠恕而已矣。\n英译：1. The Master said, 'Shan, my doctrine is that of an all-pervading unity.' The disciple Tsang replied, 'Yes.' 2. The Master went out, and the other disciples asked, saying, 'What do his words mean?' Tsang said, 'The doctrine of our master is to be true to the principles of our nature and the benevolent exercise of them to others,-- this and nothing more.'\n\n[LY12.10] 古文：【一節】子張問崇德、辨惑。子曰、主忠信、徒義、崇德也。【二節】愛之欲其生、惡之欲其死、既欲其生、又欲其死、是惑也。誠不以富亦祇以異。\n英译：1. Tsze-chang having asked how virtue was to be exalted, and delusions to be discovered, the Master said, 'Hold faithfulness and sincerity as first principles, and be moving continually to what is right;-- this is the way to exalt one's virtue. 2. 'You love a man and wish him to live; you hate him and wish him to die. Having wished him to live, you also wish him to die. This is a case of delusion. 3. '\"It may not be on account of her being rich, yet you come to make a difference.\"'\n\n[LY12.14] 古文：子張問政。子曰、居之無倦、行之以忠。\n英译：Tsze-chang asked about government. The Master said, 'The art of governing is to keep its affairs before the mind without weariness, and to practise them with undeviating consistency.'\n\n[LY12.23] 古文：子貢問友。子曰、忠告而善道之、不可則止、毋自辱焉。\n英译：Tsze-kung asked about friendship. The Master said, 'Faithfully admonish your friend, and skillfully lead him on. If you find him impracticable, stop. Do not disgrace yourself.'\n\n[LY14.08] 古文：子曰、愛之、能勿勞乎、忠焉、能勿誨乎。\n英译：The Master said, 'Can there be love which does not lead to strictness with its object? Can there be loyalty which does not lead to the instruction of its object?'\n\n[LY16.10] 古文：孔子曰、君子有九思、視思明、聽思聰、色思溫、貌思恭、言思忠、事思敬、疑思問、忿思難、見得思義。\n英译：Confucius said, 'The superior man has nine things which are subjects with him of thoughtful consideration. In regard to the use of his eyes, he is anxious to see clearly. In regard to the use of his ears, he is anxious to hear distinctly. In regard to his countenance, he is anxious that it should be benign. In regard to his demeanor, he is anxious that it should be respectful. In regard to his speech, he is anxious that it should be sincere. In regard to his doing of business, he is anxious that it should be reverently careful. In regard to what he doubts about, he is anxious to question others. When he is angry, he thinks of the difficulties (his anger may involve him in). When he sees gain to be got, he thinks of righteousness.'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

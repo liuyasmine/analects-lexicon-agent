@@ -1,0 +1,38 @@
+{
+  "word": "居",
+  "senses": [
+    {
+      "definition_zh": "居住，安身之处",
+      "definition_en": "to dwell, to reside",
+      "evidence_passage_ids": [
+        "LY01.14",
+        "LY09.13",
+        "LY14.03"
+      ]
+    },
+    {
+      "definition_zh": "处于某种状态或位置",
+      "definition_en": "to be in a state or position",
+      "evidence_passage_ids": [
+        "LY03.26",
+        "LY07.04"
+      ]
+    },
+    {
+      "definition_zh": "安于某种生活或状态",
+      "definition_en": "to be content with a certain way of life or condition",
+      "evidence_passage_ids": [
+        "LY07.04"
+      ]
+    },
+    {
+      "definition_zh": "居住的地方或环境",
+      "definition_en": "a place of residence or environment",
+      "evidence_passage_ids": [
+        "LY09.13"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已完成词条补查，所有义项均有明确证据支持。"
+}

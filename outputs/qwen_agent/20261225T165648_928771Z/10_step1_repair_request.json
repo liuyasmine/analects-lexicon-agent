@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“後”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：{\"senses\": [{\"definition_zh\": \"在……之后，表示时间或顺序上的后置\", \"definition_en\": \"after, in the order of time or sequence\", \"evidence_passage_ids\": [\"LY05.19\", \"LY06.13\", \"LY06.16\"]}, {\"definition_zh\": \"在……之后，表示行为或结果的后置\", \"definition_en\": \"after, in the context of action or result\", \"evidence_passage_ids\": [\"LY06.13\", \"LY06.16\"]}, {\"definition_zh\": \"在……之后，表示地位或身份的后置\", \"definition_en\": \"after, in the context of status or position\", \"evidence_passage_ids\": []}]}\n本轮必须完成词条；next_passage_ids 返回空数组。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY03.08] 古文：子夏問曰、巧笑倩兮、美目盼兮、素以為絢兮。何為也。【二節】子曰、繪事後素。【三節】曰、禮後乎。子曰、起予者商也、始可與言詩已矣。\n英译：1. Tsze-hsia asked, saying, 'What is the meaning of the passage-- \"The pretty dimples of her artful smile! The well-defined black and white of her eye! The plain ground for the colours?\"' 2. The Master said, 'The business of laying on the colours follows (the preparation of) the plain ground.' 3. 'Ceremonies then are a subsequent thing?' The Master said, 'It is Shang who can bring out my meaning. Now I can begin to talk about the odes with him.'\n\n[LY05.19] 古文：季文子三思而後行。子聞之曰、再、斯可矣。\n英译：Chi Wan thought thrice, and then acted. When the Master was informed of it, he said, 'Twice may do.'\n\n[LY06.13] 古文：子曰、孟之反不伐、奔而殿、將入門、策其馬、曰、非敢後也、馬不進也。\n英译：The Master said, 'Mang Chih-fan does not boast of his merit. Being in the rear on an occasion of flight, when they were about to enter the gate, he whipped up his horse, saying, \"It is not that I dare to be last. My horse would not advance.\"'\n\n[LY06.16] 古文：子曰、質勝文則野、文勝質則史、文質彬彬、然後君子。\n英译：The Master said, 'Where the solid qualities are in excess of accomplishments, we have rusticity; where the accomplishments are in excess of the solid qualities, we have the manners of a clerk. When the accomplishments and solid qualities are equally blended, we then have the man of virtue.'\n\n[LY09.27] 古文：子曰、歲寒、然後知松柏之後彫也。\n英译：The Master said, 'When the year becomes cold, then we know how the pine and the cypress are the last to lose their leaves.'\n\n[LY15.37] 古文：子曰、事君敬其事、而後其食。\n英译：The Master said, 'A minister, in serving his prince, reverently discharges his duties, and makes his emolument a secondary consideration.'\n上次回答的引用无效。请重新核对以下草稿，完整返回修正后的词条。每个义项只引用已读全文的章号，不重复，也不要把预览当成证据。没有充分依据的义项请删除。若需要补查，请将新章号只放在 next_passage_ids 中。已读章号：LY03.08、LY05.19、LY06.13、LY06.16、LY09.27、LY15.37\n原草稿：{\"word\": \"後\", \"senses\": [{\"definition_zh\": \"在……之后，表示时间或顺序上的后置\", \"definition_en\": \"after, in the order of time or sequence\", \"evidence_passage_ids\": [\"LY05.19\", \"LY06.13\", \"LY06.16\", \"LY09.27\", \"LY15.37\"]}, {\"definition_zh\": \"在……之后，表示行为或结果的后置\", \"definition_en\": \"after, in the context of action or result\", \"evidence_passage_ids\": [\"LY06.13\", \"LY06.16\"]}, {\"definition_zh\": \"在……之后，表示地位或身份的后置\", \"definition_en\": \"after, in the context of status or position\", \"evidence_passage_ids\": []}], \"next_passage_ids\": [], \"decision_reason_zh\": \"本轮已完成词条，无需进一步补查。\"}"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

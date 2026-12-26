@@ -1,0 +1,104 @@
+{
+  "word": "後",
+  "initial_passage_ids": [
+    "LY03.08",
+    "LY05.19",
+    "LY06.13",
+    "LY06.16"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY03.08",
+        "LY05.19",
+        "LY06.13",
+        "LY06.16"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "後",
+      "excluded_ids": [
+        "LY03.08",
+        "LY05.19",
+        "LY06.13",
+        "LY06.16"
+      ],
+      "candidate_count": 20,
+      "result_ids": [
+        "LY06.20",
+        "LY07.31",
+        "LY08.03",
+        "LY09.05",
+        "LY09.10",
+        "LY09.14",
+        "LY09.27",
+        "LY10.03",
+        "LY10.18",
+        "LY11.01",
+        "LY11.07",
+        "LY11.22",
+        "LY11.24",
+        "LY11.25",
+        "LY14.15",
+        "LY14.22",
+        "LY15.37",
+        "LY16.01",
+        "LY17.21",
+        "LY19.10"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY09.27",
+        "LY15.37"
+      ]
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "10_step0_request.json",
+      "response_file": "10_step0_response.json",
+      "seen_passage_ids": [
+        "LY03.08",
+        "LY05.19",
+        "LY06.13",
+        "LY06.16"
+      ],
+      "requested_next_ids": [
+        "LY09.27",
+        "LY15.37"
+      ],
+      "selected_next_ids": [
+        "LY09.27",
+        "LY15.37"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [
+        "LY11.01",
+        "LY14.15"
+      ],
+      "decision_reason_zh": "当前证据已支持多个义项，需进一步核查是否还有其他语境可能增加或区分义项。",
+      "prompt_tokens": 1789,
+      "generated_tokens": 270,
+      "duration_ns": 41954522459
+    }
+  ],
+  "stop_reason": null,
+  "citation_retries": [
+    {
+      "step": 1,
+      "rejected_response": "10_step1_response.json",
+      "prompt_tokens": 1165,
+      "generated_tokens": 242,
+      "duration_ns": 29552745000,
+      "error": "Invalid evidence IDs for 後; inspect the saved response."
+    }
+  ]
+}

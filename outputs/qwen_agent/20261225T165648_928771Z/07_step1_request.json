@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“仁”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：{\"senses\": [{\"definition_zh\": \"仁爱、仁德，指内在的道德品质，表现为对他人的关爱与尊重。\", \"definition_en\": \"A moral quality of benevolence and respect for others, reflecting inner virtue.\", \"evidence_passage_ids\": [\"LY01.02\", \"LY04.02\"]}]}\n本轮必须完成词条；next_passage_ids 返回空数组。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY01.02] 古文：【一節】有子曰、其為人也孝弟、而好犯上者鮮矣、不好犯上、而好作亂者、未之有也。【二節】君子務本、本立、而道生、孝弟也者、其為仁之本與。\n英译：1. The philosopher Yu said, 'They are few who, being filial and fraternal, are fond of offending against their superiors. There have been none, who, not liking to offend against their superiors, have been fond of stirring up confusion. 2. 'The superior man bends his attention to what is radical. That being established, all practical courses naturally grow up. Filial piety and fraternal submission!-- are they not the root of all benevolent actions?'\n\n[LY01.03] 古文：子曰、巧言令色、鮮矣仁。\n英译：The Master said, 'Fine words and an insinuating appearance are seldom associated with true virtue.'\n\n[LY04.01] 古文：子曰、里仁為美、擇不處仁、焉得知。\n英译：The Master said, 'It is virtuous manners which constitute the excellence of a neighborhood. If a man in selecting a residence, do not fix on one where such prevail, how can he be wise?'\n\n[LY04.02] 古文：子曰、不仁者、不可以久處約、不可以長處樂、仁者安仁、知者利仁。\n英译：The Master said, 'Those who are without virtue cannot abide long either in a condition of poverty and hardship, or in a condition of enjoyment. The virtuous rest in virtue; the wise desire virtue.'\n\n[LY04.05] 古文：【一節】子曰、富與貴、是人之所欲也、不以其道得之、不處也。貧與賤、是人之所惡也、不以其道得之、不去也。【二節】君子去仁、惡乎成名。【三節】君子無終食之間違仁、造次必於是、顛沛必於是。\n英译：1. The Master said, 'Riches and honours are what men desire. If it cannot be obtained in the proper way, they should not be held. Poverty and meanness are what men dislike. If it cannot be avoided in the proper way, they should not be avoided. 2. 'If a superior man abandon virtue, how can he fulfil the requirements of that name? 3. 'The superior man does not, even for the space of a single meal, act contrary to virtue. In moments of haste, he cleaves to it. In seasons of danger, he cleaves to it.'\n\n[LY04.06] 古文：【一節】子曰、我未見好仁者、惡不仁者、好仁者、無以尚之、惡不仁者、其為仁矣、不使不仁者、加乎其身。【二節】有能一日用其力於仁矣乎、我未見力不足者。【三節】蓋有之矣、我未之見也。\n英译：1. The Master said, 'I have not seen a person who loved virtue, or one who hated what was not virtuous. He who loved virtue, would esteem nothing above it. He who hated what is not virtuous, would practise virtue in such a way that he would not allow anything that is not virtuous to approach his person. 2. 'Is any one able for one day to apply his strength to virtue? I have not seen the case in which his strength would be insufficient. 3. 'Should there possibly be any such case, I have not seen it.'\n\n[LY04.07] 古文：子曰、人之過也、各於其黨、觀過、斯知仁矣。\n英译：The Master said, 'The faults of men are characteristic of the class to which they belong. By observing a man's faults, it may be known that he is virtuous.'\n\n[LY05.04] 古文：【一節】或曰、雍也仁、而不佞。【二節】子曰、焉用佞、禦人以口給、屢憎於人、不知其仁、焉用佞。\n英译：1. Some one said, 'Yung is truly virtuous, but he is not ready with his tongue.' 2. The Master said, 'What is the good of being ready with the tongue? They who encounter men with smartnesses of speech for the most part procure themselves hatred. I know not whether he be truly virtuous, but why should he show readiness of the tongue?'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

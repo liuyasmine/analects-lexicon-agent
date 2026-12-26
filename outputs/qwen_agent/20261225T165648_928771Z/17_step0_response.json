@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:18:50.785291Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"非\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"否定，不\",\n      \"definition_en\": \"negation, not\",\n      \"evidence_passage_ids\": [\"LY05.11\"]\n    },\n    {\n      \"definition_zh\": \"不是，非同寻常\",\n      \"definition_en\": \"not, not the same as\",\n      \"evidence_passage_ids\": [\"LY07.19\"]\n    },\n    {\n      \"definition_zh\": \"非公事，非正式场合\",\n      \"definition_en\": \"not related to official business, not in an official context\",\n      \"evidence_passage_ids\": [\"LY06.12\"]\n    }\n  ],\n  \"next_passage_ids\": [\"LY11.03\", \"LY12.01\", \"LY15.28\"],\n  \"decision_reason_zh\": \"当前证据已支持多个义项，需进一步核查是否还有其他含义或区分现有义项。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 29796624667,
+  "load_duration": 19404625,
+  "prompt_eval_count": 1352,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 11002916000,
+  "eval_count": 220,
+  "eval_duration": 18648989000
+}

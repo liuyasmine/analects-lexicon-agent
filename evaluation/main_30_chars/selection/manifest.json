@@ -1,0 +1,185 @@
+{
+  "protocol": "rule30_v1",
+  "method": "chapter_frequency_stratified_random",
+  "candidate_count": 73,
+  "selected_count": 30,
+  "discovery_chapters": 349,
+  "minimum_chapters": 8,
+  "minimum_reference_candidate_senses": 2,
+  "excluded_pilot_words": [
+    "信",
+    "道"
+  ],
+  "seed": 42,
+  "sort_order": "normalized chapter frequency descending, then normalized character Unicode ascending",
+  "sampling": "Python random.Random(42).sample; high, middle, low in that order; 10 per group",
+  "strata": [
+    {
+      "name": "high",
+      "rank_start": 1,
+      "rank_end": 24,
+      "pool_size": 24,
+      "selected": 10
+    },
+    {
+      "name": "middle",
+      "rank_start": 25,
+      "rank_end": 48,
+      "pool_size": 24,
+      "selected": 10
+    },
+    {
+      "name": "low",
+      "rank_start": 49,
+      "rank_end": 73,
+      "pool_size": 25,
+      "selected": 10
+    }
+  ],
+  "normalization": "OpenCC t2s, character by character; strip trailing digits from BNU headwords",
+  "reference_count_unit": "distinct (word_id, sense_id) within each normalized headword",
+  "surface_form_rule": "most discovery chapters among source forms; ties by Unicode",
+  "reference_aliases": {
+    "而": [
+      "而"
+    ],
+    "君": [
+      "君"
+    ],
+    "與": [
+      "与1",
+      "与2",
+      "与3"
+    ],
+    "問": [
+      "问"
+    ],
+    "知": [
+      "知"
+    ],
+    "言": [
+      "言"
+    ],
+    "仁": [
+      "仁"
+    ],
+    "得": [
+      "得"
+    ],
+    "下": [
+      "下"
+    ],
+    "後": [
+      "后1",
+      "后2"
+    ],
+    "欲": [
+      "欲"
+    ],
+    "諸": [
+      "诸"
+    ],
+    "居": [
+      "居1",
+      "居2"
+    ],
+    "德": [
+      "德"
+    ],
+    "過": [
+      "过"
+    ],
+    "使": [
+      "使"
+    ],
+    "非": [
+      "非"
+    ],
+    "生": [
+      "生"
+    ],
+    "上": [
+      "上"
+    ],
+    "師": [
+      "师"
+    ],
+    "直": [
+      "直"
+    ],
+    "中": [
+      "中1",
+      "中2"
+    ],
+    "將": [
+      "将1",
+      "将2",
+      "将3"
+    ],
+    "朝": [
+      "朝"
+    ],
+    "疾": [
+      "疾"
+    ],
+    "亡": [
+      "亡"
+    ],
+    "舉": [
+      "举"
+    ],
+    "多": [
+      "多"
+    ],
+    "忠": [
+      "忠"
+    ],
+    "說": [
+      "说"
+    ]
+  },
+  "selected_words": [
+    "而",
+    "君",
+    "與",
+    "問",
+    "知",
+    "言",
+    "仁",
+    "得",
+    "下",
+    "後",
+    "欲",
+    "諸",
+    "居",
+    "德",
+    "過",
+    "使",
+    "非",
+    "生",
+    "上",
+    "師",
+    "直",
+    "中",
+    "將",
+    "朝",
+    "疾",
+    "亡",
+    "舉",
+    "多",
+    "忠",
+    "說"
+  ],
+  "uses_dev_or_test": false,
+  "uses_model_outputs": false,
+  "uses_reference_glosses_or_translation": false,
+  "verified_polysemy_in_analects": false,
+  "python_version": "3.12.14",
+  "opencc_version": "0.1.7",
+  "input_sha256": {
+    "discovery.jsonl": "24e0f6fa0dfc352294fe697d923de92fe0076d5092dd0723fe522c2935ee1181",
+    "bnu_workbook.xlsx": "82e09ea138e4cb12187ea4c6c65b970d7eab23ce40f2c550b266b9bb99629c25"
+  },
+  "script_sha256": "d32e4379721e5509c9eaa8a1d098a7bd56fa1493977b89e403a206a535001db7",
+  "history_note": "This explicit sampling rule was introduced after the earlier qualitative 30-character selection; it is a revised protocol, not an original preregistration."
+}

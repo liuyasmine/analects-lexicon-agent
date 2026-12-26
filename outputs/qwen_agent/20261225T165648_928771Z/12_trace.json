@@ -1,0 +1,137 @@
+{
+  "word": "諸",
+  "initial_passage_ids": [
+    "LY01.10",
+    "LY01.15",
+    "LY02.19",
+    "LY03.05"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.10",
+        "LY01.15",
+        "LY02.19",
+        "LY03.05"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "諸",
+      "excluded_ids": [
+        "LY01.10",
+        "LY01.15",
+        "LY02.19",
+        "LY03.05"
+      ],
+      "candidate_count": 20,
+      "result_ids": [
+        "LY05.11",
+        "LY05.23",
+        "LY07.34",
+        "LY09.12",
+        "LY11.21",
+        "LY11.25",
+        "LY12.11",
+        "LY12.22",
+        "LY13.02",
+        "LY13.15",
+        "LY14.17",
+        "LY14.18",
+        "LY14.38",
+        "LY15.20",
+        "LY16.02",
+        "LY17.01",
+        "LY17.07",
+        "LY17.12",
+        "LY19.17",
+        "LY19.18"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY09.12",
+        "LY11.21",
+        "LY14.17",
+        "LY14.18"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "諸",
+      "sense_count": 2
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "12_step0_request.json",
+      "response_file": "12_step0_response.json",
+      "seen_passage_ids": [
+        "LY01.10",
+        "LY01.15",
+        "LY02.19",
+        "LY03.05"
+      ],
+      "requested_next_ids": [
+        "LY09.12",
+        "LY11.21",
+        "LY14.17",
+        "LY14.18"
+      ],
+      "selected_next_ids": [
+        "LY09.12",
+        "LY11.21",
+        "LY14.17",
+        "LY14.18"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "当前证据支持'諸'作为代词的两种含义，但需要进一步核查是否在其他语境中存在不同用法。",
+      "prompt_tokens": 1996,
+      "generated_tokens": 250,
+      "duration_ns": 37546009167
+    },
+    {
+      "step": 1,
+      "request_file": "12_step1_request.json",
+      "response_file": "12_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.10",
+        "LY01.15",
+        "LY02.19",
+        "LY03.05",
+        "LY09.12",
+        "LY11.21",
+        "LY14.17",
+        "LY14.18"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "本轮已完成词条补查，无需进一步查找。",
+      "prompt_tokens": 2144,
+      "generated_tokens": 203,
+      "duration_ns": 35191543000
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY01.10",
+    "LY01.15",
+    "LY02.19",
+    "LY03.05",
+    "LY09.12",
+    "LY11.21",
+    "LY14.17",
+    "LY14.18"
+  ],
+  "final_sense_count": 2
+}

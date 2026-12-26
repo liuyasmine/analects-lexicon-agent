@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:11:22.14074Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"欲\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"想要，希望\",\n      \"definition_en\": \"to desire, to wish\",\n      \"evidence_passage_ids\": [\"LY02.04\", \"LY03.10\", \"LY04.05\", \"LY04.24\", \"LY13.17\"]\n    },\n    {\n      \"definition_zh\": \"欲望，私欲\",\n      \"definition_en\": \"desire, lust\",\n      \"evidence_passage_ids\": [\"LY04.05\", \"LY14.01\"]\n    }\n  ],\n  \"next_passage_ids\": [],\n  \"decision_reason_zh\": \"已通过所有查看章节确认“欲”的两个义项，无需进一步补查。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 23256937416,
+  "load_duration": 18854125,
+  "prompt_eval_count": 1354,
+  "prompt_eval_cached_count": 182,
+  "prompt_eval_duration": 10042203000,
+  "eval_count": 179,
+  "eval_duration": 13045380000
+}

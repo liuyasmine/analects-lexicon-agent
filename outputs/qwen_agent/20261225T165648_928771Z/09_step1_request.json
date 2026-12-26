@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“下”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：{\"senses\": [{\"definition_zh\": \"地位低的人或下位者\", \"definition_en\": \"a person of lower status or position\", \"evidence_passage_ids\": [\"LY05.14\"]}, {\"definition_zh\": \"向下，位置低处\", \"definition_en\": \"downward, lower position\", \"evidence_passage_ids\": []}]}\n本轮必须完成词条；next_passage_ids 返回空数组。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY03.13] 古文：【一節】王孫賈問曰、與其媚於奧、寧媚於(zao4 上穴，中土，下黽)、何謂也。【二節】子曰、不然、獲罪於天、無所禱也。\n英译：1. Wang-sun Chia asked, saying, 'What is the meaning of the saying, \"It is better to pay court to the furnace than to the south-west corner?\"' 2. The Master said, 'Not so. He who offends against Heaven has none to whom he can pray.'\n\n[LY04.10] 古文：子曰、君子之於天下也、無適也、無莫也、義之與比。\n英译：The Master said, 'The superior man, in the world, does not set his mind either for anything, or against anything; what is right he will follow.'\n\n[LY05.14] 古文：子貢問曰、孔文子、何以謂之文也。子曰、敏而好學、不恥下問、是以謂之文也。\n英译：Tsze-kung asked, saying, 'On what ground did Kung-wan get that title of Wan?' The Master said, 'He was of an active nature and yet fond of learning, and he was not ashamed to ask and learn of his inferiors!-- On these grounds he has been styled Wan.'\n\n[LY06.19] 古文：子曰、中人以上、可以語上也、中人以下、不可以語上也。\n英译：The Master said, 'To those whose talents are above mediocrity, the highest subjects may be announced. To those who are below mediocrity, the highest subjects may not be announced.'\n\n[LY14.37] 古文：【一節】子曰、莫我知也夫。【二節】子貢曰、何為其莫知子也。子曰、不怨天、不尤人、下學而上達、知我者其天乎。\n英译：1. The Master said, 'Alas! there is no one that knows me.' 2. Tsze-kung said, 'What do you mean by thus saying-- that no one knows you?' The Master replied, 'I do not murmur against Heaven. I do not grumble against men. My studies lie low, and my penetration rises high. But there is Heaven;-- that knows me!'\n\n[LY15.13] 古文：子曰、臧文仲、其竊位者與、知柳下惠之賢、而不與立也。\n英译：The Master said, 'Was not Tsang Wan like one who had stolen his situation? He knew the virtue and the talents of Hui of Liu-hsia, and yet did not procure that he should stand with him in court.'\n\n[LY18.05] 古文：【一節】楚狂接輿歌而過孔子、曰、鳳兮鳳兮、何德之衰、往者不可諫、來者猶可追。已而已而、今之從政者殆而。【二節】孔子下、欲與之言。趨而辟之、不得與之言。\n英译：1. The madman of Ch'u, Chieh-yu, passed by Confucius, singing and saying, 'O FANG! O FANG! How is your virtue degenerated! As to the past, reproof is useless; but the future may still be provided against. Give up your vain pursuit. Give up your vain pursuit. Peril awaits those who now engage in affairs of government.' 2. Confucius alighted and wished to converse with him, but Chieh-yu hastened away, so that he could not talk with him."
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

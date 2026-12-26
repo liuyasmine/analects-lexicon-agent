@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T15:30:54.077928Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"多\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"数量大，数量多\",\n      \"definition_en\": \"large in number\"\n    },\n    {\n      \"definition_zh\": \"有才学，有多种技能\",\n      \"definition_en\": \"skilled in many things\"\n    },\n    {\n      \"definition_zh\": \"广泛地了解，见识多\",\n      \"definition_en\": \"well-informed\"\n    },\n    {\n      \"definition_zh\": \"多有，多见，广泛接触\",\n      \"definition_en\": \"frequently encountered\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 25962602750,
+  "load_duration": 1279000,
+  "prompt_eval_count": 1589,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 13100604000,
+  "eval_count": 134,
+  "eval_duration": 12769197000
+}

@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“舉”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：无；这是第一次提出词义。\n你可以从候选预览中选择 0 到 4 个新的 passage_id 进一步核查。优先选看起来可能增加、区分或推翻现有义项的不同语境。如果当前证据已经足够，也可以选择空数组并停止。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY02.19] 古文：哀公聞曰、何為則民服。孔子對曰、舉直錯諸枉、則民服、舉枉錯諸直、則民不服。\n英译：The Duke Ai asked, saying, 'What should be done in order to secure the submission of the people?' Confucius replied, 'Advance the upright and set aside the crooked, then the people will submit. Advance the crooked and set aside the upright, then the people will not submit.'\n\n[LY02.20] 古文：季康子問使民敬忠以勤、如之何。子曰、臨之以莊、則敬、孝慈、則忠、舉善而教不能、則勤。\n英译：Chi K'ang asked how to cause the people to reverence their ruler, to be faithful to him, and to go on to nerve themselves to virtue. The Master said, 'Let him preside over them with gravity;-- then they will reverence him. Let him be filial and kind to all;-- then they will be faithful to him. Let him advance the good and teach the incompetent;-- then they will eagerly seek to be virtuous.'\n\n[LY07.08] 古文：子曰、不憤不啟、不悱不發、舉一隅、不以三隅反、則不復也。\n英译：The Master said, 'I do not open up the truth to one who is not eager to get knowledge, nor help out any one who is not anxious to explain himself. When I have presented one corner of a subject to any one, and he cannot from it learn the other three, I do not repeat my lesson.'\n\n[LY10.18] 古文：【一節】色斯舉矣、翔而後集。【二節】曰、山梁雌雉、時哉時哉。子路共之、三嗅而作。\n英译：1. Seeing the countenance, it instantly rises. It flies round, and by and by settles. 2. The Master said, 'There is the hen-pheasant on the hill bridge. At its season! At its season!' Tsze-lu made a motion to it. Thrice it smelt him and then rose.\n\n可选的发现集候选预览（仅供决定下一次查看什么）：\n[LY12.22] 子曰、知人。【二節】樊遲未達。【三節】子曰、舉直錯諸枉、能使枉者直。【四節】樊遲退、見子夏\n[LY13.02] 】仲弓為李氏宰、問政。子曰、先有司、赦小過、舉賢才。【二節】曰、焉知賢才而舉之。曰、舉爾所\n[LY15.22] 子曰、君子不以言舉人、不以人廢言。\n[LY20.01] 廢官、四方之政行焉。【七節】興滅國、繼絕世、舉逸民、天下之民歸心焉。【八節】所重民、食、喪"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“中”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：无；这是第一次提出词义。\n你可以从候选预览中选择 0 到 4 个新的 passage_id 进一步核查。优先选看起来可能增加、区分或推翻现有义项的不同语境。如果当前证据已经足够，也可以选择空数组并停止。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY03.13] 古文：【一節】王孫賈問曰、與其媚於奧、寧媚於(zao4 上穴，中土，下黽)、何謂也。【二節】子曰、不然、獲罪於天、無所禱也。\n英译：1. Wang-sun Chia asked, saying, 'What is the meaning of the saying, \"It is better to pay court to the furnace than to the south-west corner?\"' 2. The Master said, 'Not so. He who offends against Heaven has none to whom he can pray.'\n\n[LY06.19] 古文：子曰、中人以上、可以語上也、中人以下、不可以語上也。\n英译：The Master said, 'To those whose talents are above mediocrity, the highest subjects may be announced. To those who are below mediocrity, the highest subjects may not be announced.'\n\n[LY07.15] 古文：子曰、飯疏食飲水、曲肱而枕之、樂亦在其中矣、不義而富且貴、於我如浮雲。\n英译：The Master said, 'With coarse rice to eat, with water to drink, and my bended arm for a pillow;-- I have still joy in the midst of these things. Riches and honours acquired by unrighteousness, are to me as a floating cloud.'\n\n[LY10.04] 古文：【一節】入公門、鞠躬如也、如不容。【二節】立不中門、行不履閾。【三節】過位、色勃如也、足躩如也、其言似不足者。【四節】攝齊升堂、鞠躬如也、屏氣似不息者。【五節】出、降一等、逞顏色、怡怡如也、沒階、趨進、翼如也、復其位、踧踖如也。\n英译：1. When he entered the palace gate, he seemed to bend his body, as if it were not sufficient to admit him. 2. When he was standing, he did not occupy the middle of the gate-way; when he passed in or out, he did not tread upon the threshold. 3. When he was passing the vacant place of the prince, his countenance appeared to change, and his legs to bend under him, and his words came as if he hardly had breath to utter them. 4. He ascended the reception hall, holding up his robe with both his hands, and his body bent; holding in his breath also, as if he dared not breathe. 5. When he came out from the audience, as soon as he had descended one step, he began to relax his countenance, and had a satisfied look. When he had got to the bottom of the steps, he advanced rapidly to his place, with his arms like wings, and on occupying it, his manner still showed respectful uneasiness.\n\n可选的发现集候选预览（仅供决定下一次查看什么）：\n[LY10.17] 【一節】升車、必正立、執綏。【二節】車中、不內顧、不疾言、不親指。\n[LY11.18] 庶乎屢空。【二節】賜不受命、而貨殖焉、億則屢中。\n[LY13.03] 六節】事不成、則禮樂不興、禮樂不興、則刑罰不中、刑罰不中、則民無所措手足。【七節】故君子名\n[LY16.01] 節】夫顓臾、昔者、先王以為東蒙主、且在邦域之中矣、是社稷之臣也、何以伐為。【五節】冉有曰、\n[LY17.07] 子曰、親於其身、為不善者、君子不入也、佛肸以中牟畔、子之往也、如之何。【三節】子曰、然、有\n[LY18.08] 叔齊與。【三節】謂柳下惠少連、降志辱身矣、言中倫、行中慮、其斯而已矣。【四節】謂虞仲夷逸、\n[LY19.06] 子夏曰、博學而篤志、切問而近思、仁在其中矣。\n[LY20.01] 一節】堯曰、咨、爾舜、天之曆數在爾躬、允執其中、四海困窮、天祿永終。【二節】舜亦以命禹。【"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

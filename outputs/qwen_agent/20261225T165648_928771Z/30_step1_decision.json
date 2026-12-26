@@ -1,0 +1,42 @@
+{
+  "word": "說",
+  "senses": [
+    {
+      "definition_zh": "喜悦，快乐",
+      "definition_en": "joy, pleasure",
+      "evidence_passage_ids": [
+        "LY01.01"
+      ]
+    },
+    {
+      "definition_zh": "信服，顺从",
+      "definition_en": "to be convinced, to be persuaded",
+      "evidence_passage_ids": [
+        "LY09.23"
+      ]
+    },
+    {
+      "definition_zh": "悦纳，接受",
+      "definition_en": "to accept, to be pleased with",
+      "evidence_passage_ids": [
+        "LY11.03"
+      ]
+    },
+    {
+      "definition_zh": "使人心悦诚服",
+      "definition_en": "to make people pleased and convinced",
+      "evidence_passage_ids": [
+        "LY13.25"
+      ]
+    },
+    {
+      "definition_zh": "传播，讲述",
+      "definition_en": "to spread, to tell",
+      "evidence_passage_ids": [
+        "LY17.14"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已完成所有义项的证据收集，无需进一步补查。"
+}

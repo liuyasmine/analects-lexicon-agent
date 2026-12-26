@@ -21,7 +21,7 @@ OUTPUT = PROJECT_ROOT / "data/splits"
 SEED = 42
 DISCOVERY_RATIO = 0.70
 DEV_RATIO = 0.15  # The remaining chapters go to the test set.
-TARGET_WORDS = ["道", "信"]  # Two-word pilot. Freeze this split before adding targets.
+TARGET_WORDS = ["道", "信"]  # Two-character pilot. Freeze this split before adding targets.
 MIN_WORD_CHAPTERS = {"dev": 4, "test": 6}  # Minimum chapter counts, not sense counts.
 
 # These 13 chapters include 14 target-word occurrences previously checked by the team.
@@ -152,7 +152,7 @@ def main():
             "Original quality labels were preserved; splitting does not certify text or translation accuracy.",
         ],
     })
-    write_json(OUTPUT / "target_words.json", {"stage": "two_word_pilot", "words": TARGET_WORDS})
+    write_json(OUTPUT / "target_words_pilot_2.json", {"stage": "pilot_2_chars", "words": TARGET_WORDS})
 
     print(f"Created {OUTPUT}")
     for name, count in counts.items():

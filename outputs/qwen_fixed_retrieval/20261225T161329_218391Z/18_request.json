@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“生”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY01.02] 古文：【一節】有子曰、其為人也孝弟、而好犯上者鮮矣、不好犯上、而好作亂者、未之有也。【二節】君子務本、本立、而道生、孝弟也者、其為仁之本與。\n英译：1. The philosopher Yu said, 'They are few who, being filial and fraternal, are fond of offending against their superiors. There have been none, who, not liking to offend against their superiors, have been fond of stirring up confusion. 2. 'The superior man bends his attention to what is radical. That being established, all practical courses naturally grow up. Filial piety and fraternal submission!-- are they not the root of all benevolent actions?'\n\n[LY02.08] 古文：子夏問孝、子曰、色難、有事、弟子服其勞、有酒食、先生饌、曾是以為孝乎。\n英译：Tsze-hsia asked what filial piety was. The Master said, 'The difficulty is with the countenance. If, when their elders have any troublesome affairs, the young take the toil of them, and if, when the young have wine and food, they set them before their elders, is THIS to be considered filial piety?'\n\n[LY05.23] 古文：子曰、孰謂微生高直、或乞醃焉、乞諸鄰而與之。\n英译：The Master said, 'Who says of Wei-shang Kao that he is upright? One begged some vinegar of him, and he begged it of a neighbor and gave it to the man.'\n\n[LY06.17] 古文：子曰、人之生也直、罔之生也、幸而免。\n英译：The Master said, 'Man is born for uprightness. If a man lose his uprightness, and yet live, his escape from death is the effect of mere good fortune.'\n\n[LY07.19] 古文：子曰、我非生而知之者、好古、敏以求之者也。\n英译：The Master said, 'I am not one who was born in the possession of knowledge; I am one who is fond of antiquity, and earnest in seeking it there.'\n\n[LY07.22] 古文：子曰、天生德於予、桓魋其如予何。\n英译：The Master said, 'Heaven produced the virtue that is in me. Hwan T'ui-- what can he do to me?'\n\n[LY10.13] 古文：【一節】君賜食、必正席、先嘗之、君賜腥、必熟而薦之、君賜生、必畜之。【二節】侍食於君、君祭、先飯。【三節】疾、君視之、東首、加朝服拖紳。【四節】君命召、不俟駕行矣。\n英译：1. When the prince sent him a gift of cooked meat, he would adjust his mat, first taste it, and then give it away to others. When the prince sent him a gift of undressed meat, he would have it cooked, and offer it to the spirits of his ancestors. When the prince sent him a gift of a living animal, he would keep it alive. 2. When he was in attendance on the prince and joining in the entertainment, the prince only sacrificed. He first tasted everything. 3. When he was ill and the prince came to visit him, he had his head to the east, made his court robes be spread over him, and drew his girdle across them. 4. When the prince's order called him, without waiting for his carriage to be yoked, he went at once.\n\n[LY11.11] 古文：李路問事鬼神。子曰、未能事人、焉能事鬼。敢問死。曰、未知生、焉知死。\n英译：Chi Lu asked about serving the spirits of the dead. The Master said, 'While you are not able to serve men, how can you serve their spirits?' Chi Lu added, 'I venture to ask about death?' He was answered, 'While you do not know life, how can you know about death?'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

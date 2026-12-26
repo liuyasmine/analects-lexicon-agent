@@ -1,0 +1,30 @@
+{
+  "word": "師",
+  "senses": [
+    {
+      "definition_zh": "教师，传授知识的人",
+      "definition_en": "a teacher, one who imparts knowledge",
+      "evidence_passage_ids": [
+        "LY02.11",
+        "LY07.21"
+      ]
+    },
+    {
+      "definition_zh": "乐师，演奏音乐的人",
+      "definition_en": "a musician, a master of music",
+      "evidence_passage_ids": [
+        "LY03.23",
+        "LY08.15"
+      ]
+    },
+    {
+      "definition_zh": "军队的统帅",
+      "definition_en": "the commander of an army",
+      "evidence_passage_ids": [
+        "LY15.35"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已完成所有义项的证据收集，无需进一步补查。"
+}

@@ -1,0 +1,33 @@
+{
+  "word": "說",
+  "senses": [
+    {
+      "definition_zh": "喜悦，快乐",
+      "definition_en": "joy, pleasure",
+      "evidence_passage_ids": [
+        "LY01.01"
+      ]
+    },
+    {
+      "definition_zh": "信服，顺从",
+      "definition_en": "to be convinced, to be persuaded",
+      "evidence_passage_ids": [
+        "LY09.23"
+      ]
+    },
+    {
+      "definition_zh": "悦纳，接受",
+      "definition_en": "to accept, to be pleased with",
+      "evidence_passage_ids": [
+        "LY11.03"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY13.16",
+    "LY13.25",
+    "LY17.14",
+    "LY20.01"
+  ],
+  "decision_reason_zh": "当前证据已支持“說”的三种含义，但需进一步核查是否还有其他语境或含义。"
+}

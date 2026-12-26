@@ -1,0 +1,37 @@
+{
+  "word": "使",
+  "senses": [
+    {
+      "definition_zh": "使唤，役使，指让百姓在农闲时劳作。",
+      "definition_en": "To employ people at the proper seasons, implying the use of labor in accordance with the seasons.",
+      "evidence_passage_ids": [
+        "LY01.05"
+      ]
+    },
+    {
+      "definition_zh": "使令，指让百姓敬忠勤勉。",
+      "definition_en": "To cause the people to reverence, be faithful, and eagerly seek virtue.",
+      "evidence_passage_ids": [
+        "LY02.20"
+      ]
+    },
+    {
+      "definition_zh": "使民战栗，指让百姓因恐惧而敬畏。",
+      "definition_en": "To cause the people to be in awe, implying instilling fear or reverence.",
+      "evidence_passage_ids": [
+        "LY03.21"
+      ]
+    },
+    {
+      "definition_zh": "使不仁者不加于身，指不让不仁之事接近自身。",
+      "definition_en": "To prevent anything that is not virtuous from approaching one's person.",
+      "evidence_passage_ids": [
+        "LY04.06"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY14.44"
+  ],
+  "decision_reason_zh": "当前证据已覆盖“使”的主要含义，但需进一步核查“使”在政治或治理语境中的其他用法。"
+}

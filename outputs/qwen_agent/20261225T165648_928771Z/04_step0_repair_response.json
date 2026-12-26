@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:02:34.818196Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"問\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"询问，向他人求教或了解某事。\",\n      \"definition_en\": \"To inquire or seek information from someone.\",\n      \"evidence_passage_ids\": [\"LY01.10\", \"LY02.07\", \"LY02.08\", \"LY02.20\"]\n    }\n  ],\n  \"next_passage_ids\": [],\n  \"decision_reason_zh\": \"当前证据已足够区分‘問’的询问义项，无需进一步核查。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 39157232750,
+  "load_duration": 6200473875,
+  "prompt_eval_count": 4084,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 24712634000,
+  "eval_count": 128,
+  "eval_duration": 8204172000
+}

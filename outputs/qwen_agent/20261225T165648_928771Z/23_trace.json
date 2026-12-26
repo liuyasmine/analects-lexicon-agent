@@ -1,0 +1,114 @@
+{
+  "word": "將",
+  "initial_passage_ids": [
+    "LY06.13",
+    "LY07.14",
+    "LY07.18",
+    "LY09.05"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY06.13",
+        "LY07.14",
+        "LY07.18",
+        "LY09.05"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "將",
+      "excluded_ids": [
+        "LY06.13",
+        "LY07.14",
+        "LY07.18",
+        "LY09.05"
+      ],
+      "candidate_count": 7,
+      "result_ids": [
+        "LY09.06",
+        "LY13.03",
+        "LY14.38",
+        "LY14.47",
+        "LY16.01",
+        "LY17.01",
+        "LY19.03"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY16.01",
+        "LY14.38"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "將",
+      "sense_count": 2
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "23_step0_request.json",
+      "response_file": "23_step0_response.json",
+      "seen_passage_ids": [
+        "LY06.13",
+        "LY07.14",
+        "LY07.18",
+        "LY09.05"
+      ],
+      "requested_next_ids": [
+        "LY16.01",
+        "LY14.38"
+      ],
+      "selected_next_ids": [
+        "LY16.01",
+        "LY14.38"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "当前证据支持“將”有“将要”和“率领”两个义项，需进一步核查是否有其他语境或含义。",
+      "prompt_tokens": 1453,
+      "generated_tokens": 175,
+      "duration_ns": 28653416209
+    },
+    {
+      "step": 1,
+      "request_file": "23_step1_request.json",
+      "response_file": "23_step1_response.json",
+      "seen_passage_ids": [
+        "LY06.13",
+        "LY07.14",
+        "LY07.18",
+        "LY09.05",
+        "LY16.01",
+        "LY14.38"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "已查看所有相关章节，词条已完整。",
+      "prompt_tokens": 2454,
+      "generated_tokens": 141,
+      "duration_ns": 28127529875
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY06.13",
+    "LY07.14",
+    "LY07.18",
+    "LY09.05",
+    "LY16.01",
+    "LY14.38"
+  ],
+  "final_sense_count": 2
+}

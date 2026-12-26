@@ -1,0 +1,123 @@
+{
+  "word": "師",
+  "initial_passage_ids": [
+    "LY02.11",
+    "LY03.23",
+    "LY07.21",
+    "LY08.15"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY02.11",
+        "LY03.23",
+        "LY07.21",
+        "LY08.15"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "師",
+      "excluded_ids": [
+        "LY02.11",
+        "LY03.23",
+        "LY07.21",
+        "LY08.15"
+      ],
+      "candidate_count": 9,
+      "result_ids": [
+        "LY09.25",
+        "LY11.15",
+        "LY11.17",
+        "LY11.25",
+        "LY15.35",
+        "LY15.41",
+        "LY18.02",
+        "LY18.09",
+        "LY19.22"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY11.15",
+        "LY15.35",
+        "LY19.22"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "師",
+      "sense_count": 3
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "20_step0_request.json",
+      "response_file": "20_step0_response.json",
+      "seen_passage_ids": [
+        "LY02.11",
+        "LY03.23",
+        "LY07.21",
+        "LY08.15"
+      ],
+      "requested_next_ids": [
+        "LY11.15",
+        "LY15.35",
+        "LY19.22"
+      ],
+      "selected_next_ids": [
+        "LY11.15",
+        "LY15.35",
+        "LY19.22"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [
+        "LY09.25"
+      ],
+      "decision_reason_zh": "当前证据已支持“师”作为教师、军队统帅和乐师的含义，但需进一步核查是否还有其他含义或语境。",
+      "prompt_tokens": 1134,
+      "generated_tokens": 250,
+      "duration_ns": 29309271334
+    },
+    {
+      "step": 1,
+      "request_file": "20_step1_request.json",
+      "response_file": "20_step1_response.json",
+      "seen_passage_ids": [
+        "LY02.11",
+        "LY03.23",
+        "LY07.21",
+        "LY08.15",
+        "LY11.15",
+        "LY15.35",
+        "LY19.22"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "本轮已完成所有义项的证据收集，无需进一步补查。",
+      "prompt_tokens": 1311,
+      "generated_tokens": 205,
+      "duration_ns": 25868294125
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY02.11",
+    "LY03.23",
+    "LY07.21",
+    "LY08.15",
+    "LY11.15",
+    "LY15.35",
+    "LY19.22"
+  ],
+  "final_sense_count": 3
+}

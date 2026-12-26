@@ -1,0 +1,26 @@
+{
+  "word": "欲",
+  "senses": [
+    {
+      "definition_zh": "想要，希望",
+      "definition_en": "to desire, to wish",
+      "evidence_passage_ids": [
+        "LY02.04",
+        "LY03.10",
+        "LY04.05",
+        "LY04.24",
+        "LY13.17"
+      ]
+    },
+    {
+      "definition_zh": "欲望，私欲",
+      "definition_en": "desire, lust",
+      "evidence_passage_ids": [
+        "LY04.05",
+        "LY14.01"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "已通过所有查看章节确认“欲”的两个义项，无需进一步补查。"
+}

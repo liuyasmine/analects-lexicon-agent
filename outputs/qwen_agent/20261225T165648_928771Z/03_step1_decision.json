@@ -1,0 +1,23 @@
+{
+  "word": "與",
+  "senses": [
+    {
+      "definition_zh": "与他人交往、相处",
+      "definition_en": "to interact with others",
+      "evidence_passage_ids": [
+        "LY01.04",
+        "LY01.07"
+      ]
+    },
+    {
+      "definition_zh": "与他人分享、给予",
+      "definition_en": "to give or share with others",
+      "evidence_passage_ids": [
+        "LY01.04",
+        "LY01.07"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已完成词条补查，无更多证据支持其他义项。"
+}

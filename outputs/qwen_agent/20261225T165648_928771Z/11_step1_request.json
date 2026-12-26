@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“欲”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：{\"senses\": [{\"definition_zh\": \"想要，希望\", \"definition_en\": \"to desire, to wish\", \"evidence_passage_ids\": [\"LY02.04\", \"LY03.10\", \"LY04.05\"]}, {\"definition_zh\": \"欲望，私欲\", \"definition_en\": \"desire, lust\", \"evidence_passage_ids\": [\"LY04.05\"]}]}\n本轮必须完成词条；next_passage_ids 返回空数组。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY02.04] 古文：【一節】子曰、吾十有五而志于學。【二節】三十而立。【三節】四十而不惑。【四節】五十而知天命。【五節】六十而耳順。【五節】七十而從心所欲、不踰矩。\n英译：1. The Master said, 'At fifteen, I had my mind bent on learning. 2. 'At thirty, I stood firm. 3. 'At forty, I had no doubts. 4. 'At fifty, I knew the decrees of Heaven. 5. 'At sixty, my ear was an obedient organ for the reception of truth. 6. 'At seventy, I could follow what my heart desired, without transgressing what was right.'\n\n[LY03.10] 古文：子曰、禘、自既灌而往者、吾不欲觀之矣。\n英译：The Master said, 'At the great sacrifice, after the pouring out of the libation, I have no wish to look on.'\n\n[LY03.17] 古文：【一節】子貢欲去告朔之餼羊。【二節】子曰、賜也、爾愛其羊、我愛其禮。\n英译：1. Tsze-kung wished to do away with the offering of a sheep connected with the inauguration of the first day of each month. 2. The Master said, 'Ts'ze, you love the sheep; I love the ceremony.'\n\n[LY04.05] 古文：【一節】子曰、富與貴、是人之所欲也、不以其道得之、不處也。貧與賤、是人之所惡也、不以其道得之、不去也。【二節】君子去仁、惡乎成名。【三節】君子無終食之間違仁、造次必於是、顛沛必於是。\n英译：1. The Master said, 'Riches and honours are what men desire. If it cannot be obtained in the proper way, they should not be held. Poverty and meanness are what men dislike. If it cannot be avoided in the proper way, they should not be avoided. 2. 'If a superior man abandon virtue, how can he fulfil the requirements of that name? 3. 'The superior man does not, even for the space of a single meal, act contrary to virtue. In moments of haste, he cleaves to it. In seasons of danger, he cleaves to it.'\n\n[LY04.24] 古文：子曰、君子欲訥於言、而敏於行。\n英译：The Master said, 'The superior man wishes to be slow in his speech and earnest in his conduct.'\n\n[LY13.17] 古文：子夏為莒父宰、問政。子曰、無欲速、無見小利。欲速則不達、見小利則大事不成。\n英译：Tsze-hsia, being governor of Chu-fu, asked about government. The Master said, 'Do not be desirous to have things done quickly; do not look at small advantages. Desire to have things done quickly prevents their being done thoroughly. Looking at small advantages prevents great affairs from being accomplished.'\n\n[LY14.02] 古文：【一節】克、伐、怨、欲、不行焉、可以為仁矣。【二節】子曰、可以為難矣、仁則吾不知也。\n英译：1. 'When the love of superiority, boasting, resentments, and covetousness are repressed, this may be deemed perfect virtue.' 2. The Master said, 'This may be regarded as the achievement of what is difficult. But I do not know that it is to be deemed perfect virtue.'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

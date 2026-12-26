@@ -1,0 +1,33 @@
+{
+  "word": "舉",
+  "senses": [
+    {
+      "definition_zh": "选拔、任用正直的人",
+      "definition_en": "to promote the upright and set aside the crooked",
+      "evidence_passage_ids": [
+        "LY02.19",
+        "LY12.22"
+      ]
+    },
+    {
+      "definition_zh": "举出、提出某事",
+      "definition_en": "to present or bring up a subject",
+      "evidence_passage_ids": [
+        "LY07.08"
+      ]
+    },
+    {
+      "definition_zh": "飞起、升起",
+      "definition_en": "to rise or fly up",
+      "evidence_passage_ids": [
+        "LY10.18"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY13.02",
+    "LY15.22",
+    "LY20.01"
+  ],
+  "decision_reason_zh": "当前证据已覆盖“舉”的主要义项，但需进一步核查是否还有其他含义或语境需要补充。"
+}

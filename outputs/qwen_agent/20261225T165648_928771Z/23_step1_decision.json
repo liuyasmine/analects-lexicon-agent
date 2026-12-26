@@ -1,0 +1,21 @@
+{
+  "word": "將",
+  "senses": [
+    {
+      "definition_zh": "将要，接近某种状态或发生某种事情",
+      "definition_en": "about to, approaching a state or occurrence",
+      "evidence_passage_ids": [
+        "LY09.05"
+      ]
+    },
+    {
+      "definition_zh": "率领，带领",
+      "definition_en": "to lead, to command",
+      "evidence_passage_ids": [
+        "LY06.13"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "已查看所有相关章节，词条已完整。"
+}

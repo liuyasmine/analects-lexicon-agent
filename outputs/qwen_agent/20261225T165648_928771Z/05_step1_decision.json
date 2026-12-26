@@ -1,0 +1,35 @@
+{
+  "word": "知",
+  "senses": [
+    {
+      "definition_zh": "知道、了解",
+      "definition_en": "to know, to understand",
+      "evidence_passage_ids": [
+        "LY01.16"
+      ]
+    },
+    {
+      "definition_zh": "智慧、才智",
+      "definition_en": "wisdom, intelligence",
+      "evidence_passage_ids": [
+        "LY02.04"
+      ]
+    },
+    {
+      "definition_zh": "通晓、明白",
+      "definition_en": "to comprehend, to grasp",
+      "evidence_passage_ids": [
+        "LY06.18"
+      ]
+    },
+    {
+      "definition_zh": "知人、了解他人",
+      "definition_en": "to know people, to understand others",
+      "evidence_passage_ids": [
+        "LY01.16"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已完成词条补查，所有义项均有证据支持。"
+}

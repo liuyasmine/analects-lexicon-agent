@@ -1,0 +1,49 @@
+{
+  "word": "非",
+  "senses": [
+    {
+      "definition_zh": "否定，不",
+      "definition_en": "negation, not",
+      "evidence_passage_ids": [
+        "LY05.11"
+      ]
+    },
+    {
+      "definition_zh": "不是，非同寻常",
+      "definition_en": "not, not the same as",
+      "evidence_passage_ids": [
+        "LY07.19"
+      ]
+    },
+    {
+      "definition_zh": "非公事，非正式场合",
+      "definition_en": "not related to official business, not in an official context",
+      "evidence_passage_ids": [
+        "LY06.12"
+      ]
+    },
+    {
+      "definition_zh": "不是，非……者也",
+      "definition_en": "not, not the one who",
+      "evidence_passage_ids": [
+        "LY11.03"
+      ]
+    },
+    {
+      "definition_zh": "非礼，不符合礼制",
+      "definition_en": "not in accordance with propriety",
+      "evidence_passage_ids": [
+        "LY12.01"
+      ]
+    },
+    {
+      "definition_zh": "不是，非……也",
+      "definition_en": "not, not the one who",
+      "evidence_passage_ids": [
+        "LY15.28"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已完成所有可追溯的义项，无需进一步补查。"
+}

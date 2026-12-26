@@ -1,0 +1,47 @@
+{
+  "word": "諸",
+  "candidate_count": 24,
+  "rule": "Exact character match in discovery zh; passage_id ascending; first 8 chapters",
+  "selected_passages": [
+    {
+      "passage_id": "LY01.10",
+      "zh": "【一節】子禽問於子貢曰、夫子至於是邦也、必聞其政、求之與、抑與之與。【二節】子貢曰、夫子溫､良､恭､儉､讓、以得之、夫子之求之也、其諸異乎人之求之與。",
+      "en": "1. Tsze-ch'in asked Tsze-kung, saying, 'When our master comes to any country, he does not fail to learn all about its government. Does he ask his information? or is it given to him?' 2. Tsze-kung said, 'Our master is benign, upright, courteous, temperate, and complaisant, and thus he gets his information. The master's mode of asking information!-- is it not different from that of other men?'"
+    },
+    {
+      "passage_id": "LY01.15",
+      "zh": "【一節】子貢曰貧、而無諂、富而無驕、何如。子曰、可也、未若貧而樂、富而好禮者也。【二節】子貢曰、詩云、如切如磋、如琢如磨、其斯之謂與。【三節】子曰、賜也、始可與言詩已矣、告諸往而知來者。",
+      "en": "1. Tsze-kung said, 'What do you pronounce concerning the poor man who yet does not flatter, and the rich man who is not proud?' The Master replied, 'They will do; but they are not equal to him, who, though poor, is yet cheerful, and to him, who, though rich, loves the rules of propriety.' 2. Tsze-kung replied, 'It is said in the Book of Poetry, \"As you cut and then file, as you carve and then polish.\"-- The meaning is the same, I apprehend, as that which you have just expressed.' 3. The Master said, 'With one like Ts'ze, I can begin to talk about the odes. I told him one point, and he knew its proper sequence.'"
+    },
+    {
+      "passage_id": "LY02.19",
+      "zh": "哀公聞曰、何為則民服。孔子對曰、舉直錯諸枉、則民服、舉枉錯諸直、則民不服。",
+      "en": "The Duke Ai asked, saying, 'What should be done in order to secure the submission of the people?' Confucius replied, 'Advance the upright and set aside the crooked, then the people will submit. Advance the crooked and set aside the upright, then the people will not submit.'"
+    },
+    {
+      "passage_id": "LY03.05",
+      "zh": "子曰、夷狄之有君、不如諸夏之亡也。",
+      "en": "The Master said, 'The rude tribes of the east and north have their princes, and are not like the States of our great land which are without them.'"
+    },
+    {
+      "passage_id": "LY05.11",
+      "zh": "子貢曰、我不欲人之加諸我也、吾亦欲無加諸人。子曰、賜也、非爾所及也。",
+      "en": "Tsze-kung said, 'What I do not wish men to do to me, I also wish not to do to men.' The Master said, 'Ts'ze, you have not attained to that.'"
+    },
+    {
+      "passage_id": "LY05.23",
+      "zh": "子曰、孰謂微生高直、或乞醃焉、乞諸鄰而與之。",
+      "en": "The Master said, 'Who says of Wei-shang Kao that he is upright? One begged some vinegar of him, and he begged it of a neighbor and gave it to the man.'"
+    },
+    {
+      "passage_id": "LY07.34",
+      "zh": "子疾病。子路請禱。子曰、有諸。子路對曰、有之、誄曰、禱爾於上下神祗 。子曰、丘之禱久矣。",
+      "en": "The Master being very sick, Tsze-lu asked leave to pray for him. He said, 'May such a thing be done?' Tsze-lu replied, 'It may. In the Eulogies it is said, \"Prayer has been made for thee to the spirits of the upper and lower worlds.\"' The Master said, 'My praying has been for a long time.'"
+    },
+    {
+      "passage_id": "LY09.12",
+      "zh": "子貢曰、有美玉於斯、韞(du2 匚＋賣、與「櫝」同)而藏諸、求善賈而沽諸。子曰、沽之哉、沽之哉、我待賈者也。",
+      "en": "Tsze-kung said, 'There is a beautiful gem here. Should I lay it up in a case and keep it? or should I seek for a good price and sell it?' The Master said, 'Sell it! Sell it! But I would wait for one to offer the price.'"
+    }
+  ]
+}

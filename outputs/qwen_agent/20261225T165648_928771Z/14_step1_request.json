@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“德”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：{\"senses\": [{\"definition_zh\": \"道德、内在的修养与品德\", \"definition_en\": \"moral character, inner cultivation, and virtue\", \"evidence_passage_ids\": [\"LY02.03\", \"LY04.11\", \"LY07.22\"]}, {\"definition_zh\": \"天赋予的德行或天命\", \"definition_en\": \"virtue bestowed by Heaven or the mandate of Heaven\", \"evidence_passage_ids\": [\"LY07.22\"]}]}\n本轮必须完成词条；next_passage_ids 返回空数组。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY01.09] 古文：曾子曰、慎終追遠、民德歸厚矣。\n英译：The philosopher Tsang said, 'Let there be a careful attention to perform the funeral rites to parents, and let them be followed when long gone with the ceremonies of sacrifice;-- then the virtue of the people will resume its proper excellence.'\n\n[LY02.03] 古文：【一節】子曰、道之以政、齊之以刑、民免而無恥。【二節】道之以德、齊之以禮、有恥且格。\n英译：1. The Master said, 'If the people be led by laws, and uniformity sought to be given them by punishments, they will try to avoid the punishment, but have no sense of shame. 2. 'If they be led by virtue, and uniformity sought to be given them by the rules of propriety, they will have the sense of shame, and moreover will become good.'\n\n[LY04.11] 古文：子曰、君子懷德、小人懷土、君子懷刑、小人懷惠。\n英译：The Master said, 'The superior man thinks of virtue; the small man thinks of comfort. The superior man thinks of the sanctions of law; the small man thinks of favours which he may receive.'\n\n[LY07.22] 古文：子曰、天生德於予、桓魋其如予何。\n英译：The Master said, 'Heaven produced the virtue that is in me. Hwan T'ui-- what can he do to me?'\n\n[LY09.17] 古文：子曰、吾未見好德、如好色者也。\n英译：The Master said, 'I have not seen one who loves virtue as he loves beauty.'\n\n[LY12.10] 古文：【一節】子張問崇德、辨惑。子曰、主忠信、徒義、崇德也。【二節】愛之欲其生、惡之欲其死、既欲其生、又欲其死、是惑也。誠不以富亦祇以異。\n英译：1. Tsze-chang having asked how virtue was to be exalted, and delusions to be discovered, the Master said, 'Hold faithfulness and sincerity as first principles, and be moving continually to what is right;-- this is the way to exalt one's virtue. 2. 'You love a man and wish him to live; you hate him and wish him to die. Having wished him to live, you also wish him to die. This is a case of delusion. 3. '\"It may not be on account of her being rich, yet you come to make a difference.\"'\n\n[LY14.36] 古文：【一節】或曰、以德報怨、何如。【二節】子曰、何以報德。【三節】以直報怨、以德報德。\n英译：1. Some one said, 'What do you say concerning the principle that injury should be recompensed with kindness?' 2. The Master said, 'With what then will you recompense kindness? 3. 'Recompense injury with justice, and recompense kindness with kindness.'\n\n[LY15.03] 古文：子曰、由、知德者鮮矣。\n英译：The Master said, 'Yu, those who know virtue are few.'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

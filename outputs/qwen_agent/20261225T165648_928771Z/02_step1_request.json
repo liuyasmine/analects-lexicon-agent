@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“君”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：{\"senses\": [{\"definition_zh\": \"君主，国家的统治者。\", \"definition_en\": \"A ruler or sovereign of a state.\", \"evidence_passage_ids\": []}, {\"definition_zh\": \"对人的尊称，表示尊敬。\", \"definition_en\": \"A respectful term of address for a person, indicating respect.\", \"evidence_passage_ids\": []}]}\n本轮必须完成词条；next_passage_ids 返回空数组。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY01.01] 古文：【一節】子曰、 學而時習之、不亦說乎。【二節】有朋自遠方來、不亦樂乎。【三節】人不知而不慍、不亦君子乎。\n英译：1. The Master said, 'Is it not pleasant to learn with a constant perseverance and application? 2. 'Is it not delightful to have friends coming from distant quarters?' 3. 'Is he not a man of complete virtue, who feels no discomposure though men may take no note of him?'\n\n[LY01.02] 古文：【一節】有子曰、其為人也孝弟、而好犯上者鮮矣、不好犯上、而好作亂者、未之有也。【二節】君子務本、本立、而道生、孝弟也者、其為仁之本與。\n英译：1. The philosopher Yu said, 'They are few who, being filial and fraternal, are fond of offending against their superiors. There have been none, who, not liking to offend against their superiors, have been fond of stirring up confusion. 2. 'The superior man bends his attention to what is radical. That being established, all practical courses naturally grow up. Filial piety and fraternal submission!-- are they not the root of all benevolent actions?'\n\n[LY01.07] 古文：子夏曰、賢賢易色、事父母、能竭其力、事君、能致其身、與朋友交、言而有信、雖曰未學、吾必謂之學矣。\n英译：Tsze-hsia said, 'If a man withdraws his mind from the love of beauty, and applies it as sincerely to the love of the virtuous; if, in serving his parents, he can exert his utmost strength; if, in serving his prince, he can devote his life; if, in his intercourse with his friends, his words are sincere:-- although men say that he has not learned, I will certainly say that he has.'\n\n[LY01.14] 古文：子曰、君子食無求飽、居無求安、敏於事、而慎於言、就有道、而正焉、可謂好學也已。\n英译：The Master said, 'He who aims to be a man of complete virtue in his food does not seek to gratify his appetite, nor in his dwelling place does he seek the appliances of ease; he is earnest in what he is doing, and careful in his speech; he frequents the company of men of principle that he may be rectified:-- such a person may be said indeed to love to learn.'\n\n[LY03.05] 古文：子曰、夷狄之有君、不如諸夏之亡也。\n英译：The Master said, 'The rude tribes of the east and north have their princes, and are not like the States of our great land which are without them.'\n\n[LY03.22] 古文：【一節】子曰、管仲之器小哉。【二節】或曰、管仲儉乎。【三節】曰、管氏有三歸、官事不攝、焉得儉。【四節】然則管仲知禮乎。【五節】曰、邦君樹塞門、管氏亦樹塞門、邦君為兩君之好、有反坫、管氏亦有反坫、管氏而知禮、孰不知禮。\n英译：1. The Master said, 'Small indeed was the capacity of Kwan Chung!' 2. Some one said, 'Was Kwan Chung parsimonious?' 'Kwan,' was the reply, 'had the San Kwei, and his officers performed no double duties; how can he be considered parsimonious?' 3. 'Then, did Kwan Chung know the rules of propriety?' The Master said, 'The princes of States have a screen intercepting the view at their gates. Kwan had likewise a screen at his gate. The princes of States on any friendly meeting between two of them, had a stand on which to place their inverted cups. Kwan had also such a stand. If Kwan knew the rules of propriety, who does not know them?'\n\n[LY04.10] 古文：子曰、君子之於天下也、無適也、無莫也、義之與比。\n英译：The Master said, 'The superior man, in the world, does not set his mind either for anything, or against anything; what is right he will follow.'\n\n[LY04.11] 古文：子曰、君子懷德、小人懷土、君子懷刑、小人懷惠。\n英译：The Master said, 'The superior man thinks of virtue; the small man thinks of comfort. The superior man thinks of the sanctions of law; the small man thinks of favours which he may receive.'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

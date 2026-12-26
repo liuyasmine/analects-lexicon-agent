@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T15:27:53.294728Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"直\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"正直，不偏不倚\",\n      \"definition_en\": \"uprightness, sincerity, not biased\"\n    },\n    {\n      \"definition_zh\": \"公正，不偏私\",\n      \"definition_en\": \"justice, impartiality\"\n    },\n    {\n      \"definition_zh\": \"直率，坦率\",\n      \"definition_en\": \"frankness, straightforwardness\"\n    },\n    {\n      \"definition_zh\": \"正直的人，有德行的人\",\n      \"definition_en\": \"a person of integrity, a virtuous person\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 26462889208,
+  "load_duration": 895875,
+  "prompt_eval_count": 1757,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 13923265000,
+  "eval_count": 145,
+  "eval_duration": 12450273000
+}

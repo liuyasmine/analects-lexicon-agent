@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:08:23.830505Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"後\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"在……之后，表示时间顺序\",\n      \"definition_en\": \"after, in the order of time\"\n    },\n    {\n      \"definition_zh\": \"后来，表示时间的延续\",\n      \"definition_en\": \"later, in the continuation of time\"\n    },\n    {\n      \"definition_zh\": \"后辈，指晚辈或后代\",\n      \"definition_en\": \"posterity, descendants\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 8128265250,
+  "load_duration": 769000,
+  "prompt_eval_count": 266,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 1464847000,
+  "eval_count": 114,
+  "eval_duration": 6654438000
+}

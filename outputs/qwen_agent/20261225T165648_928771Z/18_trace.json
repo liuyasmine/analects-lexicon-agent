@@ -1,0 +1,124 @@
+{
+  "word": "生",
+  "initial_passage_ids": [
+    "LY01.02",
+    "LY02.08",
+    "LY05.23",
+    "LY06.17"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.02",
+        "LY02.08",
+        "LY05.23",
+        "LY06.17"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "生",
+      "excluded_ids": [
+        "LY01.02",
+        "LY02.08",
+        "LY05.23",
+        "LY06.17"
+      ],
+      "candidate_count": 10,
+      "result_ids": [
+        "LY07.19",
+        "LY07.22",
+        "LY10.13",
+        "LY11.11",
+        "LY12.05",
+        "LY12.10",
+        "LY14.13",
+        "LY14.47",
+        "LY17.19",
+        "LY17.21"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY07.19",
+        "LY07.22",
+        "LY17.19"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "生",
+      "sense_count": 3
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "18_step0_request.json",
+      "response_file": "18_step0_response.json",
+      "seen_passage_ids": [
+        "LY01.02",
+        "LY02.08",
+        "LY05.23",
+        "LY06.17"
+      ],
+      "requested_next_ids": [
+        "LY07.19",
+        "LY07.22",
+        "LY17.19"
+      ],
+      "selected_next_ids": [
+        "LY07.19",
+        "LY07.22",
+        "LY17.19"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [
+        "LY11.11"
+      ],
+      "decision_reason_zh": "当前证据已支持“生”字的三种含义，但需进一步核查是否还有其他语境可能增加或区分义项。",
+      "prompt_tokens": 1357,
+      "generated_tokens": 209,
+      "duration_ns": 30397442208
+    },
+    {
+      "step": 1,
+      "request_file": "18_step1_request.json",
+      "response_file": "18_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.02",
+        "LY02.08",
+        "LY05.23",
+        "LY06.17",
+        "LY07.19",
+        "LY07.22",
+        "LY17.19"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "本轮已通过已查看章节完成目标字‘生’的义项补查。",
+      "prompt_tokens": 1237,
+      "generated_tokens": 184,
+      "duration_ns": 23513312375
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY01.02",
+    "LY02.08",
+    "LY05.23",
+    "LY06.17",
+    "LY07.19",
+    "LY07.22",
+    "LY17.19"
+  ],
+  "final_sense_count": 3
+}

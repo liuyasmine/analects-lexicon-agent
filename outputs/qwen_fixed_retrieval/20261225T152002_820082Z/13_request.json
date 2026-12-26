@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“居”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY01.14] 古文：子曰、君子食無求飽、居無求安、敏於事、而慎於言、就有道、而正焉、可謂好學也已。\n英译：The Master said, 'He who aims to be a man of complete virtue in his food does not seek to gratify his appetite, nor in his dwelling place does he seek the appliances of ease; he is earnest in what he is doing, and careful in his speech; he frequents the company of men of principle that he may be rectified:-- such a person may be said indeed to love to learn.'\n\n[LY03.26] 古文：子曰、居上不寬、為禮不敬、臨喪不哀、吾何以觀之哉。\n英译：The Master said, 'High station filled without indulgent generosity; ceremonies performed without reverence; mourning conducted without sorrow;-- wherewith should I contemplate such ways?'\n\n[LY05.17] 古文：子曰、藏文仲、居蔡、山節藻梲、何如其知也。\n英译：The Master said, 'Tsang Wan kept a large tortoise in a house, on the capitals of the pillars of which he had hills made, and with representations of duckweed on the small pillars above the beams supporting the rafters.-- Of what sort was his wisdom?'\n\n[LY07.04] 古文：子之燕居、申申如也、夭夭如也。\n英译：When the Master was unoccupied with business, his manner was easy, and he looked pleased.\n\n[LY08.13] 古文：【一節】子曰、篤信好學、守死善道。【二節】危邦不入、亂邦不居、天下有道則見、無道則隱。【三節】邦有道、貧且賤焉、恥也、邦無道、富且貴焉、恥也。\n英译：1. The Master said, 'With sincere faith he unites the love of learning; holding firm to death, he is perfecting the excellence of his course. 2. 'Such an one will not enter a tottering State, nor dwell in a disorganized one. When right principles of government prevail in the kingdom, he will show himself; when they are prostrated, he will keep concealed. 3. 'When a country is well-governed, poverty and a mean condition are things to be ashamed of. When a country is ill- governed, riches and honour are things to be ashamed of.'\n\n[LY09.13] 古文：【一節】子欲居九夷。【二節】或曰、陋、如之何。子曰、君子居之、何陋之有。\n英译：1. The Master was wishing to go and live among the nine wild tribes of the east. 2. Some one said, 'They are rude. How can you do such a thing?' The Master said, 'If a superior man dwelt among them, what rudeness would there be?'\n\n[LY10.06] 古文：【一節】君子不以紺緅飾。【二節】紅紫不以為褻服。【三節】當暑袗絺綌、必表而出之。【四節】緇衣羔裘、素衣麑裘、黃衣狐裘。【五節】褻裘長、短右袂。【六節】必有寢衣、長一身有半。【七節】狐貉之厚以居。【八節】去喪、無所不佩。【九節】非帷裳、必殺之。【十節】羔裘玄冠不以弔。【十一節】吉月、必朝服而朝。\n英译：1. The superior man did not use a deep purple, or a puce colour, in the ornaments of his dress. 2. Even in his undress, he did not wear anything of a red or reddish colour. 3. In warm weather, he had a single garment either of coarse or fine texture, but he wore it displayed over an inner garment. 4. Over lamb's fur he wore a garment of black; over fawn's fur one of white; and over fox's fur one of yellow. 5. The fur robe of his undress was long, with the right sleeve short. 6. He required his sleeping dress to be half as long again as his body. 7. When staying at home, he used thick furs of the fox or the badger. 8. When he put off mourning, he wore all the appendages of the girdle. 9. His under-garment, except when it was required to be of the curtain shape, was made of silk cut narrow above and wide below. 10. He did not wear lamb's fur or a black cap, on a visit of condolence. 11. On the first day of the month he put on his court robes, and presented himself at court.\n\n[LY10.07] 古文：【一節】齊、必有明衣、布。【二節】齊必變食、居必遷坐。\n英译：1. When fasting, he thought it necessary to have his clothes brightly clean and made of linen cloth. 2. When fasting, he thought it necessary to change his food, and also to change the place where he commonly sat in the apartment."
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T15:24:13.303862Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"欲\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"想要，希望\",\n      \"definition_en\": \"to desire, to wish\"\n    },\n    {\n      \"definition_zh\": \"欲望，情欲\",\n      \"definition_en\": \"desire, lust\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 19255836250,
+  "load_duration": 1168084,
+  "prompt_eval_count": 1401,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 12687339000,
+  "eval_count": 72,
+  "eval_duration": 6532499000
+}

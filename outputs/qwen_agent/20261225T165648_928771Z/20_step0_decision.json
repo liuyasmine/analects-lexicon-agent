@@ -1,0 +1,34 @@
+{
+  "word": "師",
+  "senses": [
+    {
+      "definition_zh": "教师，传授知识的人",
+      "definition_en": "a teacher, one who imparts knowledge",
+      "evidence_passage_ids": [
+        "LY02.11",
+        "LY07.21"
+      ]
+    },
+    {
+      "definition_zh": "军队，军队的统帅",
+      "definition_en": "an army, the commander of an army",
+      "evidence_passage_ids": [
+        "LY09.25"
+      ]
+    },
+    {
+      "definition_zh": "乐师，演奏音乐的人",
+      "definition_en": "a musician, a master of music",
+      "evidence_passage_ids": [
+        "LY03.23",
+        "LY08.15"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY11.15",
+    "LY15.35",
+    "LY19.22"
+  ],
+  "decision_reason_zh": "当前证据已支持“师”作为教师、军队统帅和乐师的含义，但需进一步核查是否还有其他含义或语境。"
+}

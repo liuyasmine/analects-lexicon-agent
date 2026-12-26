@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“欲”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY02.04] 古文：【一節】子曰、吾十有五而志于學。【二節】三十而立。【三節】四十而不惑。【四節】五十而知天命。【五節】六十而耳順。【五節】七十而從心所欲、不踰矩。\n英译：1. The Master said, 'At fifteen, I had my mind bent on learning. 2. 'At thirty, I stood firm. 3. 'At forty, I had no doubts. 4. 'At fifty, I knew the decrees of Heaven. 5. 'At sixty, my ear was an obedient organ for the reception of truth. 6. 'At seventy, I could follow what my heart desired, without transgressing what was right.'\n\n[LY03.10] 古文：子曰、禘、自既灌而往者、吾不欲觀之矣。\n英译：The Master said, 'At the great sacrifice, after the pouring out of the libation, I have no wish to look on.'\n\n[LY03.17] 古文：【一節】子貢欲去告朔之餼羊。【二節】子曰、賜也、爾愛其羊、我愛其禮。\n英译：1. Tsze-kung wished to do away with the offering of a sheep connected with the inauguration of the first day of each month. 2. The Master said, 'Ts'ze, you love the sheep; I love the ceremony.'\n\n[LY04.05] 古文：【一節】子曰、富與貴、是人之所欲也、不以其道得之、不處也。貧與賤、是人之所惡也、不以其道得之、不去也。【二節】君子去仁、惡乎成名。【三節】君子無終食之間違仁、造次必於是、顛沛必於是。\n英译：1. The Master said, 'Riches and honours are what men desire. If it cannot be obtained in the proper way, they should not be held. Poverty and meanness are what men dislike. If it cannot be avoided in the proper way, they should not be avoided. 2. 'If a superior man abandon virtue, how can he fulfil the requirements of that name? 3. 'The superior man does not, even for the space of a single meal, act contrary to virtue. In moments of haste, he cleaves to it. In seasons of danger, he cleaves to it.'\n\n[LY04.24] 古文：子曰、君子欲訥於言、而敏於行。\n英译：The Master said, 'The superior man wishes to be slow in his speech and earnest in his conduct.'\n\n[LY05.11] 古文：子貢曰、我不欲人之加諸我也、吾亦欲無加諸人。子曰、賜也、非爾所及也。\n英译：Tsze-kung said, 'What I do not wish men to do to me, I also wish not to do to men.' The Master said, 'Ts'ze, you have not attained to that.'\n\n[LY09.10] 古文：【一節】顏淵喟然歎曰、仰之彌高、鑽之彌堅、瞻之在前、忽焉在後夫子循循然善誘人、博我以文、約我以禮。【三節】欲罷不能、既竭吾才、如有所立卓爾、雖欲從之、末由也已。\n英译：1. Yen Yuan, in admiration of the Master's doctrines, sighed and said, 'I looked up to them, and they seemed to become more high; I tried to penetrate them, and they seemed to become more firm; I looked at them before me, and suddenly they seemed to be behind. 2. 'The Master, by orderly method, skilfully leads men on. He enlarged my mind with learning, and taught me the restraints of propriety. 3. 'When I wish to give over the study of his doctrines, I cannot do so, and having exerted all my ability, there seems something to stand right up before me; but though I wish to follow and lay hold of it, I really find no way to do so.'\n\n[LY09.13] 古文：【一節】子欲居九夷。【二節】或曰、陋、如之何。子曰、君子居之、何陋之有。\n英译：1. The Master was wishing to go and live among the nine wild tribes of the east. 2. Some one said, 'They are rude. How can you do such a thing?' The Master said, 'If a superior man dwelt among them, what rudeness would there be?'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:07:32.442295Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"與\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"参与，加入\",\n      \"definition_en\": \"to participate, to join\"\n    },\n    {\n      \"definition_zh\": \"给予，给予某人\",\n      \"definition_en\": \"to give, to grant to someone\"\n    },\n    {\n      \"definition_zh\": \"与……相同，与……相配\",\n      \"definition_en\": \"to be the same as, to match\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7366605333,
+  "load_duration": 841083,
+  "prompt_eval_count": 266,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 1179042000,
+  "eval_count": 111,
+  "eval_duration": 6179389000
+}

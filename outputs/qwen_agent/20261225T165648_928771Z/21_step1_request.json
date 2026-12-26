@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“直”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：{\"senses\": [{\"definition_zh\": \"正直，不偏不倚，符合道德规范。\", \"definition_en\": \"Upright, unbiased, conforming to moral standards.\", \"evidence_passage_ids\": [\"LY02.19\", \"LY06.17\", \"LY12.20\"]}, {\"definition_zh\": \"正直的人或行为，与虚伪、谄媚相对。\", \"definition_en\": \"A person or action that is upright, in contrast to hypocrisy or flattery.\", \"evidence_passage_ids\": [\"LY05.23\", \"LY12.20\"]}]}\n本轮必须完成词条；next_passage_ids 返回空数组。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY02.19] 古文：哀公聞曰、何為則民服。孔子對曰、舉直錯諸枉、則民服、舉枉錯諸直、則民不服。\n英译：The Duke Ai asked, saying, 'What should be done in order to secure the submission of the people?' Confucius replied, 'Advance the upright and set aside the crooked, then the people will submit. Advance the crooked and set aside the upright, then the people will not submit.'\n\n[LY05.23] 古文：子曰、孰謂微生高直、或乞醃焉、乞諸鄰而與之。\n英译：The Master said, 'Who says of Wei-shang Kao that he is upright? One begged some vinegar of him, and he begged it of a neighbor and gave it to the man.'\n\n[LY06.17] 古文：子曰、人之生也直、罔之生也、幸而免。\n英译：The Master said, 'Man is born for uprightness. If a man lose his uprightness, and yet live, his escape from death is the effect of mere good fortune.'\n\n[LY12.20] 古文：【一節】子張問士何如、斯可謂之達矣。【二節】子曰、何哉、爾所謂達者。【三節】子張對曰、在邦必聞、在家必聞。【四節】子曰、是聞也、非達也。【五節】夫達也者、質直而好義、察言而觀色、慮以下人、在邦必達、在家必達。【六節】夫聞也者、色取仁而行違、居之不疑、在邦必聞、在家必聞。\n英译：1. Tsze-chang asked, 'What must the officer be, who may be said to be distinguished?' 2. The Master said, 'What is it you call being distinguished?' 3. Tsze-chang replied, 'It is to be heard of through the State, to be heard of throughout his clan.' 4. The Master said, 'That is notoriety, not distinction. 5. 'Now the man of distinction is solid and straightforward, and loves righteousness. He examines people's words, and looks at their countenances. He is anxious to humble himself to others. Such a man will be distinguished in the country; he will be distinguished in his clan. 6. 'As to the man of notoriety, he assumes the appearance of virtue, but his actions are opposed to it, and he rests in this character without any doubts about himself. Such a man will be heard of in the country; he will be heard of in the clan.'\n\n[LY14.36] 古文：【一節】或曰、以德報怨、何如。【二節】子曰、何以報德。【三節】以直報怨、以德報德。\n英译：1. Some one said, 'What do you say concerning the principle that injury should be recompensed with kindness?' 2. The Master said, 'With what then will you recompense kindness? 3. 'Recompense injury with justice, and recompense kindness with kindness.'\n\n[LY15.06] 古文：【一節】子曰、直哉史魚、邦有道如矢、邦有道如矢。【二節】君子哉、蘧伯玉、邦有道、則仕、邦無道、則可卷而懷之。\n英译：1. The Master said, 'Truly straightforward was the historiographer Yu. When good government prevailed in his State, he was like an arrow. When bad government prevailed, he was like an arrow. 2. A superior man indeed is Chu Po-yu! When good government prevails in his state, he is to be found in office. When bad government prevails, he can roll his principles up, and keep them in his breast.'\n\n[LY16.04] 古文：孔子曰、益者三友、損者三友、友直、友諒、友多聞、益矣、友便辟、友善柔、友便佞、損矣。\n英译：Confucius said, 'There are three friendships which are advantageous, and three which are injurious. Friendship with the upright; friendship with the sincere; and friendship with the man of much observation:-- these are advantageous. Friendship with the man of specious airs; friendship with the insinuatingly soft; and friendship with the glib-tongued:-- these are injurious.'\n\n[LY17.08] 古文：【一節】子曰、由也、女聞六言六蔽矣乎。對曰、未也。【二節】居、吾語女。【三節】好仁不好學、其蔽也愚、好智不好學、其蔽也蕩、好信不好學、其蔽也賊、好直不好學、其蔽也絞、好勇不好學、其蔽也亂、好剛不好學、其蔽也狂。\n英译：1. The Master said, 'Yu, have you heard the six words to which are attached six becloudings?' Yu replied, 'I have not.' 2. 'Sit down, and I will tell them to you. 3. 'There is the love of being benevolent without the love of learning;-- the beclouding here leads to a foolish simplicity. There is the love of knowing without the love of learning;-- the beclouding here leads to dissipation of mind. There is the love of being sincere without the love of learning;-- the beclouding here leads to an injurious disregard of consequences. There is the love of straightforwardness without the love of learning;-- the beclouding here leads to rudeness. There is the love of boldness without the love of learning;-- the beclouding here leads to insubordination. There is the love of firmness without the love of learning;-- the beclouding here leads to extravagant conduct.'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "word": "說",
+  "initial_passage_ids": [
+    "LY01.01",
+    "LY03.21",
+    "LY09.23",
+    "LY11.03"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.01",
+        "LY03.21",
+        "LY09.23",
+        "LY11.03"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "說",
+      "excluded_ids": [
+        "LY01.01",
+        "LY03.21",
+        "LY09.23",
+        "LY11.03"
+      ],
+      "candidate_count": 4,
+      "result_ids": [
+        "LY13.16",
+        "LY13.25",
+        "LY17.14",
+        "LY20.01"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY13.16",
+        "LY13.25",
+        "LY17.14",
+        "LY20.01"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "說",
+      "sense_count": 5
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "30_step0_request.json",
+      "response_file": "30_step0_response.json",
+      "seen_passage_ids": [
+        "LY01.01",
+        "LY03.21",
+        "LY09.23",
+        "LY11.03"
+      ],
+      "requested_next_ids": [
+        "LY13.16",
+        "LY13.25",
+        "LY17.14",
+        "LY20.01"
+      ],
+      "selected_next_ids": [
+        "LY13.16",
+        "LY13.25",
+        "LY17.14",
+        "LY20.01"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "当前证据已支持“說”的三种含义，但需进一步核查是否还有其他语境或含义。",
+      "prompt_tokens": 1160,
+      "generated_tokens": 222,
+      "duration_ns": 27251960292
+    },
+    {
+      "step": 1,
+      "request_file": "30_step1_request.json",
+      "response_file": "30_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.01",
+        "LY03.21",
+        "LY09.23",
+        "LY11.03",
+        "LY13.16",
+        "LY13.25",
+        "LY17.14",
+        "LY20.01"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "本轮已完成所有义项的证据收集，无需进一步补查。",
+      "prompt_tokens": 2034,
+      "generated_tokens": 272,
+      "duration_ns": 45810255791
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY01.01",
+    "LY03.21",
+    "LY09.23",
+    "LY11.03",
+    "LY13.16",
+    "LY13.25",
+    "LY17.14",
+    "LY20.01"
+  ],
+  "final_sense_count": 5
+}

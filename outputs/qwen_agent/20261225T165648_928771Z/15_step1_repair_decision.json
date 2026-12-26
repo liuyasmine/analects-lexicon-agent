@@ -1,0 +1,31 @@
+{
+  "word": "過",
+  "senses": [
+    {
+      "definition_zh": "过错，过失",
+      "definition_en": "fault, mistake",
+      "evidence_passage_ids": [
+        "LY04.07",
+        "LY05.26",
+        "LY19.08"
+      ]
+    },
+    {
+      "definition_zh": "超过，胜过",
+      "definition_en": "exceed, surpass",
+      "evidence_passage_ids": [
+        "LY05.06",
+        "LY14.29"
+      ]
+    },
+    {
+      "definition_zh": "过错，过失（用于描述他人）",
+      "definition_en": "fault, mistake (in others)",
+      "evidence_passage_ids": [
+        "LY16.01"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已完成词条补查，所有义项均有证据支持。"
+}

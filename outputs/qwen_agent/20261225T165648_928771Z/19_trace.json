@@ -1,0 +1,134 @@
+{
+  "word": "上",
+  "initial_passage_ids": [
+    "LY01.02",
+    "LY03.13",
+    "LY03.26",
+    "LY06.19"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.02",
+        "LY03.13",
+        "LY03.26",
+        "LY06.19"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "上",
+      "excluded_ids": [
+        "LY01.02",
+        "LY03.13",
+        "LY03.26",
+        "LY06.19"
+      ],
+      "candidate_count": 13,
+      "result_ids": [
+        "LY07.07",
+        "LY07.34",
+        "LY09.03",
+        "LY09.16",
+        "LY10.02",
+        "LY11.25",
+        "LY13.10",
+        "LY14.37",
+        "LY14.44",
+        "LY17.03",
+        "LY17.23",
+        "LY17.24",
+        "LY18.09"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY07.07",
+        "LY09.03",
+        "LY14.44",
+        "LY17.03"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "上",
+      "sense_count": 3
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "19_step0_request.json",
+      "response_file": "19_step0_response.json",
+      "seen_passage_ids": [
+        "LY01.02",
+        "LY03.13",
+        "LY03.26",
+        "LY06.19"
+      ],
+      "requested_next_ids": [
+        "LY07.07",
+        "LY09.03",
+        "LY14.44",
+        "LY17.03",
+        "LY17.23",
+        "LY17.24"
+      ],
+      "selected_next_ids": [
+        "LY07.07",
+        "LY09.03",
+        "LY14.44",
+        "LY17.03"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [
+        "LY09.16"
+      ],
+      "decision_reason_zh": "当前证据已支持三个义项，需进一步核查是否还有其他含义或语境。",
+      "prompt_tokens": 1454,
+      "generated_tokens": 238,
+      "duration_ns": 28730057125
+    },
+    {
+      "step": 1,
+      "request_file": "19_step1_request.json",
+      "response_file": "19_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.02",
+        "LY03.13",
+        "LY03.26",
+        "LY06.19",
+        "LY07.07",
+        "LY09.03",
+        "LY14.44",
+        "LY17.03"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "已根据提供的章节完成所有可追溯的义项，无需进一步补查。",
+      "prompt_tokens": 1313,
+      "generated_tokens": 205,
+      "duration_ns": 23215065125
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY01.02",
+    "LY03.13",
+    "LY03.26",
+    "LY06.19",
+    "LY07.07",
+    "LY09.03",
+    "LY14.44",
+    "LY17.03"
+  ],
+  "final_sense_count": 3
+}

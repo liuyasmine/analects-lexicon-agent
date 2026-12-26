@@ -1,0 +1,140 @@
+{
+  "word": "下",
+  "initial_passage_ids": [
+    "LY03.13",
+    "LY04.10",
+    "LY05.14",
+    "LY06.19"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY03.13",
+        "LY04.10",
+        "LY05.14",
+        "LY06.19"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "下",
+      "excluded_ids": [
+        "LY03.13",
+        "LY04.10",
+        "LY05.14",
+        "LY06.19"
+      ],
+      "candidate_count": 26,
+      "result_ids": [
+        "LY07.34",
+        "LY08.01",
+        "LY08.13",
+        "LY08.18",
+        "LY09.03",
+        "LY10.02",
+        "LY11.25",
+        "LY12.01",
+        "LY12.20",
+        "LY12.22",
+        "LY13.10",
+        "LY14.06",
+        "LY14.18",
+        "LY14.37",
+        "LY15.13",
+        "LY16.02",
+        "LY16.12",
+        "LY17.03",
+        "LY17.21",
+        "LY17.24",
+        "LY18.02",
+        "LY18.05",
+        "LY18.08",
+        "LY18.09",
+        "LY19.20",
+        "LY20.01"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY14.37",
+        "LY15.13",
+        "LY18.05"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "下",
+      "sense_count": 2
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "09_step0_request.json",
+      "response_file": "09_step0_response.json",
+      "seen_passage_ids": [
+        "LY03.13",
+        "LY04.10",
+        "LY05.14",
+        "LY06.19"
+      ],
+      "requested_next_ids": [
+        "LY14.37",
+        "LY15.13",
+        "LY18.05"
+      ],
+      "selected_next_ids": [
+        "LY14.37",
+        "LY15.13",
+        "LY18.05"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [
+        "LY09.03"
+      ],
+      "decision_reason_zh": "需要进一步核查是否还有其他含义或语境，以确保定义的全面性。",
+      "prompt_tokens": 2044,
+      "generated_tokens": 170,
+      "duration_ns": 31615321209
+    },
+    {
+      "step": 1,
+      "request_file": "09_step1_request.json",
+      "response_file": "09_step1_response.json",
+      "seen_passage_ids": [
+        "LY03.13",
+        "LY04.10",
+        "LY05.14",
+        "LY06.19",
+        "LY14.37",
+        "LY15.13",
+        "LY18.05"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "已根据现有证据完成对‘下’字的义项整理，无需进一步补查。",
+      "prompt_tokens": 1338,
+      "generated_tokens": 149,
+      "duration_ns": 24606811917
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY03.13",
+    "LY04.10",
+    "LY05.14",
+    "LY06.19",
+    "LY14.37",
+    "LY15.13",
+    "LY18.05"
+  ],
+  "final_sense_count": 2
+}

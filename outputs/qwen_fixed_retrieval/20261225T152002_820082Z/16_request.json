@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“使”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY01.05] 古文：子曰、道千乘之國、敬事而信、節用而愛人、使民以時。\n英译：The Master said, To rule a country of a thousand chariots, there must be reverent attention to business, and sincerity; economy in expenditure, and love for men; and the employment of the people at the proper seasons.'\n\n[LY02.20] 古文：季康子問使民敬忠以勤、如之何。子曰、臨之以莊、則敬、孝慈、則忠、舉善而教不能、則勤。\n英译：Chi K'ang asked how to cause the people to reverence their ruler, to be faithful to him, and to go on to nerve themselves to virtue. The Master said, 'Let him preside over them with gravity;-- then they will reverence him. Let him be filial and kind to all;-- then they will be faithful to him. Let him advance the good and teach the incompetent;-- then they will eagerly seek to be virtuous.'\n\n[LY03.21] 古文：【一節】哀公問社於宰我。宰我對曰、夏后氏以松、殷人以柏、周人以栗、曰、使民戰栗。【二節】子聞之曰、成事不說、遂事不諫、既往不咎。\n英译：1. The Duke Ai asked Tsai Wo about the altars of the spirits of the land. Tsai Wo replied, 'The Hsia sovereign planted the pine tree about them; the men of the Yin planted the cypress; and the men of the Chau planted the chestnut tree, meaning thereby to cause the people to be in awe.' 2. When the Master heard it, he said, 'Things that are done, it is needless to speak about; things that have had their course, it is needless to remonstrate about; things that are past, it is needless to blame.'\n\n[LY04.06] 古文：【一節】子曰、我未見好仁者、惡不仁者、好仁者、無以尚之、惡不仁者、其為仁矣、不使不仁者、加乎其身。【二節】有能一日用其力於仁矣乎、我未見力不足者。【三節】蓋有之矣、我未之見也。\n英译：1. The Master said, 'I have not seen a person who loved virtue, or one who hated what was not virtuous. He who loved virtue, would esteem nothing above it. He who hated what is not virtuous, would practise virtue in such a way that he would not allow anything that is not virtuous to approach his person. 2. 'Is any one able for one day to apply his strength to virtue? I have not seen the case in which his strength would be insufficient. 3. 'Should there possibly be any such case, I have not seen it.'\n\n[LY05.07] 古文：【一節】孟武伯問子路仁乎。子曰、不知也。【二節】又問。子曰、由也、千乘之國、可使治其賦也、不知其仁也。【三節】求也何如。子曰、求也、千室之邑、百乘之家、可使為之宰也、不知其仁也。【四節】赤也何如。子曰、赤也、束帶立於朝、可使與賓客言也、不知其仁也。\n英译：1. Mang Wu asked about Tsze-lu, whether he was perfectly virtuous. The Master said, 'I do not know.' 2. He asked again, when the Master replied, 'In a kingdom of a thousand chariots, Yu might be employed to manage the military levies, but I do not know whether he be perfectly virtuous.' 3. 'And what do you say of Ch'iu?' The Master replied, 'In a city of a thousand families, or a clan of a hundred chariots, Ch'iu might be employed as governor, but I do not know whether he is perfectly virtuous.' 4. 'What do you say of Ch'ih?' The Master replied, 'With his sash girt and standing in a court, Ch'ih might be employed to converse with the visitors and guests, but I do not know whether he is perfectly virtuous.'\n\n[LY06.03] 古文：【一節】子華使於齊、冉子為其母請粟。子曰、與之釜。請益。曰、與之庾。冉子與之粟五秉。【二節】子曰、赤之適齊也、乘肥馬、衣輕裘、吾聞之也、君子周急、不繼富。【三節】原思為之宰、與之粟九百、辭。【四節】子曰、毋、以與爾鄰里鄉黨乎。\n英译：1. Tsze-hwa being employed on a mission to Ch'i, the disciple Zan requested grain for his mother. The Master said, 'Give her a fu.' Yen requested more. 'Give her an yu,' said the Master. Yen gave her five ping. 2. The Master said, 'When Ch'ih was proceeding to Ch'i, he had fat horses to his carriage, and wore light furs. I have heard that a superior man helps the distressed, but does not add to the wealth of the rich.' 3. Yuan Sze being made governor of his town by the Master, he gave him nine hundred measures of grain, but Sze declined them. 4. The Master said, 'Do not decline them. May you not give them away in the neighborhoods, hamlets, towns, and villages?'\n\n[LY07.31] 古文：子與人歌、而善、必使反之、而後和之。\n英译：When the Master was in company with a person who was singing, if he sang well, he would make him repeat the song, while he accompanied it with his own voice.\n\n[LY10.03] 古文：【一節】 君召使擯、色勃如也、足躩如也。【二節】揖所與立、左右手、衣前後、檐如也。【三節】趨進、翼如也。【四節】賓退、必復命曰、賓不顧矣。\n英译：1. When the prince called him to employ him in the reception of a visitor, his countenance appeared to change, and his legs to move forward with difficulty. 2. He inclined himself to the other officers among whom he stood, moving his left or right arm, as their position required, but keeping the skirts of his robe before and behind evenly adjusted. 3. He hastened forward, with his arms like the wings of a bird. 4. When the guest had retired, he would report to the prince, 'The visitor is not turning round any more.'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  }
+}

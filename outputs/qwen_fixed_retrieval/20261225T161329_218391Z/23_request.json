@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“將”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY06.13] 古文：子曰、孟之反不伐、奔而殿、將入門、策其馬、曰、非敢後也、馬不進也。\n英译：The Master said, 'Mang Chih-fan does not boast of his merit. Being in the rear on an occasion of flight, when they were about to enter the gate, he whipped up his horse, saying, \"It is not that I dare to be last. My horse would not advance.\"'\n\n[LY07.14] 古文：【一節】冉有曰、夫子為衛君乎。子貢曰、諾、吾將問之。【二節】入曰、伯夷叔齊、何人也。曰、古之賢人也。曰、怨乎。曰、求仁而得仁、又何怨。出曰、夫子不為也。\n英译：1. Yen Yu said, 'Is our Master for the ruler of Wei?' Tsze-kung said, 'Oh! I will ask him.' 2. He went in accordingly, and said, 'What sort of men were Po-i and Shu-ch'i?' 'They were ancient worthies,' said the Master. 'Did they have any repinings because of their course?' The Master again replied, 'They sought to act virtuously, and they did so; what was there for them to repine about?' On this, Tsze-kung went out and said, 'Our Master is not for him.'\n\n[LY07.18] 古文：【一節】葉公問孔子於子路、子路不對。【二節】子曰、女奚不曰、其為人也、發憤忘食、樂以忘憂、不知老之將至云爾。\n英译：1. The Duke of Sheh asked Tsze-lu about Confucius, and Tsze-lu did not answer him. 2. The Master said, 'Why did you not say to him,-- He is simply a man, who in his eager pursuit (of knowledge) forgets his food, who in the joy of its attainment forgets his sorrows, and who does not perceive that old age is coming on?'\n\n[LY09.05] 古文：【一節】子畏於匡。【二節】曰、文王既沒、文不在茲乎。【三節】天之將喪斯文也、後死者不得與於斯文也、天之未喪斯文也、匡人其如予何。\n英译：1. The Master was put in fear in K'wang. 2. He said, 'After the death of King Wan, was not the cause of truth lodged here in me? 3. 'If Heaven had wished to let this cause of truth perish, then I, a future mortal, should not have got such a relation to that cause. While Heaven does not let the cause of truth perish, what can the people of K'wang do to me?'\n\n[LY09.06] 古文：【一節】大宰問於子貢、曰、夫子聖者與、何其多能也。【二節】子貢曰、固天縱之將聖、又多能也。【三節】子聞之曰、大宰知我乎、吾少也賤、故多能、鄙事、君子多乎哉、不多也。【四節】牢曰、子云、吾不試、故藝。\n英译：1. A high officer asked Tsze-kung, saying, 'May we not say that your Master is a sage? How various is his ability!' 2. Tsze-kung said, 'Certainly Heaven has endowed him unlimitedly. He is about a sage. And, moreover, his ability is various.' 3. The Master heard of the conversation and said, 'Does the high officer know me? When I was young, my condition was low, and therefore I acquired my ability in many things, but they were mean matters. Must the superior man have such variety of ability? He does not need variety of ability.' 4. Lao said, 'The Master said, \"Having no official employment, I acquired many arts.\"'\n\n[LY13.03] 古文：【一節】子路曰、衛君待子而為政、子將奚先。【二節】子曰、必也、正名乎。【三節】子路曰、有是哉、子之迂也、奚其正。【四節】子曰、野哉、由也、君子於其所不知、蓋闕如也。【五節】名不正、則言不順、言不順、則事不成。【六節】事不成、則禮樂不興、禮樂不興、則刑罰不中、刑罰不中、則民無所措手足。【七節】故君子名之必可言也、言之必可行也、君子於其言、無所茍而已矣。\n英译：1. Tsze-lu said, 'The ruler of Wei has been waiting for you, in order with you to administer the government. What will you consider the first thing to be done?' 2. The Master replied, 'What is necessary is to rectify names.' 3. 'So, indeed!' said Tsze-lu. 'You are wide of the mark! Why must there be such rectification?' 4. The Master said, 'How uncultivated you are, Yu! A superior man, in regard to what he does not know, shows a cautious reserve. 5. 'If names be not correct, language is not in accordance with the truth of things. If language be not in accordance with the truth of things, affairs cannot be carried on to success. 6. 'When affairs cannot be carried on to success, proprieties and music will not flourish. When proprieties and music do not flourish, punishments will not be properly awarded. When punishments are not properly awarded, the people do not know how to move hand or foot. 7. 'Therefore a superior man considers it necessary that the names he uses may be spoken appropriately, and also that what he speaks may be carried out appropriately. What the superior man requires, is just that in his words there may be nothing incorrect.'\n\n[LY14.38] 古文：【一節】公伯寮愬子路於李孫、子服景伯以告、曰、夫子固有惑志於公伯寮、吾力猶能肆諸市朝。【二節】子曰、道之將行也與、命也、道之將廢也與、命也、公伯寮其如命何。\n英译：1. The Kung-po Liao, having slandered Tsze-lu to Chi-sun, Tsze-fu Ching-po informed Confucius of it, saying, 'Our master is certainly being led astray by the Kung-po Liao, but I have still power enough left to cut Liao off, and expose his corpse in the market and in the court.' 2. The Master said, 'If my principles are to advance, it is so ordered. If they are to fall to the ground, it is so ordered. What can the Kung-po Liao do where such ordering is concerned?'\n\n[LY14.47] 古文：【一節】闕黨童子將命、或問之曰、益者與。【二節】子曰、吾見其居於位也、見其與先生並行也、非求益者也、欲速成者也。\n英译：1. A youth of the village of Ch'ueh was employed by Confucius to carry the messages between him and his visitors. Some one asked about him, saying, 'I suppose he has made great progress.' 2. The Master said, 'I observe that he is fond of occupying the seat of a full-grown man; I observe that he walks shoulder to shoulder with his elders. He is not one who is seeking to make progress in learning. He wishes quickly to become a man.'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

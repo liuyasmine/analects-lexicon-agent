@@ -1,0 +1,35 @@
+{
+  "word": "亡",
+  "senses": [
+    {
+      "definition_zh": "没有，不存在",
+      "definition_en": "to be without, to not exist",
+      "evidence_passage_ids": [
+        "LY03.05",
+        "LY11.06"
+      ]
+    },
+    {
+      "definition_zh": "死亡，去世",
+      "definition_en": "to die, to pass away",
+      "evidence_passage_ids": [
+        "LY06.08",
+        "LY11.06"
+      ]
+    },
+    {
+      "definition_zh": "失去，消逝",
+      "definition_en": "to lose, to vanish",
+      "evidence_passage_ids": [
+        "LY07.25"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY12.05",
+    "LY17.01",
+    "LY19.02",
+    "LY19.05"
+  ],
+  "decision_reason_zh": "当前证据已覆盖“亡”的主要义项，但需进一步核查是否还有其他语境或含义需要补充。"
+}

@@ -1,0 +1,47 @@
+{
+  "word": "君",
+  "candidate_count": 73,
+  "rule": "Exact character match in discovery zh; passage_id ascending; first 8 chapters",
+  "selected_passages": [
+    {
+      "passage_id": "LY01.01",
+      "zh": "【一節】子曰、 學而時習之、不亦說乎。【二節】有朋自遠方來、不亦樂乎。【三節】人不知而不慍、不亦君子乎。",
+      "en": "1. The Master said, 'Is it not pleasant to learn with a constant perseverance and application? 2. 'Is it not delightful to have friends coming from distant quarters?' 3. 'Is he not a man of complete virtue, who feels no discomposure though men may take no note of him?'"
+    },
+    {
+      "passage_id": "LY01.02",
+      "zh": "【一節】有子曰、其為人也孝弟、而好犯上者鮮矣、不好犯上、而好作亂者、未之有也。【二節】君子務本、本立、而道生、孝弟也者、其為仁之本與。",
+      "en": "1. The philosopher Yu said, 'They are few who, being filial and fraternal, are fond of offending against their superiors. There have been none, who, not liking to offend against their superiors, have been fond of stirring up confusion. 2. 'The superior man bends his attention to what is radical. That being established, all practical courses naturally grow up. Filial piety and fraternal submission!-- are they not the root of all benevolent actions?'"
+    },
+    {
+      "passage_id": "LY01.07",
+      "zh": "子夏曰、賢賢易色、事父母、能竭其力、事君、能致其身、與朋友交、言而有信、雖曰未學、吾必謂之學矣。",
+      "en": "Tsze-hsia said, 'If a man withdraws his mind from the love of beauty, and applies it as sincerely to the love of the virtuous; if, in serving his parents, he can exert his utmost strength; if, in serving his prince, he can devote his life; if, in his intercourse with his friends, his words are sincere:-- although men say that he has not learned, I will certainly say that he has.'"
+    },
+    {
+      "passage_id": "LY01.14",
+      "zh": "子曰、君子食無求飽、居無求安、敏於事、而慎於言、就有道、而正焉、可謂好學也已。",
+      "en": "The Master said, 'He who aims to be a man of complete virtue in his food does not seek to gratify his appetite, nor in his dwelling place does he seek the appliances of ease; he is earnest in what he is doing, and careful in his speech; he frequents the company of men of principle that he may be rectified:-- such a person may be said indeed to love to learn.'"
+    },
+    {
+      "passage_id": "LY02.14",
+      "zh": "子曰、君子周而不比、小人比而不周。",
+      "en": "The Master said, 'The superior man is catholic and no partisan. The mean man is partisan and not catholic.'"
+    },
+    {
+      "passage_id": "LY03.05",
+      "zh": "子曰、夷狄之有君、不如諸夏之亡也。",
+      "en": "The Master said, 'The rude tribes of the east and north have their princes, and are not like the States of our great land which are without them.'"
+    },
+    {
+      "passage_id": "LY03.22",
+      "zh": "【一節】子曰、管仲之器小哉。【二節】或曰、管仲儉乎。【三節】曰、管氏有三歸、官事不攝、焉得儉。【四節】然則管仲知禮乎。【五節】曰、邦君樹塞門、管氏亦樹塞門、邦君為兩君之好、有反坫、管氏亦有反坫、管氏而知禮、孰不知禮。",
+      "en": "1. The Master said, 'Small indeed was the capacity of Kwan Chung!' 2. Some one said, 'Was Kwan Chung parsimonious?' 'Kwan,' was the reply, 'had the San Kwei, and his officers performed no double duties; how can he be considered parsimonious?' 3. 'Then, did Kwan Chung know the rules of propriety?' The Master said, 'The princes of States have a screen intercepting the view at their gates. Kwan had likewise a screen at his gate. The princes of States on any friendly meeting between two of them, had a stand on which to place their inverted cups. Kwan had also such a stand. If Kwan knew the rules of propriety, who does not know them?'"
+    },
+    {
+      "passage_id": "LY04.05",
+      "zh": "【一節】子曰、富與貴、是人之所欲也、不以其道得之、不處也。貧與賤、是人之所惡也、不以其道得之、不去也。【二節】君子去仁、惡乎成名。【三節】君子無終食之間違仁、造次必於是、顛沛必於是。",
+      "en": "1. The Master said, 'Riches and honours are what men desire. If it cannot be obtained in the proper way, they should not be held. Poverty and meanness are what men dislike. If it cannot be avoided in the proper way, they should not be avoided. 2. 'If a superior man abandon virtue, how can he fulfil the requirements of that name? 3. 'The superior man does not, even for the space of a single meal, act contrary to virtue. In moments of haste, he cleaves to it. In seasons of danger, he cleaves to it.'"
+    }
+  ]
+}

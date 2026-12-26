@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:17:26.949262Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"居\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"居住，安身之处\",\n      \"definition_en\": \"to dwell, to reside\"\n    },\n    {\n      \"definition_zh\": \"处于某种状态或位置\",\n      \"definition_en\": \"to be in a state or position\"\n    },\n    {\n      \"definition_zh\": \"停留，驻留\",\n      \"definition_en\": \"to stay, to remain\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 21328360458,
+  "load_duration": 1479583,
+  "prompt_eval_count": 1525,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 12347809000,
+  "eval_count": 106,
+  "eval_duration": 8940355000
+}

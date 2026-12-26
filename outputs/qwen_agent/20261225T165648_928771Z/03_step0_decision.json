@@ -1,0 +1,43 @@
+{
+  "word": "與",
+  "senses": [
+    {
+      "definition_zh": "与他人交往、相处",
+      "definition_en": "to interact with others",
+      "evidence_passage_ids": [
+        "LY01.04",
+        "LY01.07"
+      ]
+    },
+    {
+      "definition_zh": "与他人分享、给予",
+      "definition_en": "to give or share with others",
+      "evidence_passage_ids": [
+        "LY01.04",
+        "LY01.07"
+      ]
+    },
+    {
+      "definition_zh": "与他人比较、评价",
+      "definition_en": "to compare or evaluate with others",
+      "evidence_passage_ids": [
+        "LY05.08",
+        "LY05.16"
+      ]
+    },
+    {
+      "definition_zh": "与他人共事、合作",
+      "definition_en": "to work with others",
+      "evidence_passage_ids": [
+        "LY05.08",
+        "LY05.16"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY03.04",
+    "LY03.06",
+    "LY03.08"
+  ],
+  "decision_reason_zh": "当前证据已足够区分“與”的不同含义，无需进一步核查。"
+}

@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:14:38.378269Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"德\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"道德、内在的修养与品德\",\n      \"definition_en\": \"moral character, inner cultivation, and virtue\",\n      \"evidence_passage_ids\": [\"LY02.03\", \"LY04.11\", \"LY07.22\"]\n    },\n    {\n      \"definition_zh\": \"天赋予的德行或天命\",\n      \"definition_en\": \"virtue bestowed by Heaven or the mandate of Heaven\",\n      \"evidence_passage_ids\": [\"LY07.22\"]\n    }\n  ],\n  \"next_passage_ids\": [\"LY09.17\", \"LY12.10\", \"LY14.36\", \"LY15.03\", \"LY16.12\", \"LY17.14\", \"LY18.05\", \"LY19.02\"],\n  \"decision_reason_zh\": \"当前证据已支持“德”作为道德修养和天命的含义，但需进一步核查是否还有其他语境下的含义。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 30000053333,
+  "load_duration": 13508333,
+  "prompt_eval_count": 1396,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 10949764000,
+  "eval_count": 246,
+  "eval_duration": 18947097000
+}

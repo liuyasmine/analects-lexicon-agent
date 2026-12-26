@@ -1,0 +1,26 @@
+{
+  "word": "疾",
+  "senses": [
+    {
+      "definition_zh": "疾病，身体不适",
+      "definition_en": "illness, physical discomfort",
+      "evidence_passage_ids": [
+        "LY06.08",
+        "LY07.34"
+      ]
+    },
+    {
+      "definition_zh": "疾患，指对某种状态的厌恶或反感",
+      "definition_en": "dislike, aversion",
+      "evidence_passage_ids": [
+        "LY07.12"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY08.10",
+    "LY15.19",
+    "LY16.01"
+  ],
+  "decision_reason_zh": "需要进一步核查是否还有其他含义，如‘疾’在其他语境中是否表示‘厌恶’或‘疾恶’等含义。"
+}

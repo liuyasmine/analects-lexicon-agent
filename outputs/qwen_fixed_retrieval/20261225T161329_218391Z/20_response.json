@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:19:49.556944Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\"word\": \"師\", \"senses\": [{\"definition_zh\": \"教师，传授知识的人\", \"definition_en\": \"a teacher, one who imparts knowledge\"}, {\"definition_zh\": \"军队，军队的统帅\", \"definition_en\": \"an army, the commander of an army\"}, {\"definition_zh\": \"榜样，值得效法的人\", \"definition_en\": \"a model, one to be emulated\"}, {\"definition_zh\": \"乐师，演奏音乐的人\", \"definition_en\": \"a musician, one who plays music\"}]}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 25158261625,
+  "load_duration": 1026583,
+  "prompt_eval_count": 2219,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 15750893000,
+  "eval_count": 118,
+  "eval_duration": 9363000000
+}

@@ -1,0 +1,62 @@
+{
+  "word": "言",
+  "senses": [
+    {
+      "definition_zh": "说话、言论",
+      "definition_en": "speech, words",
+      "evidence_passage_ids": [
+        "LY01.03",
+        "LY01.07",
+        "LY01.13",
+        "LY01.14",
+        "LY09.23",
+        "LY14.29",
+        "LY15.07",
+        "LY15.16",
+        "LY15.22",
+        "LY15.26"
+      ]
+    },
+    {
+      "definition_zh": "言辞、言语",
+      "definition_en": "words, speech",
+      "evidence_passage_ids": [
+        "LY01.07",
+        "LY01.13",
+        "LY01.14",
+        "LY09.23",
+        "LY14.29",
+        "LY15.07",
+        "LY15.16",
+        "LY15.22",
+        "LY15.26"
+      ]
+    },
+    {
+      "definition_zh": "言说、表达",
+      "definition_en": "to speak, to express",
+      "evidence_passage_ids": [
+        "LY01.14",
+        "LY09.23",
+        "LY14.29",
+        "LY15.07",
+        "LY15.16",
+        "LY15.22",
+        "LY15.26"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY04.24",
+    "LY07.17",
+    "LY12.12",
+    "LY12.20",
+    "LY13.03",
+    "LY13.15",
+    "LY14.04",
+    "LY14.10",
+    "LY14.13",
+    "LY14.21"
+  ],
+  "decision_reason_zh": "当前证据已足够区分“言”的主要义项，但为进一步确认其在不同语境中的细微差异，需核查更多相关章节。"
+}

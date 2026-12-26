@@ -1,0 +1,190 @@
+{
+  "word": "仁",
+  "initial_passage_ids": [
+    "LY01.02",
+    "LY01.03",
+    "LY04.01",
+    "LY04.02"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.02",
+        "LY01.03",
+        "LY04.01",
+        "LY04.02"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "仁",
+      "excluded_ids": [
+        "LY01.02",
+        "LY01.03",
+        "LY04.01",
+        "LY04.02"
+      ],
+      "candidate_count": 38,
+      "result_ids": [
+        "LY04.03",
+        "LY04.05",
+        "LY04.06",
+        "LY04.07",
+        "LY05.04",
+        "LY05.07",
+        "LY06.05",
+        "LY06.20",
+        "LY06.21",
+        "LY06.24",
+        "LY07.14",
+        "LY07.33",
+        "LY08.10",
+        "LY09.01",
+        "LY09.28",
+        "LY12.01",
+        "LY12.02",
+        "LY12.03",
+        "LY12.20",
+        "LY12.22",
+        "LY13.27",
+        "LY14.02",
+        "LY14.17",
+        "LY14.18",
+        "LY14.30",
+        "LY15.09",
+        "LY15.32",
+        "LY15.34",
+        "LY15.35",
+        "LY17.01",
+        "LY17.08",
+        "LY17.17",
+        "LY17.21",
+        "LY18.01",
+        "LY19.06",
+        "LY19.16",
+        "LY20.01",
+        "LY20.02"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY04.05",
+        "LY04.06",
+        "LY04.07",
+        "LY05.04"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "仁",
+      "sense_count": 1
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "07_step0_request.json",
+      "response_file": "07_step0_response.json",
+      "seen_passage_ids": [
+        "LY01.02",
+        "LY01.03",
+        "LY04.01",
+        "LY04.02"
+      ],
+      "requested_next_ids": [
+        "LY04.05",
+        "LY04.06",
+        "LY04.07",
+        "LY05.04",
+        "LY05.07",
+        "LY06.05",
+        "LY06.20",
+        "LY06.24",
+        "LY07.14",
+        "LY07.33",
+        "LY08.10",
+        "LY09.01",
+        "LY09.28",
+        "LY12.02",
+        "LY12.03",
+        "LY12.20",
+        "LY13.27",
+        "LY14.02",
+        "LY14.17",
+        "LY14.18",
+        "LY14.30",
+        "LY15.09",
+        "LY15.32",
+        "LY17.01",
+        "LY17.08",
+        "LY17.17",
+        "LY17.21",
+        "LY18.01",
+        "LY19.06",
+        "LY19.16",
+        "LY20.01",
+        "LY20.02"
+      ],
+      "selected_next_ids": [
+        "LY04.05",
+        "LY04.06",
+        "LY04.07",
+        "LY05.04"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [
+        "LY04.03",
+        "LY06.21",
+        "LY12.01",
+        "LY12.22",
+        "LY15.34",
+        "LY15.35"
+      ],
+      "decision_reason_zh": "当前证据已支持“仁”作为道德品质的核心含义，但需进一步核查其他语境以区分或补充义项。",
+      "prompt_tokens": 2351,
+      "generated_tokens": 441,
+      "duration_ns": 44573040000
+    },
+    {
+      "step": 1,
+      "request_file": "07_step1_request.json",
+      "response_file": "07_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.02",
+        "LY01.03",
+        "LY04.01",
+        "LY04.02",
+        "LY04.05",
+        "LY04.06",
+        "LY04.07",
+        "LY05.04"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "已通过所有相关章节确认‘仁’的核心义项，无需进一步补查。",
+      "prompt_tokens": 1526,
+      "generated_tokens": 145,
+      "duration_ns": 18049563042
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY01.02",
+    "LY01.03",
+    "LY04.01",
+    "LY04.02",
+    "LY04.05",
+    "LY04.06",
+    "LY04.07",
+    "LY05.04"
+  ],
+  "final_sense_count": 1
+}

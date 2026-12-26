@@ -1,0 +1,160 @@
+{
+  "word": "得",
+  "initial_passage_ids": [
+    "LY01.10",
+    "LY03.22",
+    "LY04.01",
+    "LY04.05"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.10",
+        "LY03.22",
+        "LY04.01",
+        "LY04.05"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "得",
+      "excluded_ids": [
+        "LY01.10",
+        "LY03.22",
+        "LY04.01",
+        "LY04.05"
+      ],
+      "candidate_count": 23,
+      "result_ids": [
+        "LY05.10",
+        "LY06.12",
+        "LY07.14",
+        "LY07.25",
+        "LY07.32",
+        "LY08.01",
+        "LY09.05",
+        "LY09.14",
+        "LY11.10",
+        "LY11.12",
+        "LY12.03",
+        "LY12.07",
+        "LY12.11",
+        "LY14.06",
+        "LY15.32",
+        "LY16.10",
+        "LY16.13",
+        "LY17.15",
+        "LY18.05",
+        "LY19.01",
+        "LY19.24",
+        "LY20.01",
+        "LY20.02"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY07.14",
+        "LY07.25",
+        "LY07.32",
+        "LY08.01"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "得",
+      "sense_count": 4
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "08_step0_request.json",
+      "response_file": "08_step0_response.json",
+      "seen_passage_ids": [
+        "LY01.10",
+        "LY03.22",
+        "LY04.01",
+        "LY04.05"
+      ],
+      "requested_next_ids": [
+        "LY07.14",
+        "LY07.25",
+        "LY07.32",
+        "LY08.01",
+        "LY09.05",
+        "LY09.14",
+        "LY11.10",
+        "LY11.12",
+        "LY12.03",
+        "LY12.07",
+        "LY12.11",
+        "LY14.06",
+        "LY15.32",
+        "LY16.10",
+        "LY16.13",
+        "LY17.15",
+        "LY18.05",
+        "LY19.01",
+        "LY19.24",
+        "LY20.01",
+        "LY20.02"
+      ],
+      "selected_next_ids": [
+        "LY07.14",
+        "LY07.25",
+        "LY07.32",
+        "LY08.01"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [
+        "LY05.10",
+        "LY06.12"
+      ],
+      "decision_reason_zh": "当前证据已支持多个义项，需进一步核查是否还有其他含义或区分现有义项。",
+      "prompt_tokens": 2241,
+      "generated_tokens": 430,
+      "duration_ns": 47903217833
+    },
+    {
+      "step": 1,
+      "request_file": "08_step1_request.json",
+      "response_file": "08_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.10",
+        "LY03.22",
+        "LY04.01",
+        "LY04.05",
+        "LY07.14",
+        "LY07.25",
+        "LY07.32",
+        "LY08.01"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "本轮已完成词条补查，所有义项均有明确证据支持。",
+      "prompt_tokens": 1946,
+      "generated_tokens": 256,
+      "duration_ns": 37296462416
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY01.10",
+    "LY03.22",
+    "LY04.01",
+    "LY04.05",
+    "LY07.14",
+    "LY07.25",
+    "LY07.32",
+    "LY08.01"
+  ],
+  "final_sense_count": 4
+}

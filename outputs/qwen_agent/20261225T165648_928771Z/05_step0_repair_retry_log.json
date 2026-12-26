@@ -1,0 +1,97 @@
+{
+  "word": "知",
+  "initial_passage_ids": [
+    "LY01.01",
+    "LY01.12",
+    "LY01.15",
+    "LY01.16"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.01",
+        "LY01.12",
+        "LY01.15",
+        "LY01.16"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "知",
+      "excluded_ids": [
+        "LY01.01",
+        "LY01.12",
+        "LY01.15",
+        "LY01.16"
+      ],
+      "candidate_count": 51,
+      "result_ids": [
+        "LY02.04",
+        "LY02.11",
+        "LY02.17",
+        "LY02.22",
+        "LY02.23",
+        "LY03.15",
+        "LY03.22",
+        "LY03.23",
+        "LY04.01",
+        "LY04.02",
+        "LY04.07",
+        "LY04.14",
+        "LY05.04",
+        "LY05.07",
+        "LY05.08",
+        "LY05.17",
+        "LY05.20",
+        "LY05.21",
+        "LY06.18",
+        "LY06.20",
+        "LY06.21",
+        "LY07.18",
+        "LY07.19",
+        "LY07.27",
+        "LY07.30",
+        "LY08.03",
+        "LY09.06",
+        "LY09.07",
+        "LY09.27",
+        "LY09.28",
+        "LY11.11",
+        "LY11.25",
+        "LY12.22",
+        "LY13.02",
+        "LY13.03",
+        "LY13.15",
+        "LY14.02",
+        "LY14.13",
+        "LY14.18",
+        "LY14.30",
+        "LY14.37",
+        "LY15.03",
+        "LY15.07",
+        "LY15.13",
+        "LY15.18",
+        "LY15.32",
+        "LY17.01",
+        "LY17.03",
+        "LY17.24",
+        "LY19.05",
+        "LY19.24"
+      ]
+    }
+  ],
+  "model_calls": [],
+  "stop_reason": null,
+  "citation_retries": [
+    {
+      "step": 0,
+      "rejected_response": "05_step0_response.json",
+      "prompt_tokens": 3116,
+      "generated_tokens": 342,
+      "duration_ns": 41477175209,
+      "error": "Invalid evidence IDs for 知; inspect the saved response."
+    }
+  ]
+}

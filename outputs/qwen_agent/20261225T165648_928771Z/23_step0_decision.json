@@ -1,0 +1,24 @@
+{
+  "word": "將",
+  "senses": [
+    {
+      "definition_zh": "将要，接近某种状态或发生某种事情",
+      "definition_en": "about to, approaching a state or occurrence",
+      "evidence_passage_ids": [
+        "LY09.05"
+      ]
+    },
+    {
+      "definition_zh": "率领，带领",
+      "definition_en": "to lead, to command",
+      "evidence_passage_ids": [
+        "LY06.13"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY16.01",
+    "LY14.38"
+  ],
+  "decision_reason_zh": "当前证据支持“將”有“将要”和“率领”两个义项，需进一步核查是否有其他语境或含义。"
+}

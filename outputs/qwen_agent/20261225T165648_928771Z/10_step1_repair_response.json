@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:10:26.174842Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"後\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"在……之后，表示时间或顺序上的后置\",\n      \"definition_en\": \"after, in the order of time or sequence\",\n      \"evidence_passage_ids\": [\"LY05.19\", \"LY06.13\", \"LY09.27\", \"LY15.37\"]\n    },\n    {\n      \"definition_zh\": \"在……之后，表示行为或结果的后置\",\n      \"definition_en\": \"after, in the context of action or result\",\n      \"evidence_passage_ids\": [\"LY06.13\"]\n    }\n  ],\n  \"next_passage_ids\": [],\n  \"decision_reason_zh\": \"本轮已完成词条，无需进一步补查。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 17393334584,
+  "load_duration": 12169875,
+  "prompt_eval_count": 1498,
+  "prompt_eval_cached_count": 1151,
+  "prompt_eval_duration": 2717795000,
+  "eval_count": 178,
+  "eval_duration": 14589376000
+}

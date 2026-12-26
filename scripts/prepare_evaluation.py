@@ -10,9 +10,12 @@ import argparse
 import csv
 import hashlib
 import json
+import random
 import re
 from collections import Counter
 from pathlib import Path
+
+from experiment_paths import canonical_experiment
 
 
 OCCURRENCE_COLUMNS = [
@@ -25,7 +28,19 @@ ANNOTATION_COLUMNS = OCCURRENCE_COLUMNS + [
 BNU_COLUMNS = [
     "word", "word_id", "sense_id", "part_of_speech", "gloss_zh",
     "bnu_example_zh", "bnu_frequency",
+    "bnu_word_form", "reading", "source_row",
 ]
+
+
+def project_path(root, value):
+    path = Path(value)
+    return path if path.is_absolute() else root / path
+
+
+def evaluation_directory(root, split, targets_path):
+    """Keep development and test sheets within their experiment directory."""
+    stage = json.loads(targets_path.read_text(encoding="utf-8")).get("stage", targets_path.stem)
+    return root / "evaluation" / canonical_experiment(stage) / split
 
 
 def sha256(path):
@@ -56,7 +71,10 @@ def split_occurrences(split_rows, discovery_rows, other_rows, words, split):
     for word in words:
         for row in sorted(split_rows, key=lambda item: item["passage_id"]):
             zh = row["zh"]
-            for number, match in enumerate(re.finditer(re.escape(word), zh), start=1):
+            # Exclude section labels and parenthetical notes while retaining original character offsets.
+            searchable = re.sub(r"【[^】]*】|\([^)]*\)|（[^）]*）",
+                                lambda match: " " * len(match.group()), zh)
+            for number, match in enumerate(re.finditer(re.escape(word), searchable), start=1):
                 start, end = match.span()
                 occurrences.append({
                     "example_id": f"{row['passage_id']}_{word}_{number:02d}",
@@ -69,13 +87,10 @@ def split_occurrences(split_rows, discovery_rows, other_rows, words, split):
                     "source_quality": row.get("quality", ""),
                     "source_url": row.get("source", ""),
                 })
-    missing = [word for word in words if not any(row["word"] == word for row in occurrences)]
-    if missing:
-        raise ValueError(f"No {split} occurrences found for: {', '.join(missing)}")
     return occurrences
 
 
-def bnu_candidates(path, words):
+def bnu_candidates(path, words, aliases=None):
     try:
         from openpyxl import load_workbook
     except ImportError as error:
@@ -91,16 +106,23 @@ def bnu_candidates(path, words):
         if tuple(header[:6]) != ("词语id", "词形", "义项_id", "读音", "词性", "义项"):
             raise ValueError("Unexpected BNU sense-table columns; check the workbook version.")
         candidates = []
-        for row in rows:
-            if row[1] in words:
+        aliases = aliases or {}
+        # Reuse the recorded script-variant and numbered-reading mappings.
+        target_by_form = {form: word for word in words
+                          for form in aliases.get(word, [word])}
+        for source_row, row in enumerate(rows, start=2):
+            if row[1] in target_by_form:
                 candidates.append({
-                    "word": row[1],
+                    "word": target_by_form[row[1]],
                     "word_id": row[0] or "",
                     "sense_id": row[2] or "",
                     "part_of_speech": row[4] or "",
                     "gloss_zh": row[5] or "",
                     "bnu_example_zh": row[7] or "",
                     "bnu_frequency": row[8] or "",
+                    "bnu_word_form": row[1],
+                    "reading": row[3] or "",
+                    "source_row": source_row,
                 })
         return candidates
     finally:
@@ -114,6 +136,34 @@ def write_csv(path, columns, rows):
         writer.writerows(rows)
 
 
+def sample_occurrences(occurrences, words, maximum, seed):
+    """不看模型结果，每字随机抽取至多 maximum 个词例；无上限时沿用原方法。"""
+    if maximum is None:
+        return occurrences
+    rng = random.Random(seed)
+    selected_ids = set()
+    for word in words:
+        candidates = [row for row in occurrences if row["word"] == word]
+        selected_ids.update(row["example_id"] for row in rng.sample(candidates, min(maximum, len(candidates))))
+    return [row for row in occurrences if row["example_id"] in selected_ids]
+
+
+def reference_mapping(root, targets_path, bnu_path):
+    """Read the selected experiment's saved reference-form mappings."""
+    stage = json.loads(targets_path.read_text(encoding="utf-8")).get("stage", targets_path.stem)
+    mapping_path = root / "evaluation" / canonical_experiment(stage) / "selection/manifest.json"
+    if mapping_path.exists():
+        record = json.loads(mapping_path.read_text(encoding="utf-8"))
+        aliases = record["reference_aliases"]
+        reference_hash = record["input_sha256"]["bnu_workbook.xlsx"]
+    else:
+        return {}, None
+    words = json.loads(targets_path.read_text(encoding="utf-8"))["words"]
+    if set(words).intersection(aliases) and sha256(bnu_path) != reference_hash:
+        raise ValueError("Reference workbook changed; check the saved reference-form mappings.")
+    return aliases, mapping_path
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent,
@@ -121,12 +171,19 @@ def main():
     parser.add_argument("--split", choices=("dev", "test"), default="test",
                         help="Which fixed split to prepare; defaults to test for compatibility")
     parser.add_argument("--out", type=Path,
-                        help="Output directory; defaults to evaluation/dev or evaluation/pilot")
+                        help="Output directory; defaults to the selected experiment and split")
+    parser.add_argument("--targets", type=Path, default=Path("data/splits/target_words_main_30.json"),
+                        help="Target list; current experiment: data/splits/target_words_main_30.json")
+    parser.add_argument("--max-per-word", type=int,
+                        help="Optional number of sampled occurrences per word; default: all")
+    parser.add_argument("--seed", type=int, default=42, help="Sampling seed; default: 42")
     args = parser.parse_args()
     root = args.root.resolve()
-    output = args.out.resolve() if args.out else root / ("evaluation/dev" if args.split == "dev" else "evaluation/pilot")
+    if args.max_per_word is not None and args.max_per_word < 1:
+        parser.error("--max-per-word must be positive")
+    targets_path = project_path(root, args.targets)
+    output = project_path(root, args.out) if args.out else evaluation_directory(root, args.split, targets_path)
 
-    targets_path = root / "data/splits/target_words.json"
     split_path = root / "data/splits" / f"{args.split}.jsonl"
     other_split = "test" if args.split == "dev" else "dev"
     other_path = root / "data/splits" / f"{other_split}.jsonl"
@@ -137,10 +194,14 @@ def main():
         raise ValueError("Target words must be a nonempty list without duplicates.")
     occurrences = split_occurrences(read_jsonl(split_path), read_jsonl(discovery_path),
                                     read_jsonl(other_path), words, args.split)
-    candidates = bnu_candidates(bnu_path, words)
+    if not occurrences:
+        raise ValueError(f"No target occurrences in {args.split}")
+    selected = sample_occurrences(occurrences, words, args.max_per_word, args.seed)
+    aliases, mapping_path = reference_mapping(root, targets_path, bnu_path)
+    candidates = bnu_candidates(bnu_path, words, aliases)
 
     files = [
-        f"{args.split}_occurrences.csv", "annotations.csv", "bnu_candidate_senses.csv",
+        f"{args.split}_occurrences.csv", "reference_annotations.csv", "bnu_candidate_senses.csv",
         "manifest.json",
     ]
     if any((output / name).exists() for name in files):
@@ -148,7 +209,7 @@ def main():
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / files[0], OCCURRENCE_COLUMNS, occurrences)
     blank_annotations = [{**row, **{column: "" for column in ANNOTATION_COLUMNS[len(OCCURRENCE_COLUMNS):]}}
-                         for row in occurrences]
+                         for row in selected]
     write_csv(output / files[1], ANNOTATION_COLUMNS, blank_annotations)
     write_csv(output / files[2], BNU_COLUMNS, candidates)
     manifest = {
@@ -156,17 +217,27 @@ def main():
         "split": args.split,
         "target_words": words,
         "occurrences_by_word": dict(Counter(row["word"] for row in occurrences)),
+        "selected_occurrences_by_word": {word: sum(row["word"] == word for row in selected) for word in words},
+        "words_without_occurrences": [word for word in words if not any(row["word"] == word for row in occurrences)],
+        "selected_example_ids": [row["example_id"] for row in selected],
+        "sampling": {"method": "all" if args.max_per_word is None else "per_word_random",
+                     "max_per_word": args.max_per_word, "seed": args.seed},
+        "targets_file": str(targets_path.relative_to(root)) if targets_path.is_relative_to(root) else str(targets_path),
         "bnu_candidates_by_word": dict(Counter(row["word"] for row in candidates)),
         "input_sha256": {
-            "target_words.json": sha256(targets_path),
+            targets_path.name: sha256(targets_path),
             f"{args.split}.jsonl": sha256(split_path),
             f"{other_split}.jsonl": sha256(other_path),
             "discovery.jsonl": sha256(discovery_path),
             "bnu_workbook.xlsx": sha256(bnu_path),
         },
     }
+    if set(words).intersection(aliases):
+        manifest["reference_mapping_sha256"] = sha256(mapping_path)
     (output / files[3]).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Created {len(occurrences)} {args.split}-occurrence rows and {len(candidates)} BNU candidate-sense rows in {output}")
+    print(f"Created {len(selected)} annotation rows from {len(occurrences)} {args.split} occurrences and {len(candidates)} BNU candidate senses in {output}")
+    if manifest["words_without_occurrences"]:
+        print("No held-out occurrences (not zero scores): " + ", ".join(manifest["words_without_occurrences"]))
     print("The BNU list is not a gold lexicon. Review each occurrence together before assigning a sense.")
 
 

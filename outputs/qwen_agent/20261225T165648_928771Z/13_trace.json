@@ -1,0 +1,137 @@
+{
+  "word": "居",
+  "initial_passage_ids": [
+    "LY01.14",
+    "LY03.26",
+    "LY05.17",
+    "LY07.04"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.14",
+        "LY03.26",
+        "LY05.17",
+        "LY07.04"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "居",
+      "excluded_ids": [
+        "LY01.14",
+        "LY03.26",
+        "LY05.17",
+        "LY07.04"
+      ],
+      "candidate_count": 19,
+      "result_ids": [
+        "LY08.13",
+        "LY09.13",
+        "LY10.06",
+        "LY10.07",
+        "LY10.16",
+        "LY11.25",
+        "LY12.14",
+        "LY12.20",
+        "LY13.08",
+        "LY14.03",
+        "LY14.47",
+        "LY15.09",
+        "LY15.16",
+        "LY16.11",
+        "LY17.08",
+        "LY17.21",
+        "LY17.24",
+        "LY18.08",
+        "LY19.20"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY09.13",
+        "LY12.14",
+        "LY14.03",
+        "LY15.09"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "居",
+      "sense_count": 4
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "13_step0_request.json",
+      "response_file": "13_step0_response.json",
+      "seen_passage_ids": [
+        "LY01.14",
+        "LY03.26",
+        "LY05.17",
+        "LY07.04"
+      ],
+      "requested_next_ids": [
+        "LY09.13",
+        "LY12.14",
+        "LY14.03",
+        "LY15.09",
+        "LY17.21"
+      ],
+      "selected_next_ids": [
+        "LY09.13",
+        "LY12.14",
+        "LY14.03",
+        "LY15.09"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "当前证据支持“居”有居住、处于某种状态、安于某种生活等含义，需进一步核查是否还有其他语境或含义。",
+      "prompt_tokens": 1681,
+      "generated_tokens": 273,
+      "duration_ns": 40311459167
+    },
+    {
+      "step": 1,
+      "request_file": "13_step1_request.json",
+      "response_file": "13_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.14",
+        "LY03.26",
+        "LY05.17",
+        "LY07.04",
+        "LY09.13",
+        "LY12.14",
+        "LY14.03",
+        "LY15.09"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "本轮已完成词条补查，所有义项均有明确证据支持。",
+      "prompt_tokens": 1270,
+      "generated_tokens": 262,
+      "duration_ns": 34853734125
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY01.14",
+    "LY03.26",
+    "LY05.17",
+    "LY07.04",
+    "LY09.13",
+    "LY12.14",
+    "LY14.03",
+    "LY15.09"
+  ],
+  "final_sense_count": 4
+}

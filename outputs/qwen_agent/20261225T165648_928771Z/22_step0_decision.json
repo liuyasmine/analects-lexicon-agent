@@ -1,0 +1,32 @@
+{
+  "word": "中",
+  "senses": [
+    {
+      "definition_zh": "中间、中心、居中",
+      "definition_en": "middle, center, in the middle",
+      "evidence_passage_ids": [
+        "LY06.19"
+      ]
+    },
+    {
+      "definition_zh": "符合、恰当、合乎",
+      "definition_en": "suitable, appropriate, conform",
+      "evidence_passage_ids": [
+        "LY10.04"
+      ]
+    },
+    {
+      "definition_zh": "命中、中意、符合目标",
+      "definition_en": "hit the mark, be in accord with",
+      "evidence_passage_ids": [
+        "LY17.07"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY10.17",
+    "LY13.03",
+    "LY17.07"
+  ],
+  "decision_reason_zh": "当前证据已支持三个义项，需进一步核查是否还有其他含义或语境。"
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the GPT-5 direct-generation baseline through an Azure OpenAI deployment.
 
-Uses the exact system and user messages from run_direct.py, with no corpus passages.
+Uses the exact system and user messages from run_qwen_direct.py, with no corpus passages.
 Requires AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_DEPLOYMENT, and AZURE_OPENAI_API_KEY.
 The API key is sent only in the HTTP header and is never written to output files.
 """
@@ -15,7 +15,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-from run_direct import SCHEMA, make_request, validate
+from run_qwen_direct import SCHEMA, make_request, validate
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -85,7 +85,9 @@ def parse_response(response, word):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--word", help="Run one target word; default: all words in target_words.json")
+    parser.add_argument("--word", help="Run one character instead of the full target list")
+    parser.add_argument("--targets", type=Path, default=ROOT / "data/splits/target_words_main_30.json",
+                        help="Target list JSON; defaults to the main 30-character experiment")
     args = parser.parse_args()
     endpoint = os.environ.get("AZURE_OPENAI_ENDPOINT", "").strip()
     deployment = os.environ.get("AZURE_OPENAI_DEPLOYMENT", "").strip()
@@ -99,7 +101,7 @@ def main():
         parser.error("Set these environment variables first: " + ", ".join(missing))
     url = azure_url(endpoint)
     words = [args.word] if args.word else json.loads(
-        (ROOT / "data/splits/target_words.json").read_text(encoding="utf-8")
+        args.targets.read_text(encoding="utf-8")
     )["words"]
 
     run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S_%fZ")
@@ -107,7 +109,7 @@ def main():
     output.mkdir(parents=True)
     save_json(output / "config.json", {
         "method": "direct", "provider": "azure_openai", "run_id": run_id,
-        "words": words, "deployment": deployment,
+        "words": words, "deployment": deployment, "targets_file": str(args.targets),
         "endpoint": url, "reasoning_effort": REASONING_EFFORT,
         "max_completion_tokens": MAX_COMPLETION_TOKENS,
         "scope": "Analects", "supplied_passages": [], "review_status": "unreviewed",

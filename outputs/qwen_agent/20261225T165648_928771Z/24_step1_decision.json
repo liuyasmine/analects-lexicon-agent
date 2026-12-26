@@ -1,0 +1,35 @@
+{
+  "word": "朝",
+  "senses": [
+    {
+      "definition_zh": "早晨，时间。",
+      "definition_en": "Morning, a time of day.",
+      "evidence_passage_ids": [
+        "LY04.08"
+      ]
+    },
+    {
+      "definition_zh": "朝廷，国家的官府或君主的宫殿。",
+      "definition_en": "Court, the palace or official government of a ruler.",
+      "evidence_passage_ids": [
+        "LY05.07",
+        "LY10.01",
+        "LY10.02",
+        "LY10.06",
+        "LY10.13",
+        "LY13.14"
+      ]
+    },
+    {
+      "definition_zh": "朝见，向君主或上级行礼。",
+      "definition_en": "To pay homage or attend court.",
+      "evidence_passage_ids": [
+        "LY10.01",
+        "LY10.02",
+        "LY10.13"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "已通过所有已查看章节确认“朝”的所有义项，无需进一步补查。"
+}

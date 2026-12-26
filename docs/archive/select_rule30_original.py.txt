@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""按固定规则从73个候选字抽30个：只用构建集字频和参考表义项数量。
+
+不调用模型，不读取译文、开发/测试集、旧候选释义或任何模型输出。
+旧30字名单不覆盖；新名单保存为 target_words_rule30.json。
+"""
+
+import argparse
+import csv
+import hashlib
+import json
+import platform
+import random
+import re
+from collections import Counter, defaultdict
+from importlib.metadata import version
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent.parent
+SEED = 42
+MIN_CHAPTERS = 8
+MIN_REFERENCE_SENSES = 2
+EXPECTED_CANDIDATES = 73
+STRATA = [("high", 0, 24), ("middle", 24, 48), ("low", 48, 73)]
+PER_STRATUM = 10
+EXCLUDED = {"道", "信"}
+COLUMNS = ["candidate_rank", "word", "normalized_word", "discovery_chapters",
+           "surface_chapters", "bnu_candidate_sense_count", "frequency_stratum",
+           "selected", "source_forms", "reference_forms"]
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def project_path(root, value):
+    return value if value.is_absolute() else root / value
+
+
+def write_json(path, value):
+    with path.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
+
+
+def candidate_pool(discovery_path, reference_path):
+    from opencc import OpenCC
+    from openpyxl import load_workbook
+
+    converter = OpenCC("t2s")
+    cache = {}
+
+    def normalized(text):
+        if text not in cache:
+            cache[text] = converter.convert(text)
+        return cache[text]
+
+    chapters = Counter()
+    surface_chapters = Counter()
+    forms = defaultdict(set)
+    passage_ids = set()
+    with discovery_path.open(encoding="utf-8") as stream:
+        for line in stream:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if row.get("split") != "discovery" or row["passage_id"] in passage_ids:
+                raise ValueError("构建集需要唯一章号，且 split 必须为 discovery。")
+            passage_ids.add(row["passage_id"])
+            # 统计时去除节号与括号说明，不改写原始文件。
+            text = re.sub(r"【[^】]*】|\([^)]*\)|（[^）]*）", "", row["zh"])
+            chars = set(re.findall(r"[\u3400-\u9fff]", text))
+            surface_chapters.update(chars)
+            chapters.update({normalized(char) for char in chars})
+            for char in chars:
+                forms[normalized(char)].add(char)
+
+    # 只读取词语ID、词形、义项ID，不读取释义或例句来判断语义。
+    sense_ids = defaultdict(set)
+    reference_forms = defaultdict(set)
+    book = load_workbook(reference_path, read_only=True, data_only=True)
+    try:
+        sheet = book["义项表"]
+        rows = sheet.iter_rows(values_only=True, max_col=3)
+        if tuple(next(rows)) != ("词语id", "词形", "义项_id"):
+            raise ValueError("参考表列名不符，请检查Excel版本。")
+        for word_id, form, sense_id in rows:
+            if not form or word_id is None or sense_id is None:
+                continue
+            # 为1/为2等读音编号先去掉；义项仍以(词语ID,义项ID)去重计数。
+            key = normalized(re.sub(r"\d+$", "", str(form)))
+            if re.fullmatch(r"[\u3400-\u9fff]", key):
+                sense_ids[key].add((str(word_id), str(sense_id)))
+                reference_forms[key].add(str(form))
+    finally:
+        book.close()
+
+    eligible = [key for key, count in chapters.items()
+                if key not in EXCLUDED and count >= MIN_CHAPTERS
+                and len(sense_ids[key]) >= MIN_REFERENCE_SENSES]
+    eligible.sort(key=lambda key: (-chapters[key], key))
+    records = []
+    for rank, key in enumerate(eligible, start=1):
+        # 输出实际在原文中出现的字形；多种字形时取章频最高者，同频按Unicode。
+        surface = min(forms[key], key=lambda char: (-surface_chapters[char], char))
+        records.append({
+            "candidate_rank": rank, "word": surface, "normalized_word": key,
+            "discovery_chapters": chapters[key], "surface_chapters": surface_chapters[surface],
+            "bnu_candidate_sense_count": len(sense_ids[key]),
+            "frequency_stratum": "", "selected": 0,
+            "source_forms": "、".join(sorted(forms[key])),
+            "reference_forms": "、".join(sorted(reference_forms[key])),
+        })
+    return records, len(passage_ids)
+
+
+def draw(records):
+    """先固定排序与三个分组，再用同一个独立随机数生成器依次抽取。"""
+    if len(records) != EXPECTED_CANDIDATES:
+        raise ValueError(f"本轮固定候选池为73字，实际为{len(records)}；请核对输入版本和归一化规则。")
+    rng = random.Random(SEED)
+    for label, start, end in STRATA:
+        group = records[start:end]
+        for record in group:
+            record["frequency_stratum"] = label
+        for record in rng.sample(group, PER_STRATUM):
+            record["selected"] = 1
+    return [record for record in records if record["selected"]]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--out", type=Path, default=Path("evaluation/rule30/selection"))
+    parser.add_argument("--targets-out", type=Path, default=Path("data/splits/target_words_rule30.json"))
+    args = parser.parse_args()
+    root = args.root.resolve()
+    output = project_path(root, args.out)
+    targets_path = project_path(root, args.targets_out)
+    discovery = root / "data/splits/discovery.jsonl"
+    reference = root / "data/raw/1113_icip_ancient_chinese_annotation_corpus.xlsx"
+    files = [output / "candidates.csv", output / "manifest.json", output / "METHOD.md", targets_path]
+    if any(path.exists() for path in files):
+        raise FileExistsError("选词记录已存在；复现时请使用新的 --out 和 --targets-out，不覆盖既有记录。")
+
+    records, chapter_count = candidate_pool(discovery, reference)
+    selected = draw(records)
+    words = [record["word"] for record in selected]
+    manifest = {
+        "protocol": "rule30_v1", "method": "chapter_frequency_stratified_random",
+        "candidate_count": len(records), "selected_count": len(selected),
+        "discovery_chapters": chapter_count, "minimum_chapters": MIN_CHAPTERS,
+        "minimum_reference_candidate_senses": MIN_REFERENCE_SENSES,
+        "excluded_pilot_words": sorted(EXCLUDED), "seed": SEED,
+        "sort_order": "normalized chapter frequency descending, then normalized character Unicode ascending",
+        "sampling": "Python random.Random(42).sample; high, middle, low in that order; 10 per group",
+        "strata": [{"name": label, "rank_start": start + 1, "rank_end": end,
+                    "pool_size": end - start, "selected": PER_STRATUM}
+                   for label, start, end in STRATA],
+        "normalization": "OpenCC t2s, character by character; strip trailing digits from BNU headwords",
+        "reference_count_unit": "distinct (word_id, sense_id) within each normalized headword",
+        "surface_form_rule": "most discovery chapters among source forms; ties by Unicode",
+        "reference_aliases": {record["word"]: record["reference_forms"].split("、") for record in selected},
+        "selected_words": words,
+        "uses_dev_or_test": False, "uses_model_outputs": False,
+        "uses_reference_glosses_or_translation": False,
+        "verified_polysemy_in_analects": False,
+        "python_version": platform.python_version(),
+        "opencc_version": version("opencc-python-reimplemented"),
+        "input_sha256": {"discovery.jsonl": sha256(discovery), "bnu_workbook.xlsx": sha256(reference)},
+        "script_sha256": sha256(Path(__file__)),
+        "history_note": "This explicit sampling rule was introduced after the earlier qualitative 30-character selection; it is a revised protocol, not an original preregistration.",
+    }
+    output.mkdir(parents=True, exist_ok=True)
+    targets_path.parent.mkdir(parents=True, exist_ok=True)
+    with files[0].open("x", newline="", encoding="utf-8-sig") as stream:
+        writer = csv.DictWriter(stream, fieldnames=COLUMNS)
+        writer.writeheader()
+        writer.writerows(records)
+    write_json(files[1], manifest)
+    write_json(targets_path, {"stage": "rule30", "scope": "Analects", "words": words})
+    files[2].write_text(
+        "# 规则选取30字\n\n"
+        "1. 只读取固定构建集原文和北师大义项表的词语ID、词形、义项ID。\n"
+        "2. 去掉节号及括号说明，按字用OpenCC t2s统一简繁；北师大词形末尾的读音数字编号去除后归并。\n"
+        "3. 排除道、信；保留构建集至少8章出现、参考表至少2个候选义项的字，共73个。\n"
+        "4. 按构建集章频降序排序，同频按归一化字符Unicode升序。第1—24、25—48、49—73名为三组。\n"
+        "5. 固定seed=42，依次从三组各抽10个；Python版本和输入哈希见manifest.json。\n"
+        "6. 输出词形采用原文中章频最高的实际字形，同频按Unicode；候选CSV保留所有原字形和参考表词形。\n\n"
+        "这次没有用AI判断词义，没有看译文、开发/测试集或模型成绩，没有自动填写释义和评分。"
+        "该方法只保证字频和参考候选义项数量，不保证每个字在《论语》中存在两个已核验义项；"
+        "样本是受条件限制的73字候选池的分层样本，不代表整个古汉语。\n\n"
+        "这是在旧定性名单已生成后制定的新选样协议，不应写成最初预注册的方法。"
+        "旧名单、数据划分及已有模型输出保留；新名单使用独立的rule30配置和评估目录。\n\n"
+        "入选字：" + "、".join(words) + "。\n",
+        encoding="utf-8",
+    )
+    print(f"候选{len(records)}字；三组各抽10字；新名单：{'、'.join(words)}")
+    print(f"审计CSV：{files[0]}\n模型目标表：{targets_path}")
+
+
+if __name__ == "__main__":
+    main()

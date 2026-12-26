@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:08:58.976829Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"過\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"超过，超越\",\n      \"definition_en\": \"to exceed, surpass\"\n    },\n    {\n      \"definition_zh\": \"过错，过失\",\n      \"definition_en\": \"fault, mistake\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 5471043417,
+  "load_duration": 1071084,
+  "prompt_eval_count": 266,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 1475490000,
+  "eval_count": 70,
+  "eval_duration": 3978586000
+}

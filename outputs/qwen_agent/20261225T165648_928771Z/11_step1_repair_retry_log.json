@@ -1,0 +1,105 @@
+{
+  "word": "欲",
+  "initial_passage_ids": [
+    "LY02.04",
+    "LY03.10",
+    "LY03.17",
+    "LY04.05"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY02.04",
+        "LY03.10",
+        "LY03.17",
+        "LY04.05"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "欲",
+      "excluded_ids": [
+        "LY02.04",
+        "LY03.10",
+        "LY03.17",
+        "LY04.05"
+      ],
+      "candidate_count": 21,
+      "result_ids": [
+        "LY04.24",
+        "LY05.11",
+        "LY09.10",
+        "LY09.13",
+        "LY11.10",
+        "LY12.02",
+        "LY12.10",
+        "LY12.18",
+        "LY13.17",
+        "LY14.02",
+        "LY14.13",
+        "LY14.26",
+        "LY14.47",
+        "LY15.09",
+        "LY16.01",
+        "LY17.01",
+        "LY17.07",
+        "LY17.19",
+        "LY18.05",
+        "LY19.24",
+        "LY20.02"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY04.24",
+        "LY13.17",
+        "LY14.02"
+      ]
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "11_step0_request.json",
+      "response_file": "11_step0_response.json",
+      "seen_passage_ids": [
+        "LY02.04",
+        "LY03.10",
+        "LY03.17",
+        "LY04.05"
+      ],
+      "requested_next_ids": [
+        "LY04.24",
+        "LY13.17",
+        "LY14.02"
+      ],
+      "selected_next_ids": [
+        "LY04.24",
+        "LY13.17",
+        "LY14.02"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "当前证据支持“欲”有“想要”和“欲望”两种含义，需进一步核查是否还有其他语境或含义。",
+      "prompt_tokens": 1970,
+      "generated_tokens": 188,
+      "duration_ns": 32084695875
+    }
+  ],
+  "stop_reason": null,
+  "citation_retries": [
+    {
+      "step": 1,
+      "rejected_response": "11_step1_response.json",
+      "prompt_tokens": 1354,
+      "generated_tokens": 179,
+      "duration_ns": 23256937416,
+      "error": "Invalid evidence IDs for 欲; inspect the saved response."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:16:26.958646Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"後\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"在……之後，表示時間順序\",\n      \"definition_en\": \"after, in the order of time\"\n    },\n    {\n      \"definition_zh\": \"在……之後，表示動作順序\",\n      \"definition_en\": \"after, in the order of action\"\n    },\n    {\n      \"definition_zh\": \"在……之後，表示地位或順序\",\n      \"definition_en\": \"after, in the order of rank or position\"\n    },\n    {\n      \"definition_zh\": \"在……之後，表示結果或後果\",\n      \"definition_en\": \"after, in the order of result or consequence\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 22771302792,
+  "load_duration": 947667,
+  "prompt_eval_count": 1335,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 9462196000,
+  "eval_count": 160,
+  "eval_duration": 13281904000
+}

@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“師”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：{\"senses\": [{\"definition_zh\": \"教师，传授知识的人\", \"definition_en\": \"a teacher, one who imparts knowledge\", \"evidence_passage_ids\": [\"LY02.11\", \"LY07.21\"]}, {\"definition_zh\": \"军队，军队的统帅\", \"definition_en\": \"an army, the commander of an army\", \"evidence_passage_ids\": []}, {\"definition_zh\": \"乐师，演奏音乐的人\", \"definition_en\": \"a musician, a master of music\", \"evidence_passage_ids\": [\"LY03.23\", \"LY08.15\"]}]}\n本轮必须完成词条；next_passage_ids 返回空数组。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY02.11] 古文：子曰、溫故而知新、可以為師矣。\n英译：The Master said, 'If a man keeps cherishing his old knowledge, so as continually to be acquiring new, he may be a teacher of others.'\n\n[LY03.23] 古文：子語魯大師樂曰、樂其可知也、始作、翕如也、從之、純如也、繳如也、繹如也、以成。\n英译：The Master instructing the grand music- master of Lu said, 'How to play music may be known. At the commencement of the piece, all the parts should sound together. As it proceeds, they should be in harmony while severally distinct and flowing without break, and thus on to the conclusion.'\n\n[LY07.21] 古文：子曰、三人行、必有我師焉、擇其善者而從之、其不善者而改之。\n英译：The Master said, 'When I walk along with two others, they may serve me as my teachers. I will select their good qualities and follow them, their bad qualities and avoid them.'\n\n[LY08.15] 古文：子曰、師摯之始、關睢之亂、洋洋乎盈耳哉。\n英译：The Master said, 'When the music master Chih first entered on his office, the finish of the Kwan Tsu was magnificent;-- how it filled the ears!'\n\n[LY11.15] 古文：【一節】子貢問師與商也孰賢。子曰、師也過、商也不及。【二節】曰、然則師愈與。【三節】子曰、過猶不及。\n英译：1. Tsze-kung asked which of the two, Shih or Shang, was the superior. The Master said, 'Shih goes beyond the due mean, and Shang does not come up to it.' 2. 'Then,' said Tsze-kung, 'the superiority is with Shih, I suppose.' 3. The Master said, 'To go beyond is as wrong as to fall short.'\n\n[LY15.35] 古文：子曰、當仁、不讓於師。\n英译：The Master said, 'Let every man consider virtue as what devolves on himself. He may not yield the performance of it even to his teacher.'\n\n[LY19.22] 古文：【一節】衛公孫朝問於子貢曰、仲尼焉學。【二節】子貢曰、文武之道、未墜於地、在人、賢者識其大者、不賢者識其小者、莫不有文武之道焉、夫子焉不學、而亦何常師之有、\n英译：1. Kung-sun Ch'ao of Wei asked Tsze-kung, saying, 'From whom did Chung-ni get his learning?' 2. Tsze-kung replied, 'The doctrines of Wan and Wu have not yet fallen to the ground. They are to be found among men. Men of talents and virtue remember the greater principles of them, and others, not possessing such talents and virtue, remember the smaller. Thus, all possess the doctrines of Wan and Wu. Where could our Master go that he should not have an opportunity of learning them? And yet what necessity was there for his having a regular master?'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

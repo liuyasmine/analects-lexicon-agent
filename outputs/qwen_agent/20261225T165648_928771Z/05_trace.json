@@ -1,0 +1,188 @@
+{
+  "word": "知",
+  "initial_passage_ids": [
+    "LY01.01",
+    "LY01.12",
+    "LY01.15",
+    "LY01.16"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.01",
+        "LY01.12",
+        "LY01.15",
+        "LY01.16"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "知",
+      "excluded_ids": [
+        "LY01.01",
+        "LY01.12",
+        "LY01.15",
+        "LY01.16"
+      ],
+      "candidate_count": 51,
+      "result_ids": [
+        "LY02.04",
+        "LY02.11",
+        "LY02.17",
+        "LY02.22",
+        "LY02.23",
+        "LY03.15",
+        "LY03.22",
+        "LY03.23",
+        "LY04.01",
+        "LY04.02",
+        "LY04.07",
+        "LY04.14",
+        "LY05.04",
+        "LY05.07",
+        "LY05.08",
+        "LY05.17",
+        "LY05.20",
+        "LY05.21",
+        "LY06.18",
+        "LY06.20",
+        "LY06.21",
+        "LY07.18",
+        "LY07.19",
+        "LY07.27",
+        "LY07.30",
+        "LY08.03",
+        "LY09.06",
+        "LY09.07",
+        "LY09.27",
+        "LY09.28",
+        "LY11.11",
+        "LY11.25",
+        "LY12.22",
+        "LY13.02",
+        "LY13.03",
+        "LY13.15",
+        "LY14.02",
+        "LY14.13",
+        "LY14.18",
+        "LY14.30",
+        "LY14.37",
+        "LY15.03",
+        "LY15.07",
+        "LY15.13",
+        "LY15.18",
+        "LY15.32",
+        "LY17.01",
+        "LY17.03",
+        "LY17.24",
+        "LY19.05",
+        "LY19.24"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY02.04",
+        "LY06.18",
+        "LY07.19",
+        "LY15.03"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "知",
+      "sense_count": 4
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "05_step0_repair_request.json",
+      "response_file": "05_step0_repair_response.json",
+      "seen_passage_ids": [
+        "LY01.01",
+        "LY01.12",
+        "LY01.15",
+        "LY01.16"
+      ],
+      "requested_next_ids": [
+        "LY02.04",
+        "LY06.18",
+        "LY07.19",
+        "LY15.03"
+      ],
+      "selected_next_ids": [
+        "LY02.04",
+        "LY06.18",
+        "LY07.19",
+        "LY15.03"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [
+        "LY02.11",
+        "LY02.17",
+        "LY06.20",
+        "LY06.21",
+        "LY09.07",
+        "LY09.28",
+        "LY12.22",
+        "LY14.30",
+        "LY15.13"
+      ],
+      "decision_reason_zh": "当前证据已覆盖“知”的主要义项，但需进一步核查是否还有其他语境可能区分或补充义项。",
+      "prompt_tokens": 3529,
+      "generated_tokens": 334,
+      "duration_ns": 25083155666
+    },
+    {
+      "step": 1,
+      "request_file": "05_step1_request.json",
+      "response_file": "05_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.01",
+        "LY01.12",
+        "LY01.15",
+        "LY01.16",
+        "LY02.04",
+        "LY06.18",
+        "LY07.19",
+        "LY15.03"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "本轮已完成词条补查，所有义项均有证据支持。",
+      "prompt_tokens": 1542,
+      "generated_tokens": 225,
+      "duration_ns": 24295632666
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "citation_retries": [
+    {
+      "step": 0,
+      "rejected_response": "05_step0_response.json",
+      "prompt_tokens": 3116,
+      "generated_tokens": 342,
+      "duration_ns": 41477175209,
+      "error": "Invalid evidence IDs for 知; inspect the saved response."
+    }
+  ],
+  "final_seen_passage_ids": [
+    "LY01.01",
+    "LY01.12",
+    "LY01.15",
+    "LY01.16",
+    "LY02.04",
+    "LY06.18",
+    "LY07.19",
+    "LY15.03"
+  ],
+  "final_sense_count": 4
+}

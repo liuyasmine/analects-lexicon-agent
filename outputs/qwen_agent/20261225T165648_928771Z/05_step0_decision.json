@@ -1,0 +1,49 @@
+{
+  "word": "知",
+  "senses": [
+    {
+      "definition_zh": "知道、了解",
+      "definition_en": "to know, to understand",
+      "evidence_passage_ids": [
+        "LY01.16",
+        "LY02.17",
+        "LY06.20",
+        "LY09.28",
+        "LY14.30"
+      ]
+    },
+    {
+      "definition_zh": "智慧、才智",
+      "definition_en": "wisdom, intelligence",
+      "evidence_passage_ids": [
+        "LY06.21",
+        "LY09.07",
+        "LY14.30"
+      ]
+    },
+    {
+      "definition_zh": "通晓、明白",
+      "definition_en": "to comprehend, to grasp",
+      "evidence_passage_ids": [
+        "LY02.11",
+        "LY06.21",
+        "LY15.13"
+      ]
+    },
+    {
+      "definition_zh": "知人、了解他人",
+      "definition_en": "to know people, to understand others",
+      "evidence_passage_ids": [
+        "LY12.22",
+        "LY14.14"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY02.04",
+    "LY06.18",
+    "LY07.19",
+    "LY15.03"
+  ],
+  "decision_reason_zh": "当前证据已覆盖“知”的主要义项，但需进一步核查是否还有其他语境可能区分或补充义项。"
+}

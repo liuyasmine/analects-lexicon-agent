@@ -1,0 +1,122 @@
+{
+  "word": "亡",
+  "initial_passage_ids": [
+    "LY03.05",
+    "LY06.08",
+    "LY07.25",
+    "LY11.06"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY03.05",
+        "LY06.08",
+        "LY07.25",
+        "LY11.06"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "亡",
+      "excluded_ids": [
+        "LY03.05",
+        "LY06.08",
+        "LY07.25",
+        "LY11.06"
+      ],
+      "candidate_count": 5,
+      "result_ids": [
+        "LY12.05",
+        "LY17.01",
+        "LY17.16",
+        "LY19.02",
+        "LY19.05"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY12.05",
+        "LY17.01",
+        "LY19.02",
+        "LY19.05"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "亡",
+      "sense_count": 4
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "26_step0_request.json",
+      "response_file": "26_step0_response.json",
+      "seen_passage_ids": [
+        "LY03.05",
+        "LY06.08",
+        "LY07.25",
+        "LY11.06"
+      ],
+      "requested_next_ids": [
+        "LY12.05",
+        "LY17.01",
+        "LY19.02",
+        "LY19.05"
+      ],
+      "selected_next_ids": [
+        "LY12.05",
+        "LY17.01",
+        "LY19.02",
+        "LY19.05"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "当前证据已覆盖“亡”的主要义项，但需进一步核查是否还有其他语境或含义需要补充。",
+      "prompt_tokens": 1187,
+      "generated_tokens": 240,
+      "duration_ns": 37677544750
+    },
+    {
+      "step": 1,
+      "request_file": "26_step1_request.json",
+      "response_file": "26_step1_response.json",
+      "seen_passage_ids": [
+        "LY03.05",
+        "LY06.08",
+        "LY07.25",
+        "LY11.06",
+        "LY12.05",
+        "LY17.01",
+        "LY19.02",
+        "LY19.05"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "本轮已完成词条补查，所有义项均有明确证据支持。",
+      "prompt_tokens": 1745,
+      "generated_tokens": 263,
+      "duration_ns": 45232339750
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY03.05",
+    "LY06.08",
+    "LY07.25",
+    "LY11.06",
+    "LY12.05",
+    "LY17.01",
+    "LY19.02",
+    "LY19.05"
+  ],
+  "final_sense_count": 4
+}

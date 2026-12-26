@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“知”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：无；这是第一次提出词义。\n你可以从候选预览中选择 0 到 4 个新的 passage_id 进一步核查。优先选看起来可能增加、区分或推翻现有义项的不同语境。如果当前证据已经足够，也可以选择空数组并停止。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY01.01] 古文：【一節】子曰、 學而時習之、不亦說乎。【二節】有朋自遠方來、不亦樂乎。【三節】人不知而不慍、不亦君子乎。\n英译：1. The Master said, 'Is it not pleasant to learn with a constant perseverance and application? 2. 'Is it not delightful to have friends coming from distant quarters?' 3. 'Is he not a man of complete virtue, who feels no discomposure though men may take no note of him?'\n\n[LY01.12] 古文：【一節】有子曰、禮之用、和為貴、先王之道、斯為美；小大由之。【二節】有所不行、知和而和、不以禮節之、亦不可行也。\n英译：1. The philosopher Yu said, 'In practising the rules of propriety, a natural ease is to be prized. In the ways prescribed by the ancient kings, this is the excellent quality, and in things small and great we follow them. 2. 'Yet it is not to be observed in all cases. If one, knowing how such ease should be prized, manifests it, without regulating it by the rules of propriety, this likewise is not to be done.'\n\n[LY01.15] 古文：【一節】子貢曰貧、而無諂、富而無驕、何如。子曰、可也、未若貧而樂、富而好禮者也。【二節】子貢曰、詩云、如切如磋、如琢如磨、其斯之謂與。【三節】子曰、賜也、始可與言詩已矣、告諸往而知來者。\n英译：1. Tsze-kung said, 'What do you pronounce concerning the poor man who yet does not flatter, and the rich man who is not proud?' The Master replied, 'They will do; but they are not equal to him, who, though poor, is yet cheerful, and to him, who, though rich, loves the rules of propriety.' 2. Tsze-kung replied, 'It is said in the Book of Poetry, \"As you cut and then file, as you carve and then polish.\"-- The meaning is the same, I apprehend, as that which you have just expressed.' 3. The Master said, 'With one like Ts'ze, I can begin to talk about the odes. I told him one point, and he knew its proper sequence.'\n\n[LY01.16] 古文：子曰、不患人之不己知、患不知人也。\n英译：The Master said, 'I will not be afflicted at men's not knowing me; I will be afflicted that I do not know men.'\n\n可选的发现集候选预览（仅供决定下一次查看什么）：\n[LY02.04] 三十而立。【三節】四十而不惑。【四節】五十而知天命。【五節】六十而耳順。【五節】七十而從心\n[LY02.11] 子曰、溫故而知新、可以為師矣。\n[LY02.17] 子曰、由、誨女知之乎、知之為知之、不知為不知、是知也。\n[LY02.22] 子曰、人而無信、不知其可也、大車無輗、小車無軏、其何以行之哉。\n[LY02.23] 【一節】子張問十世、可知也。【二節】子曰、殷因於夏禮、所損益、可知也\n[LY03.15] 子入大廟、每事問。或曰、孰謂鄹人之子知禮乎、入大廟、每事問。子聞之曰、是禮也。\n[LY03.22] 氏有三歸、官事不攝、焉得儉。【四節】然則管仲知禮乎。【五節】曰、邦君樹塞門、管氏亦樹塞門、\n[LY03.23] 子語魯大師樂曰、樂其可知也、始作、翕如也、從之、純如也、繳如也、繹如\n[LY04.01] 子曰、里仁為美、擇不處仁、焉得知。\n[LY04.02] 仁者、不可以久處約、不可以長處樂、仁者安仁、知者利仁。\n[LY04.07] 子曰、人之過也、各於其黨、觀過、斯知仁矣。\n[LY04.14] 子曰、不患無位、患所以立、不患莫己知、求為可知也。\n[LY05.04] 二節】子曰、焉用佞、禦人以口給、屢憎於人、不知其仁、焉用佞。\n[LY05.07] 【一節】孟武伯問子路仁乎。子曰、不知也。【二節】又問。子曰、由也、千乘之國、可使\n[LY05.08] 。【二節】對曰、賜也、何敢望回、回也、聞一以知十、賜也、聞一以知二。【三節】子曰、弗如也、\n[LY05.17] 子曰、藏文仲、居蔡、山節藻梲、何如其知也。\n[LY05.20] 子曰、甯武子、邦有道、則知、邦無道、則愚、其知可及也、其愚不可及也。\n[LY05.21] 陳曰、歸與歸與、吾黨之小子狂簡、斐然成章、不知所以裁之。\n[LY06.18] 子曰、知之者、不如好之者、好之者、不如樂之者。\n[LY06.20] 樊遲問知。子曰、務民之義、敬鬼神而遠之、可謂知矣。問\n[LY06.21] 子曰、知者樂水、仁者樂山、知者動、仁者靜。知者樂、仁\n[LY07.18] 、女奚不曰、其為人也、發憤忘食、樂以忘憂、不知老之將至云爾。\n[LY07.19] 子曰、我非生而知之者、好古、敏以求之者也。\n[LY07.27] 子曰、蓋有不知而作之者、我無是也。多聞、擇其善者而從之、多\n[LY07.30] 【一節】陳司敗問昭公知禮乎。孔子曰、知禮。孔子退、揖巫馬期而進之、\n[LY08.03] 、戰戰兢兢、如臨深淵、如履薄冰、而今而後、吾知免夫、小子。\n[LY09.06] 天縱之將聖、又多能也。【三節】子聞之曰、大宰知我乎、吾少也賤、故多能、鄙事、君子多乎哉、不\n[LY09.07] 子曰、吾有知乎哉、無知也、有鄙夫問於我、空空如也、我叩其\n[LY09.27] 子曰、歲寒、然後知松柏之後彫也。\n[LY09.28] 子曰、知者不惑、仁者不憂、勇者不懼。\n[LY11.11] 神。子曰、未能事人、焉能事鬼。敢問死。曰、未知生、焉知死。\n[LY11.25] 吾一日長乎爾、毋吾以也。【三節】居則曰、不吾知也、如或知爾、則何以哉。【四節】子路率爾而對\n[LY12.22] 【一節】樊遲問仁。子曰、愛人。問知。子曰、知人。【二節】樊遲未達。【三節】子曰\n[LY13.02] 子曰、先有司、赦小過、舉賢才。【二節】曰、焉知賢才而舉之。曰、舉爾所知、爾所不知、人其舍諸\n[LY13.03] 其正。【四節】子曰、野哉、由也、君子於其所不知、蓋闕如也。【五節】名不正、則言不順、言不順\n[LY13.15] 二節】人之言曰、為君難、為臣不易。【三節】如知為君之難也、不幾乎一言而興邦乎。【四節】曰、\n[LY14.02] 以為仁矣。【二節】子曰、可以為難矣、仁則吾不知也。\n[LY14.13] 【一節】子路問成人。子曰、若臧武仲之知、公綽之不欲、卞莊子之勇、冉求之藝、文之以禮\n[LY14.18] 節】豈若匹夫匹婦之為諒也、自經於溝瀆、而莫之知也。\n[LY14.30] 一節】子曰、君子道者三、我無能焉、仁者不憂、知者不惑、勇者不懼。【二節】子貢曰、夫子自道也\n[LY14.37] 【一節】子曰、莫我知也夫。【二節】子貢曰、何為其莫知子也。子曰、\n[LY15.03] 子曰、由、知德者鮮矣。\n[LY15.07] 而不與之言、失人、不可與言、而與之言、失言、知者不失人、亦不失言。\n[LY15.13] 子曰、臧文仲、其竊位者與、知柳下惠之賢、而不與立也。\n[LY15.18] 子曰、君子病無能焉、不病人之不己知也。\n[LY15.32] 【一節】子曰、知及之、仁不能守之、雖得之、必失之。【二節】知\n[LY17.01] 邦、可謂仁乎。曰、不可。好從事而亟失時、可謂知乎。曰、不可。日月逝矣、歲不我與。孔子曰、諾\n[LY17.03] 子曰、唯上知與下愚不移。\n[LY17.24] 敢而窒者。【二節】曰、賜也亦有惡乎。惡徼以為知者、惡不孫以為勇者、惡訐以為直者。\n[LY19.05] 子夏曰、日知其所亡、月無忘其所能、可謂好學也已矣。\n[LY19.24] 而踰焉、人雖欲自絕、其何傷於日月乎、多見其不知量也。"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

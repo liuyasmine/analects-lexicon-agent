@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:27:48.99044Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"疾\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"疾病，身体不适\",\n      \"definition_en\": \"illness, physical discomfort\",\n      \"evidence_passage_ids\": [\"LY06.08\", \"LY07.34\"]\n    },\n    {\n      \"definition_zh\": \"厌恶，反感\",\n      \"definition_en\": \"dislike, aversion\",\n      \"evidence_passage_ids\": [\"LY07.12\", \"LY08.10\", \"LY15.19\"]\n    }\n  ],\n  \"next_passage_ids\": [],\n  \"decision_reason_zh\": \"已根据现有章节完成对‘疾’字的义项整理，无更多证据可补充。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 33353490958,
+  "load_duration": 2040333,
+  "prompt_eval_count": 2182,
+  "prompt_eval_cached_count": 182,
+  "prompt_eval_duration": 17205155000,
+  "eval_count": 167,
+  "eval_duration": 16031967000
+}

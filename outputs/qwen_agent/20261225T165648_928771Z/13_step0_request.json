@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“居”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：无；这是第一次提出词义。\n你可以从候选预览中选择 0 到 4 个新的 passage_id 进一步核查。优先选看起来可能增加、区分或推翻现有义项的不同语境。如果当前证据已经足够，也可以选择空数组并停止。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY01.14] 古文：子曰、君子食無求飽、居無求安、敏於事、而慎於言、就有道、而正焉、可謂好學也已。\n英译：The Master said, 'He who aims to be a man of complete virtue in his food does not seek to gratify his appetite, nor in his dwelling place does he seek the appliances of ease; he is earnest in what he is doing, and careful in his speech; he frequents the company of men of principle that he may be rectified:-- such a person may be said indeed to love to learn.'\n\n[LY03.26] 古文：子曰、居上不寬、為禮不敬、臨喪不哀、吾何以觀之哉。\n英译：The Master said, 'High station filled without indulgent generosity; ceremonies performed without reverence; mourning conducted without sorrow;-- wherewith should I contemplate such ways?'\n\n[LY05.17] 古文：子曰、藏文仲、居蔡、山節藻梲、何如其知也。\n英译：The Master said, 'Tsang Wan kept a large tortoise in a house, on the capitals of the pillars of which he had hills made, and with representations of duckweed on the small pillars above the beams supporting the rafters.-- Of what sort was his wisdom?'\n\n[LY07.04] 古文：子之燕居、申申如也、夭夭如也。\n英译：When the Master was unoccupied with business, his manner was easy, and he looked pleased.\n\n可选的发现集候选预览（仅供决定下一次查看什么）：\n[LY08.13] 篤信好學、守死善道。【二節】危邦不入、亂邦不居、天下有道則見、無道則隱。【三節】邦有道、貧\n[LY09.13] 【一節】子欲居九夷。【二節】或曰、陋、如之何。子曰、君子居\n[LY10.06] 節】必有寢衣、長一身有半。【七節】狐貉之厚以居。【八節】去喪、無所不佩。【九節】非帷裳、必\n[LY10.07] 【一節】齊、必有明衣、布。【二節】齊必變食、居必遷坐。\n[LY10.16] 【一節】寢不尸、居不容。【二節】見齊衰者、雖狎必變、見冕者、與\n[LY11.25] 節】子曰、以吾一日長乎爾、毋吾以也。【三節】居則曰、不吾知也、如或知爾、則何以哉。【四節】\n[LY12.14] 子張問政。子曰、居之無倦、行之以忠。\n[LY12.20] 、在家必達。【六節】夫聞也者、色取仁而行違、居之不疑、在邦必聞、在家必聞。\n[LY13.08] 子謂衛公子荊善居室、始有、曰、苟合矣、少有、曰、苟完矣、富有\n[LY14.03] 子曰、士而懷居、不足以為士矣。\n[LY14.47] 將命、或問之曰、益者與。【二節】子曰、吾見其居於位也、見其與先生並行也、非求益者也、欲速成\n[LY15.09] 子貢問為仁。子曰、工欲善其事、必先利其器、居是邦也、事其大夫之賢者、友其士之仁者。\n[LY15.16] 子曰、群居終日、言不及義、好行小慧、難矣哉。\n[LY16.11] 善而探湯、吾見其人矣、吾聞其語矣。【二節】隱居以求其志、行義以達其道、吾聞其語矣、未見其人\n[LY17.08] 由也、女聞六言六蔽矣乎。對曰、未也。【二節】居、吾語女。【三節】好仁不好學、其蔽也愚、好智\n[LY17.21] 安乎。曰、安。【五節】女安、則為之、夫君子之居喪、食旨不甘、聞樂不樂、居處不安、故不為也、\n[LY17.24] 、君子亦有惡乎。子曰、有惡、惡稱人之惡者、惡居下流而訕上者、惡勇而無禮者、惡果敢而窒者。【\n[LY18.08] 、行中慮、其斯而已矣。【四節】謂虞仲夷逸、隱居放言、身中清、廢中權。【五節】我則異於是、無\n[LY19.20] 子貢曰、紂之不善、不如是之甚也、是以君子惡居下流、天下之惡皆歸焉。"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

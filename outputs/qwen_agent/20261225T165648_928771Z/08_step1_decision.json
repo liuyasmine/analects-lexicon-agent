@@ -1,0 +1,35 @@
+{
+  "word": "得",
+  "senses": [
+    {
+      "definition_zh": "获得，取得（某种利益或地位）",
+      "definition_en": "to obtain or acquire (a benefit or status)",
+      "evidence_passage_ids": [
+        "LY04.05"
+      ]
+    },
+    {
+      "definition_zh": "得到（某种品质或行为）",
+      "definition_en": "to attain or achieve (a quality or behavior)",
+      "evidence_passage_ids": [
+        "LY04.05"
+      ]
+    },
+    {
+      "definition_zh": "得到（某种结果或状态）",
+      "definition_en": "to obtain or arrive at (a result or state)",
+      "evidence_passage_ids": [
+        "LY04.05"
+      ]
+    },
+    {
+      "definition_zh": "得到（某种认可或地位）",
+      "definition_en": "to obtain or attain (a recognition or status)",
+      "evidence_passage_ids": [
+        "LY04.05"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已完成词条补查，所有义项均有明确证据支持。"
+}

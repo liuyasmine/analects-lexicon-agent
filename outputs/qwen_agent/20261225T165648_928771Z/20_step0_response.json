@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:21:40.520915Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"師\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"教师，传授知识的人\",\n      \"definition_en\": \"a teacher, one who imparts knowledge\",\n      \"evidence_passage_ids\": [\"LY02.11\", \"LY07.21\"]\n    },\n    {\n      \"definition_zh\": \"军队，军队的统帅\",\n      \"definition_en\": \"an army, the commander of an army\",\n      \"evidence_passage_ids\": [\"LY09.25\"]\n    },\n    {\n      \"definition_zh\": \"乐师，演奏音乐的人\",\n      \"definition_en\": \"a musician, a master of music\",\n      \"evidence_passage_ids\": [\"LY03.23\", \"LY08.15\"]\n    }\n  ],\n  \"next_passage_ids\": [\"LY11.15\", \"LY15.35\", \"LY19.22\"],\n  \"decision_reason_zh\": \"当前证据已支持“师”作为教师、军队统帅和乐师的含义，但需进一步核查是否还有其他含义或语境。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 29309271334,
+  "load_duration": 1058792,
+  "prompt_eval_count": 1134,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 8370653000,
+  "eval_count": 250,
+  "eval_duration": 20862270000
+}

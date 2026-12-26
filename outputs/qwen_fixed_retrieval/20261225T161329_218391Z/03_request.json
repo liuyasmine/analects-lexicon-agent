@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“與”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY01.02] 古文：【一節】有子曰、其為人也孝弟、而好犯上者鮮矣、不好犯上、而好作亂者、未之有也。【二節】君子務本、本立、而道生、孝弟也者、其為仁之本與。\n英译：1. The philosopher Yu said, 'They are few who, being filial and fraternal, are fond of offending against their superiors. There have been none, who, not liking to offend against their superiors, have been fond of stirring up confusion. 2. 'The superior man bends his attention to what is radical. That being established, all practical courses naturally grow up. Filial piety and fraternal submission!-- are they not the root of all benevolent actions?'\n\n[LY01.04] 古文：曾子曰、吾日三省吾身、為人謀、而不忠乎、與朋友交、而不信乎、傳不習乎。\n英译：The philosopher Tsang said, 'I daily examine myself on three points:-- whether, in transacting business for others, I may have been not faithful;-- whether, in intercourse with friends, I may have been not sincere;-- whether I may have not mastered and practised the instructions of my teacher.'\n\n[LY01.07] 古文：子夏曰、賢賢易色、事父母、能竭其力、事君、能致其身、與朋友交、言而有信、雖曰未學、吾必謂之學矣。\n英译：Tsze-hsia said, 'If a man withdraws his mind from the love of beauty, and applies it as sincerely to the love of the virtuous; if, in serving his parents, he can exert his utmost strength; if, in serving his prince, he can devote his life; if, in his intercourse with his friends, his words are sincere:-- although men say that he has not learned, I will certainly say that he has.'\n\n[LY01.10] 古文：【一節】子禽問於子貢曰、夫子至於是邦也、必聞其政、求之與、抑與之與。【二節】子貢曰、夫子溫､良､恭､儉､讓、以得之、夫子之求之也、其諸異乎人之求之與。\n英译：1. Tsze-ch'in asked Tsze-kung, saying, 'When our master comes to any country, he does not fail to learn all about its government. Does he ask his information? or is it given to him?' 2. Tsze-kung said, 'Our master is benign, upright, courteous, temperate, and complaisant, and thus he gets his information. The master's mode of asking information!-- is it not different from that of other men?'\n\n[LY01.15] 古文：【一節】子貢曰貧、而無諂、富而無驕、何如。子曰、可也、未若貧而樂、富而好禮者也。【二節】子貢曰、詩云、如切如磋、如琢如磨、其斯之謂與。【三節】子曰、賜也、始可與言詩已矣、告諸往而知來者。\n英译：1. Tsze-kung said, 'What do you pronounce concerning the poor man who yet does not flatter, and the rich man who is not proud?' The Master replied, 'They will do; but they are not equal to him, who, though poor, is yet cheerful, and to him, who, though rich, loves the rules of propriety.' 2. Tsze-kung replied, 'It is said in the Book of Poetry, \"As you cut and then file, as you carve and then polish.\"-- The meaning is the same, I apprehend, as that which you have just expressed.' 3. The Master said, 'With one like Ts'ze, I can begin to talk about the odes. I told him one point, and he knew its proper sequence.'\n\n[LY02.09] 古文：子曰、吾與回言終日、不違、如愚。退兒省其私、亦足以發、回也不愚。\n英译：The Master said, 'I have talked with Hui for a whole day, and he has not made any objection to anything I said;-- as if he were stupid. He has retired, and I have examined his conduct when away from me, and found him able to illustrate my teachings. Hui!-- He is not stupid.'\n\n[LY03.04] 古文：【一節】林放問禮之本。【二節】子曰、大哉問。【三節】禮、與其奢也、寧儉、喪、與其易也、寧戚。\n英译：1. Lin Fang asked what was the first thing to be attended to in ceremonies. 2. The Master said, 'A great question indeed! 3. 'In festive ceremonies, it is better to be sparing than extravagant. In the ceremonies of mourning, it is better that there be deep sorrow than a minute attention to observances.'\n\n[LY03.06] 古文：季氏旅於泰山。子謂冉有曰、女弗能救與。對曰、不能。子曰、嗚呼、曾謂泰山、不如林放乎。\n英译：The chief of the Chi family was about to sacrifice to the T'ai mountain. The Master said to Zan Yu, 'Can you not save him from this?' He answered, 'I cannot.' Confucius said, 'Alas! will you say that the T'ai mountain is not so discerning as Lin Fang?'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

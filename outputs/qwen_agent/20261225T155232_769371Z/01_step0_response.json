@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T15:52:53.287934Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"而\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"表示递进或并列关系，连接两个动作或状态。\",\n      \"definition_en\": \"Indicates a progressive or parallel relationship, connecting two actions or states.\",\n      \"evidence_passage_ids\": [\"LY01.02\", \"LY01.05\"]\n    },\n    {\n      \"definition_zh\": \"表示转折关系，连接前后内容，表示转折。\",\n      \"definition_en\": \"Indicates a contrastive relationship, connecting the preceding and succeeding content to show a contrast.\",\n      \"evidence_passage_ids\": [\"LY01.02\", \"LY01.05\"]\n    },\n    {\n      \"definition_zh\": \"表示承接关系，连接前后内容，表示承接。\",\n      \"definition_en\": \"Indicates a sequential relationship, connecting the preceding and succeeding content to show a sequence.\",\n      \"evidence_passage_ids\": [\"LY01.02\", \"LY01.05\"]\n    }\n  ],\n  \"next_passage_ids\": [\"LY01.14\", \"LY01.15\", \"LY02.03\", \"LY02.04\"],\n  \"decision_reason_zh\": \"当前证据已足够区分“而”的不同含义，但需进一步核查可能增加或区分义项的语境。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 20516881291,
+  "load_duration": 17708375,
+  "prompt_eval_count": 6023,
+  "prompt_eval_cached_count": 6022,
+  "prompt_eval_duration": 389749000,
+  "eval_count": 299,
+  "eval_duration": 20068642000
+}

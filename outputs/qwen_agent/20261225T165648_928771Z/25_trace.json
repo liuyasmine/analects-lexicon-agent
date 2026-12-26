@@ -1,0 +1,118 @@
+{
+  "word": "疾",
+  "initial_passage_ids": [
+    "LY06.08",
+    "LY07.12",
+    "LY07.34",
+    "LY08.03"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY06.08",
+        "LY07.12",
+        "LY07.34",
+        "LY08.03"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "疾",
+      "excluded_ids": [
+        "LY06.08",
+        "LY07.12",
+        "LY07.34",
+        "LY08.03"
+      ],
+      "candidate_count": 6,
+      "result_ids": [
+        "LY08.10",
+        "LY10.13",
+        "LY10.17",
+        "LY15.19",
+        "LY16.01",
+        "LY17.16"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY08.10",
+        "LY15.19",
+        "LY16.01"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "疾",
+      "sense_count": 2
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "25_step0_request.json",
+      "response_file": "25_step0_response.json",
+      "seen_passage_ids": [
+        "LY06.08",
+        "LY07.12",
+        "LY07.34",
+        "LY08.03"
+      ],
+      "requested_next_ids": [
+        "LY08.10",
+        "LY15.19",
+        "LY16.01"
+      ],
+      "selected_next_ids": [
+        "LY08.10",
+        "LY15.19",
+        "LY16.01"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "需要进一步核查是否还有其他含义，如‘疾’在其他语境中是否表示‘厌恶’或‘疾恶’等含义。",
+      "prompt_tokens": 1193,
+      "generated_tokens": 191,
+      "duration_ns": 27884627416
+    },
+    {
+      "step": 1,
+      "request_file": "25_step1_request.json",
+      "response_file": "25_step1_response.json",
+      "seen_passage_ids": [
+        "LY06.08",
+        "LY07.12",
+        "LY07.34",
+        "LY08.03",
+        "LY08.10",
+        "LY15.19",
+        "LY16.01"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "已根据现有章节完成对‘疾’字的义项整理，无更多证据可补充。",
+      "prompt_tokens": 2182,
+      "generated_tokens": 167,
+      "duration_ns": 33353490958
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY06.08",
+    "LY07.12",
+    "LY07.34",
+    "LY08.03",
+    "LY08.10",
+    "LY15.19",
+    "LY16.01"
+  ],
+  "final_sense_count": 2
+}

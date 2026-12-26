@@ -1,0 +1,49 @@
+{
+  "word": "言",
+  "senses": [
+    {
+      "definition_zh": "说话、言论",
+      "definition_en": "speech, words",
+      "evidence_passage_ids": [
+        "LY01.03",
+        "LY01.07",
+        "LY01.13",
+        "LY01.14"
+      ]
+    },
+    {
+      "definition_zh": "言辞、言语",
+      "definition_en": "words, speech",
+      "evidence_passage_ids": [
+        "LY01.07",
+        "LY01.13",
+        "LY01.14"
+      ]
+    },
+    {
+      "definition_zh": "言说、表达",
+      "definition_en": "to speak, to express",
+      "evidence_passage_ids": [
+        "LY01.14"
+      ]
+    },
+    {
+      "definition_zh": "言语、言辞",
+      "definition_en": "words, speech",
+      "evidence_passage_ids": [
+        "LY04.24",
+        "LY12.12",
+        "LY12.20"
+      ]
+    },
+    {
+      "definition_zh": "言辞、言说",
+      "definition_en": "words, speech",
+      "evidence_passage_ids": [
+        "LY07.17"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已完成词条补查，所有义项均有明确证据支持。"
+}

@@ -1,0 +1,27 @@
+{
+  "word": "欲",
+  "senses": [
+    {
+      "definition_zh": "想要，希望",
+      "definition_en": "to desire, to wish",
+      "evidence_passage_ids": [
+        "LY02.04",
+        "LY03.10",
+        "LY04.05"
+      ]
+    },
+    {
+      "definition_zh": "欲望，私欲",
+      "definition_en": "desire, lust",
+      "evidence_passage_ids": [
+        "LY04.05"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY04.24",
+    "LY13.17",
+    "LY14.02"
+  ],
+  "decision_reason_zh": "当前证据支持“欲”有“想要”和“欲望”两种含义，需进一步核查是否还有其他语境或含义。"
+}

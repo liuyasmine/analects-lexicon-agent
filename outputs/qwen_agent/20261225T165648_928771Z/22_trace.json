@@ -1,0 +1,122 @@
+{
+  "word": "中",
+  "initial_passage_ids": [
+    "LY03.13",
+    "LY06.19",
+    "LY07.15",
+    "LY10.04"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY03.13",
+        "LY06.19",
+        "LY07.15",
+        "LY10.04"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "中",
+      "excluded_ids": [
+        "LY03.13",
+        "LY06.19",
+        "LY07.15",
+        "LY10.04"
+      ],
+      "candidate_count": 8,
+      "result_ids": [
+        "LY10.17",
+        "LY11.18",
+        "LY13.03",
+        "LY16.01",
+        "LY17.07",
+        "LY18.08",
+        "LY19.06",
+        "LY20.01"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY10.17",
+        "LY13.03",
+        "LY17.07"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "中",
+      "sense_count": 3
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "22_step0_request.json",
+      "response_file": "22_step0_response.json",
+      "seen_passage_ids": [
+        "LY03.13",
+        "LY06.19",
+        "LY07.15",
+        "LY10.04"
+      ],
+      "requested_next_ids": [
+        "LY10.17",
+        "LY13.03",
+        "LY17.07"
+      ],
+      "selected_next_ids": [
+        "LY10.17",
+        "LY13.03",
+        "LY17.07"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [
+        "LY17.07"
+      ],
+      "decision_reason_zh": "当前证据已支持三个义项，需进一步核查是否还有其他含义或语境。",
+      "prompt_tokens": 1519,
+      "generated_tokens": 222,
+      "duration_ns": 31866839208
+    },
+    {
+      "step": 1,
+      "request_file": "22_step1_request.json",
+      "response_file": "22_step1_response.json",
+      "seen_passage_ids": [
+        "LY03.13",
+        "LY06.19",
+        "LY07.15",
+        "LY10.04",
+        "LY10.17",
+        "LY13.03",
+        "LY17.07"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "本轮已完成所有义项的证据收集，无需进一步补查。",
+      "prompt_tokens": 2067,
+      "generated_tokens": 194,
+      "duration_ns": 34545689875
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY03.13",
+    "LY06.19",
+    "LY07.15",
+    "LY10.04",
+    "LY10.17",
+    "LY13.03",
+    "LY17.07"
+  ],
+  "final_sense_count": 3
+}

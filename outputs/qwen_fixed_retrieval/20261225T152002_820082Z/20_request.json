@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“師”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY02.11] 古文：子曰、溫故而知新、可以為師矣。\n英译：The Master said, 'If a man keeps cherishing his old knowledge, so as continually to be acquiring new, he may be a teacher of others.'\n\n[LY03.23] 古文：子語魯大師樂曰、樂其可知也、始作、翕如也、從之、純如也、繳如也、繹如也、以成。\n英译：The Master instructing the grand music- master of Lu said, 'How to play music may be known. At the commencement of the piece, all the parts should sound together. As it proceeds, they should be in harmony while severally distinct and flowing without break, and thus on to the conclusion.'\n\n[LY07.21] 古文：子曰、三人行、必有我師焉、擇其善者而從之、其不善者而改之。\n英译：The Master said, 'When I walk along with two others, they may serve me as my teachers. I will select their good qualities and follow them, their bad qualities and avoid them.'\n\n[LY08.15] 古文：子曰、師摯之始、關睢之亂、洋洋乎盈耳哉。\n英译：The Master said, 'When the music master Chih first entered on his office, the finish of the Kwan Tsu was magnificent;-- how it filled the ears!'\n\n[LY09.25] 古文：子曰、三軍可奪師也、匹夫不可奪志也。\n英译：The Master said, 'The commander of the forces of a large state may be carried off, but the will of even a common man cannot be taken from him.'\n\n[LY11.15] 古文：【一節】子貢問師與商也孰賢。子曰、師也過、商也不及。【二節】曰、然則師愈與。【三節】子曰、過猶不及。\n英译：1. Tsze-kung asked which of the two, Shih or Shang, was the superior. The Master said, 'Shih goes beyond the due mean, and Shang does not come up to it.' 2. 'Then,' said Tsze-kung, 'the superiority is with Shih, I suppose.' 3. The Master said, 'To go beyond is as wrong as to fall short.'\n\n[LY11.17] 古文：【一節】柴也愚。【二節】參也魯。【三節】師也辟。【四節】由也喭。\n英译：1. Ch'ai is simple. 2. Shan is dull. 3. Shih is specious. 4. Yu is coarse.\n\n[LY11.25] 古文：【一節】子路、曾(上析、下日、與晰同)、冉有、公西華、侍坐。【二節】子曰、以吾一日長乎爾、毋吾以也。【三節】居則曰、不吾知也、如或知爾、則何以哉。【四節】子路率爾而對曰、千乘之國、攝乎大國之閒、加之以師旅、因之以饑饉、由也為之、比及三年、可使有勇、且知方也。夫子哂之。【五節】求、爾何如。對曰、方六七十、如五六十、求也為之、比及三年、可使足民、如其禮樂、以俟君子。【六節】赤、爾何如。對曰、非曰能之、願學焉、宗廟之事、如會同、端章甫、願為小相焉。【七節】點、爾何如。鼓瑟希鏗爾、舍瑟而作、對曰、異乎三子者之撰。子曰、何傷乎、赤各言其志也。曰、莫春者、春服既成、冠者五六人、童子六七人、浴乎沂、風乎舞雩、詠而歸。夫子喟然歎曰、吾與點也。【八節】三子者出、曾(上析、下日、與晰同)後、曾(上析、下日、與晰同)曰、夫三子者之言何如。子曰、亦各言其志也已矣。【九節】曰、夫子何哂由也。【十節】曰、為國以禮、其言不讓、是故哂之。【十一節】唯求則非邦也與。安見方六七十、如五六十、而非邦也者。【十二節】唯赤則非邦也與。宗廟會同、非諸侯而何、赤也為之小、孰能為之大。\n英译：1. Tsze-lu, Tsang Hsi, Zan Yu, and Kung-hsi Hwa were sitting by the Master. 2. He said to them, 'Though I am a day or so older than you, do not think of that. 3. 'From day to day you are saying, \"We are not known.\" If some ruler were to know you, what would you like to do?' 4. Tsze-lu hastily and lightly replied, 'Suppose the case of a State of ten thousand chariots; let it be straitened between other large States; let it be suffering from invading armies; and to this let there be added a famine in corn and in all vegetables:-- if I were intrusted with the government of it, in three years' time I could make the people to be bold, and to recognise the rules of righteous conduct.' The Master smiled at him. 5. Turning to Yen Yu, he said, 'Ch'iu, what are your wishes?' Ch'iu replied, 'Suppose a state of sixty or seventy li square, or one of fifty or sixty, and let me have the government of it;-- in three years' time, I could make plenty to abound among the people. As to teaching them the principles of propriety, and music, I must wait for the rise of a superior man to do that.' 6. 'What are your wishes, Ch'ih,' said the Master next to Kung-hsi Hwa. Ch'ih replied, 'I do not say that my ability extends to these things, but I should wish to learn them. At the services of the ancestral temple, and at the audiences of the princes with the sovereign, I should like, dressed in the dark square-made robe and the black linen cap, to act as a small assistant.' 7. Last of all, the Master asked Tsang Hsi, 'Tien, what are your wishes?' Tien, pausing as he was playing on his lute, while it was yet twanging, laid the instrument aside, and rose. 'My wishes,' he said, 'are different from the cherished purposes of these three gentlemen.' 'What harm is there in that?' said the Master; 'do you also, as well as they, speak out your wishes.' Tien then said, 'In this, the last month of spring, with the dress of the season all complete, along with five or six young men who have assumed the cap, and six or seven boys, I would wash in the I, enjoy the breeze among the rain altars, and return home singing.' The Master heaved a sigh and said, 'I give my approval to Tien.' 8. The three others having gone out, Tsang Hsi remained behind, and said, 'What do you think of the words of these three friends?' The Master replied, 'They simply told each one his wishes.' 9. Hsi pursued, 'Master, why did you smile at Yu?' 10. He was answered, 'The management of a State demands the rules of propriety. His words were not humble; therefore I smiled at him.' 11. Hsi again said, 'But was it not a State which Ch'iu proposed for himself?' The reply was, 'Yes; did you ever see a territory of sixty or seventy li or one of fifty or sixty, which was not a State?' 12. Once more, Hsi inquired, 'And was it not a State which Ch'ih proposed for himself?' The Master again replied, 'Yes; who but princes have to do with ancestral temples, and with audiences but the sovereign? If Ch'ih were to be a small assistant in these services, who could be a great one?"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  }
+}

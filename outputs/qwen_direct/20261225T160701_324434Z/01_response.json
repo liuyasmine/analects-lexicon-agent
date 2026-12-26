@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:07:18.948342Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"而\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"表示递进或承接关系，相当于‘并且’或‘而且’。\",\n      \"definition_en\": \"Indicates progression or connection, equivalent to 'and' or 'also'.\"\n    },\n    {\n      \"definition_zh\": \"表示转折关系，相当于‘但是’或‘然而’。\",\n      \"definition_en\": \"Indicates contrast, equivalent to 'but' or 'however'.\"\n    },\n    {\n      \"definition_zh\": \"表示因果关系，相当于‘因而’或‘所以’。\",\n      \"definition_en\": \"Indicates causation, equivalent to 'therefore' or 'so'.\"\n    },\n    {\n      \"definition_zh\": \"表示时间上的承接，相当于‘然后’或‘接着’。\",\n      \"definition_en\": \"Indicates temporal sequence, equivalent to 'then' or 'next'.\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 17622442791,
+  "load_duration": 4323664416,
+  "prompt_eval_count": 266,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 1534093000,
+  "eval_count": 203,
+  "eval_duration": 11753555000
+}

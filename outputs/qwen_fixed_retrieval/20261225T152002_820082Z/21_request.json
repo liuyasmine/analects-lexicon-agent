@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“直”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY02.19] 古文：哀公聞曰、何為則民服。孔子對曰、舉直錯諸枉、則民服、舉枉錯諸直、則民不服。\n英译：The Duke Ai asked, saying, 'What should be done in order to secure the submission of the people?' Confucius replied, 'Advance the upright and set aside the crooked, then the people will submit. Advance the crooked and set aside the upright, then the people will not submit.'\n\n[LY05.23] 古文：子曰、孰謂微生高直、或乞醃焉、乞諸鄰而與之。\n英译：The Master said, 'Who says of Wei-shang Kao that he is upright? One begged some vinegar of him, and he begged it of a neighbor and gave it to the man.'\n\n[LY06.17] 古文：子曰、人之生也直、罔之生也、幸而免。\n英译：The Master said, 'Man is born for uprightness. If a man lose his uprightness, and yet live, his escape from death is the effect of mere good fortune.'\n\n[LY12.20] 古文：【一節】子張問士何如、斯可謂之達矣。【二節】子曰、何哉、爾所謂達者。【三節】子張對曰、在邦必聞、在家必聞。【四節】子曰、是聞也、非達也。【五節】夫達也者、質直而好義、察言而觀色、慮以下人、在邦必達、在家必達。【六節】夫聞也者、色取仁而行違、居之不疑、在邦必聞、在家必聞。\n英译：1. Tsze-chang asked, 'What must the officer be, who may be said to be distinguished?' 2. The Master said, 'What is it you call being distinguished?' 3. Tsze-chang replied, 'It is to be heard of through the State, to be heard of throughout his clan.' 4. The Master said, 'That is notoriety, not distinction. 5. 'Now the man of distinction is solid and straightforward, and loves righteousness. He examines people's words, and looks at their countenances. He is anxious to humble himself to others. Such a man will be distinguished in the country; he will be distinguished in his clan. 6. 'As to the man of notoriety, he assumes the appearance of virtue, but his actions are opposed to it, and he rests in this character without any doubts about himself. Such a man will be heard of in the country; he will be heard of in the clan.'\n\n[LY12.22] 古文：【一節】樊遲問仁。子曰、愛人。問知。子曰、知人。【二節】樊遲未達。【三節】子曰、舉直錯諸枉、能使枉者直。【四節】樊遲退、見子夏曰、鄉也、吾見於夫子而問知。子曰、舉直錯諸枉、能使枉者直、何謂也。【五節】子夏曰、富哉言乎。【六節】舜有天下、選於眾、舉皋陶、不仁者遠矣、湯有天下、選於眾、舉伊尹、不仁者遠矣。\n英译：1. Fan Ch'ih asked about benevolence. The Master said, 'It is to love all men.' He asked about knowledge. The Master said, 'It is to know all men.' 2. Fan Ch'ih did not immediately understand these answers. 3. The Master said, 'Employ the upright and put aside all the crooked;-- in this way the crooked can be made to be upright.' 4. Fan Ch'ih retired, and, seeing Tsze-hsia, he said to him, 'A Little while ago, I had an interview with our Master, and asked him about knowledge. He said, 'Employ the upright, and put aside all the crooked;-- in this way, the crooked will be made to be upright.' What did he mean?' 5. Tsze-hsia said, 'Truly rich is his saying! 6. 'Shun, being in possession of the kingdom, selected from among all the people, and employed Kao-yao, on which all who were devoid of virtue disappeared. T'ang, being in possession of the kingdom, selected from among all the people, and employed I Yin, and all who were devoid of virtue disappeared.'\n\n[LY14.36] 古文：【一節】或曰、以德報怨、何如。【二節】子曰、何以報德。【三節】以直報怨、以德報德。\n英译：1. Some one said, 'What do you say concerning the principle that injury should be recompensed with kindness?' 2. The Master said, 'With what then will you recompense kindness? 3. 'Recompense injury with justice, and recompense kindness with kindness.'\n\n[LY15.06] 古文：【一節】子曰、直哉史魚、邦有道如矢、邦有道如矢。【二節】君子哉、蘧伯玉、邦有道、則仕、邦無道、則可卷而懷之。\n英译：1. The Master said, 'Truly straightforward was the historiographer Yu. When good government prevailed in his State, he was like an arrow. When bad government prevailed, he was like an arrow. 2. A superior man indeed is Chu Po-yu! When good government prevails in his state, he is to be found in office. When bad government prevails, he can roll his principles up, and keep them in his breast.'\n\n[LY15.24] 古文：【一節】子曰、吾之於人也誰毀、誰譽、如有所譽者、其有所試矣。【二節】斯民也、三代之所以直道而行也。\n英译：1. The Master said, 'In my dealings with men, whose evil do I blame, whose goodness do I praise, beyond what is proper? If I do sometimes exceed in praise, there must be ground for it in my examination of the individual. 2. 'This people supplied the ground why the three dynasties pursued the path of straightforwardness.'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  }
+}

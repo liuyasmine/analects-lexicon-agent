@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“疾”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY06.08] 古文：伯牛有疾、子問之、自牖執其手、曰、亡之、命矣夫、斯人也、而有斯疾也、斯人也、而有斯疾也。\n英译：Po-niu being ill, the Master went to ask for him. He took hold of his hand through the window, and said, 'It is killing him. It is the appointment of Heaven, alas! That such a man should have such a sickness! That such a man should have such a sickness!'\n\n[LY07.12] 古文：子之所慎、齊、戰、疾。\n英译：The things in reference to which the Master exercised the greatest caution were -- fasting, war, and sickness.\n\n[LY07.34] 古文：子疾病。子路請禱。子曰、有諸。子路對曰、有之、誄曰、禱爾於上下神祗 。子曰、丘之禱久矣。\n英译：The Master being very sick, Tsze-lu asked leave to pray for him. He said, 'May such a thing be done?' Tsze-lu replied, 'It may. In the Eulogies it is said, \"Prayer has been made for thee to the spirits of the upper and lower worlds.\"' The Master said, 'My praying has been for a long time.'\n\n[LY08.03] 古文：曾子有疾、召門弟子曰、啟予足、啟予手、詩云、戰戰兢兢、如臨深淵、如履薄冰、而今而後、吾知免夫、小子。\n英译：The philosopher Tsang being ill, he called to him the disciples of his school, and said, 'Uncover my feet, uncover my hands. It is said in the Book of Poetry, \"We should be apprehensive and cautious, as if on the brink of a deep gulf, as if treading on thin ice,\" and so have I been. Now and hereafter, I know my escape from all injury to my person, O ye, my little children.'\n\n[LY08.10] 古文：子曰、好勇疾貧、亂也、人而不仁、疾之已甚、亂也。\n英译：The Master said, 'The man who is fond of daring and is dissatisfied with poverty, will proceed to insubordination. So will the man who is not virtuous, when you carry your dislike of him to an extreme.'\n\n[LY10.13] 古文：【一節】君賜食、必正席、先嘗之、君賜腥、必熟而薦之、君賜生、必畜之。【二節】侍食於君、君祭、先飯。【三節】疾、君視之、東首、加朝服拖紳。【四節】君命召、不俟駕行矣。\n英译：1. When the prince sent him a gift of cooked meat, he would adjust his mat, first taste it, and then give it away to others. When the prince sent him a gift of undressed meat, he would have it cooked, and offer it to the spirits of his ancestors. When the prince sent him a gift of a living animal, he would keep it alive. 2. When he was in attendance on the prince and joining in the entertainment, the prince only sacrificed. He first tasted everything. 3. When he was ill and the prince came to visit him, he had his head to the east, made his court robes be spread over him, and drew his girdle across them. 4. When the prince's order called him, without waiting for his carriage to be yoked, he went at once.\n\n[LY10.17] 古文：【一節】升車、必正立、執綏。【二節】車中、不內顧、不疾言、不親指。\n英译：1. When he was about to mount his carriage, he would stand straight, holding the cord. 2. When he was in the carriage, he did not turn his head quite round, he did not talk hastily, he did not point with his hands.\n\n[LY15.19] 古文：子曰、君子疾沒世、而名不稱焉。\n英译：The Master said, 'The superior man dislikes the thought of his name not being mentioned after his death.'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

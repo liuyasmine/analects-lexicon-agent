@@ -1,1 +1,5 @@
+# Project dependencies for data preparation and the local interface.
 openpyxl>=3.1,<4
+opencc-python-reimplemented==0.1.7
+fastapi>=0.115,<1
+uvicorn>=0.30,<1

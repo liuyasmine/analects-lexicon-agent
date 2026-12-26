@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:08:53.498425Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"德\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"道德，仁德，指内在的善性与道德品质。\",\n      \"definition_en\": \"Moral character, virtue, inner goodness and ethical qualities.\"\n    },\n    {\n      \"definition_zh\": \"恩德，指对他人的恩惠与善意。\",\n      \"definition_en\": \"Gratitude, kindness, and the virtue of being benevolent to others.\"\n    },\n    {\n      \"definition_zh\": \"德行，指个人的品行与行为表现。\",\n      \"definition_en\": \"Moral conduct, behavior, and the manifestation of virtue.\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 9967742917,
+  "load_duration": 892250,
+  "prompt_eval_count": 266,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 1496891000,
+  "eval_count": 145,
+  "eval_duration": 8460858000
+}

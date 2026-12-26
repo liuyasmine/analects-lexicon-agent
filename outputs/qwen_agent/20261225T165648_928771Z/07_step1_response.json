@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:06:35.520707Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"仁\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"仁爱、仁德，指内在的道德品质，表现为对他人的关爱与尊重。\",\n      \"definition_en\": \"A moral quality of benevolence and respect for others, reflecting inner virtue.\",\n      \"evidence_passage_ids\": [\"LY01.02\", \"LY04.02\", \"LY04.05\", \"LY04.06\"]\n    }\n  ],\n  \"next_passage_ids\": [],\n  \"decision_reason_zh\": \"已通过所有相关章节确认‘仁’的核心义项，无需进一步补查。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 18049563042,
+  "load_duration": 1028375,
+  "prompt_eval_count": 1526,
+  "prompt_eval_cached_count": 182,
+  "prompt_eval_duration": 8924468000,
+  "eval_count": 145,
+  "eval_duration": 8969702000
+}

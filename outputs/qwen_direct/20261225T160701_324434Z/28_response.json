@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:10:22.279576Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"多\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"数量大，超过一般标准\",\n      \"definition_en\": \"large in number or quantity, exceeding the usual standard\"\n    },\n    {\n      \"definition_zh\": \"频繁，多次\",\n      \"definition_en\": \"frequent, occurring many times\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 6194693500,
+  "load_duration": 723541,
+  "prompt_eval_count": 266,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 1553493000,
+  "eval_count": 81,
+  "eval_duration": 4632049000
+}

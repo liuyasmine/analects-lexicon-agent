@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:09:39.147688Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"後\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"在……之后，表示时间或顺序上的后置\",\n      \"definition_en\": \"after, in the order of time or sequence\",\n      \"evidence_passage_ids\": [\"LY05.19\", \"LY06.13\", \"LY06.16\"]\n    },\n    {\n      \"definition_zh\": \"在……之后，表示行为或结果的后置\",\n      \"definition_en\": \"after, in the context of action or result\",\n      \"evidence_passage_ids\": [\"LY06.13\", \"LY06.16\"]\n    },\n    {\n      \"definition_zh\": \"在……之后，表示地位或身份的后置\",\n      \"definition_en\": \"after, in the context of status or position\",\n      \"evidence_passage_ids\": [\"LY11.01\", \"LY14.15\"]\n    }\n  ],\n  \"next_passage_ids\": [\"LY09.27\", \"LY15.37\"],\n  \"decision_reason_zh\": \"当前证据已支持多个义项，需进一步核查是否还有其他语境可能增加或区分义项。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 41954522459,
+  "load_duration": 16005459,
+  "prompt_eval_count": 1789,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 14906222000,
+  "eval_count": 270,
+  "eval_duration": 26948064000
+}

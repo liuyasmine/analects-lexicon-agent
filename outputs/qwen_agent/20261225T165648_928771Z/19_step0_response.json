@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:20:47.972758Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"上\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"上级、地位高的人\",\n      \"definition_en\": \"a superior or person in a higher position\",\n      \"evidence_passage_ids\": [\"LY03.26\"]\n    },\n    {\n      \"definition_zh\": \"高处、上方\",\n      \"definition_en\": \"a high place or above\",\n      \"evidence_passage_ids\": [\"LY09.16\"]\n    },\n    {\n      \"definition_zh\": \"上等、高级\",\n      \"definition_en\": \"superior or of high quality\",\n      \"evidence_passage_ids\": [\"LY06.19\"]\n    }\n  ],\n  \"next_passage_ids\": [\"LY07.07\", \"LY09.03\", \"LY14.44\", \"LY17.03\", \"LY17.23\", \"LY17.24\"],\n  \"decision_reason_zh\": \"当前证据已支持三个义项，需进一步核查是否还有其他含义或语境。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 28730057125,
+  "load_duration": 2049917,
+  "prompt_eval_count": 1454,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 10696963000,
+  "eval_count": 238,
+  "eval_duration": 17938239000
+}

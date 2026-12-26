@@ -1,0 +1,127 @@
+{
+  "word": "朝",
+  "initial_passage_ids": [
+    "LY04.08",
+    "LY05.07",
+    "LY06.14",
+    "LY10.01"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY04.08",
+        "LY05.07",
+        "LY06.14",
+        "LY10.01"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "朝",
+      "excluded_ids": [
+        "LY04.08",
+        "LY05.07",
+        "LY06.14",
+        "LY10.01"
+      ],
+      "candidate_count": 7,
+      "result_ids": [
+        "LY10.02",
+        "LY10.06",
+        "LY10.13",
+        "LY13.14",
+        "LY14.22",
+        "LY14.38",
+        "LY19.22"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY10.02",
+        "LY10.06",
+        "LY10.13",
+        "LY13.14"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "朝",
+      "sense_count": 3
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "24_step0_request.json",
+      "response_file": "24_step0_response.json",
+      "seen_passage_ids": [
+        "LY04.08",
+        "LY05.07",
+        "LY06.14",
+        "LY10.01"
+      ],
+      "requested_next_ids": [
+        "LY10.02",
+        "LY10.06",
+        "LY10.13",
+        "LY13.14",
+        "LY14.22",
+        "LY14.38",
+        "LY19.22"
+      ],
+      "selected_next_ids": [
+        "LY10.02",
+        "LY10.06",
+        "LY10.13",
+        "LY13.14"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "当前证据已支持“朝”作为时间、朝廷和朝见的含义，但需进一步核查是否还有其他语境或含义。",
+      "prompt_tokens": 1348,
+      "generated_tokens": 278,
+      "duration_ns": 35392732125
+    },
+    {
+      "step": 1,
+      "request_file": "24_step1_request.json",
+      "response_file": "24_step1_response.json",
+      "seen_passage_ids": [
+        "LY04.08",
+        "LY05.07",
+        "LY06.14",
+        "LY10.01",
+        "LY10.02",
+        "LY10.06",
+        "LY10.13",
+        "LY13.14"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "已通过所有已查看章节确认“朝”的所有义项，无需进一步补查。",
+      "prompt_tokens": 2088,
+      "generated_tokens": 261,
+      "duration_ns": 40966641042
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY04.08",
+    "LY05.07",
+    "LY06.14",
+    "LY10.01",
+    "LY10.02",
+    "LY10.06",
+    "LY10.13",
+    "LY13.14"
+  ],
+  "final_sense_count": 3
+}

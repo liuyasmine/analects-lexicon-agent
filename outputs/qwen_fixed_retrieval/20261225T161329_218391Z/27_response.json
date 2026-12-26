@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:22:52.762746Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"舉\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"选拔、任用\",\n      \"definition_en\": \"to select and appoint\"\n    },\n    {\n      \"definition_zh\": \"举起、抬起\",\n      \"definition_en\": \"to lift up\"\n    },\n    {\n      \"definition_zh\": \"举出、提出\",\n      \"definition_en\": \"to present or bring up\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 25487749833,
+  "load_duration": 1643083,
+  "prompt_eval_count": 2107,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 16584432000,
+  "eval_count": 98,
+  "eval_duration": 8828072000
+}

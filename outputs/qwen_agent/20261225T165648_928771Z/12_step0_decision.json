@@ -1,0 +1,26 @@
+{
+  "word": "諸",
+  "senses": [
+    {
+      "definition_zh": "代词，表示'这些'或'那些'，用于指代前文提到的事物。",
+      "definition_en": "A pronoun meaning 'these' or 'those', used to refer to previously mentioned things.",
+      "evidence_passage_ids": [
+        "LY01.15"
+      ]
+    },
+    {
+      "definition_zh": "代词，用于指代人或事物，常用于句末，表示'这些'或'那些'。",
+      "definition_en": "A pronoun used at the end of a sentence to refer to people or things, meaning 'these' or 'those'.",
+      "evidence_passage_ids": [
+        "LY03.05"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY09.12",
+    "LY11.21",
+    "LY14.17",
+    "LY14.18"
+  ],
+  "decision_reason_zh": "当前证据支持'諸'作为代词的两种含义，但需要进一步核查是否在其他语境中存在不同用法。"
+}

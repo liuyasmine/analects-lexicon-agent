@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“問”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY01.10] 古文：【一節】子禽問於子貢曰、夫子至於是邦也、必聞其政、求之與、抑與之與。【二節】子貢曰、夫子溫､良､恭､儉､讓、以得之、夫子之求之也、其諸異乎人之求之與。\n英译：1. Tsze-ch'in asked Tsze-kung, saying, 'When our master comes to any country, he does not fail to learn all about its government. Does he ask his information? or is it given to him?' 2. Tsze-kung said, 'Our master is benign, upright, courteous, temperate, and complaisant, and thus he gets his information. The master's mode of asking information!-- is it not different from that of other men?'\n\n[LY02.07] 古文：子游問孝、子曰、今之孝者、是謂能養、至於犬馬、皆能有養、不敬、何以別乎。\n英译：Tsze-yu asked what filial piety was. The Master said, 'The filial piety of now-a-days means the support of one's parents. But dogs and horses likewise are able to do something in the way of support;-- without reverence, what is there to distinguish the one support given from the other?'\n\n[LY02.08] 古文：子夏問孝、子曰、色難、有事、弟子服其勞、有酒食、先生饌、曾是以為孝乎。\n英译：Tsze-hsia asked what filial piety was. The Master said, 'The difficulty is with the countenance. If, when their elders have any troublesome affairs, the young take the toil of them, and if, when the young have wine and food, they set them before their elders, is THIS to be considered filial piety?'\n\n[LY02.20] 古文：季康子問使民敬忠以勤、如之何。子曰、臨之以莊、則敬、孝慈、則忠、舉善而教不能、則勤。\n英译：Chi K'ang asked how to cause the people to reverence their ruler, to be faithful to him, and to go on to nerve themselves to virtue. The Master said, 'Let him preside over them with gravity;-- then they will reverence him. Let him be filial and kind to all;-- then they will be faithful to him. Let him advance the good and teach the incompetent;-- then they will eagerly seek to be virtuous.'\n\n[LY02.23] 古文：【一節】子張問十世、可知也。【二節】子曰、殷因於夏禮、所損益、可知也、周因於殷禮、所損益、可知也、其或繼周者、雖百世、可知也。\n英译：1. Tsze-chang asked whether the affairs of ten ages after could be known. 2. Confucius said, 'The Yin dynasty followed the regulations of the Hsia: wherein it took from or added to them may be known. The Chau dynasty has followed the regulations of Yin: wherein it took from or added to them may be known. Some other may follow the Chau, but though it should be at the distance of a hundred ages, its affairs may be known.'\n\n[LY03.04] 古文：【一節】林放問禮之本。【二節】子曰、大哉問。【三節】禮、與其奢也、寧儉、喪、與其易也、寧戚。\n英译：1. Lin Fang asked what was the first thing to be attended to in ceremonies. 2. The Master said, 'A great question indeed! 3. 'In festive ceremonies, it is better to be sparing than extravagant. In the ceremonies of mourning, it is better that there be deep sorrow than a minute attention to observances.'\n\n[LY03.08] 古文：子夏問曰、巧笑倩兮、美目盼兮、素以為絢兮。何為也。【二節】子曰、繪事後素。【三節】曰、禮後乎。子曰、起予者商也、始可與言詩已矣。\n英译：1. Tsze-hsia asked, saying, 'What is the meaning of the passage-- \"The pretty dimples of her artful smile! The well-defined black and white of her eye! The plain ground for the colours?\"' 2. The Master said, 'The business of laying on the colours follows (the preparation of) the plain ground.' 3. 'Ceremonies then are a subsequent thing?' The Master said, 'It is Shang who can bring out my meaning. Now I can begin to talk about the odes with him.'\n\n[LY03.13] 古文：【一節】王孫賈問曰、與其媚於奧、寧媚於(zao4 上穴，中土，下黽)、何謂也。【二節】子曰、不然、獲罪於天、無所禱也。\n英译：1. Wang-sun Chia asked, saying, 'What is the meaning of the saying, \"It is better to pay court to the furnace than to the south-west corner?\"' 2. The Master said, 'Not so. He who offends against Heaven has none to whom he can pray.'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

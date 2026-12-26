@@ -1,0 +1,32 @@
+{
+  "word": "生",
+  "senses": [
+    {
+      "definition_zh": "生长、产生",
+      "definition_en": "growth, emergence",
+      "evidence_passage_ids": [
+        "LY06.17"
+      ]
+    },
+    {
+      "definition_zh": "生命、生存",
+      "definition_en": "life, existence",
+      "evidence_passage_ids": [
+        "LY06.17"
+      ]
+    },
+    {
+      "definition_zh": "出生、诞生",
+      "definition_en": "birth, origin",
+      "evidence_passage_ids": [
+        "LY11.11"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY07.19",
+    "LY07.22",
+    "LY17.19"
+  ],
+  "decision_reason_zh": "当前证据已支持“生”字的三种含义，但需进一步核查是否还有其他语境可能增加或区分义项。"
+}

@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“朝”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：{\"senses\": [{\"definition_zh\": \"早晨，时间。\", \"definition_en\": \"Morning, a time of day.\", \"evidence_passage_ids\": [\"LY04.08\"]}, {\"definition_zh\": \"朝廷，国家的官府或君主的宫殿。\", \"definition_en\": \"Court, the palace or official government of a ruler.\", \"evidence_passage_ids\": [\"LY05.07\", \"LY10.01\"]}, {\"definition_zh\": \"朝见，向君主或上级行礼。\", \"definition_en\": \"To pay homage or attend court.\", \"evidence_passage_ids\": [\"LY10.01\"]}]}\n本轮必须完成词条；next_passage_ids 返回空数组。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY04.08] 古文：子曰、朝聞道、夕死、可矣。\n英译：The Master said, 'If a man in the morning hear the right way, he may die in the evening without regret.'\n\n[LY05.07] 古文：【一節】孟武伯問子路仁乎。子曰、不知也。【二節】又問。子曰、由也、千乘之國、可使治其賦也、不知其仁也。【三節】求也何如。子曰、求也、千室之邑、百乘之家、可使為之宰也、不知其仁也。【四節】赤也何如。子曰、赤也、束帶立於朝、可使與賓客言也、不知其仁也。\n英译：1. Mang Wu asked about Tsze-lu, whether he was perfectly virtuous. The Master said, 'I do not know.' 2. He asked again, when the Master replied, 'In a kingdom of a thousand chariots, Yu might be employed to manage the military levies, but I do not know whether he be perfectly virtuous.' 3. 'And what do you say of Ch'iu?' The Master replied, 'In a city of a thousand families, or a clan of a hundred chariots, Ch'iu might be employed as governor, but I do not know whether he is perfectly virtuous.' 4. 'What do you say of Ch'ih?' The Master replied, 'With his sash girt and standing in a court, Ch'ih might be employed to converse with the visitors and guests, but I do not know whether he is perfectly virtuous.'\n\n[LY06.14] 古文：子曰、不有祝鮀之佞、而有宋朝之美、難乎免於今之世矣。\n英译：The Master said, 'Without the specious speech of the litanist T'o and the beauty of the prince Chao of Sung, it is difficult to escape in the present age.'\n\n[LY10.01] 古文：【一節】孔子於鄉黨、恂恂如也、似不能言者。【二節】其在宗廟朝廷、便便然、唯謹爾。\n英译：1. Confucius, in his village, looked simple and sincere, and as if he were not able to speak. 2. When he was in the prince's ancestorial temple, or in the court, he spoke minutely on every point, but cautiously.\n\n[LY10.02] 古文：【一節】朝、與下大夫言、侃侃如也、與上大夫言、誾誾如也。【二節】君在、踧踖如也、與與如也。\n英译：1. When he was waiting at court, in speaking with the great officers of the lower grade, he spake freely, but in a straightforward manner; in speaking with those of the higher grade, he did so blandly, but precisely. 2. When the ruler was present, his manner displayed respectful uneasiness; it was grave, but self-possessed.\n\n[LY10.06] 古文：【一節】君子不以紺緅飾。【二節】紅紫不以為褻服。【三節】當暑袗絺綌、必表而出之。【四節】緇衣羔裘、素衣麑裘、黃衣狐裘。【五節】褻裘長、短右袂。【六節】必有寢衣、長一身有半。【七節】狐貉之厚以居。【八節】去喪、無所不佩。【九節】非帷裳、必殺之。【十節】羔裘玄冠不以弔。【十一節】吉月、必朝服而朝。\n英译：1. The superior man did not use a deep purple, or a puce colour, in the ornaments of his dress. 2. Even in his undress, he did not wear anything of a red or reddish colour. 3. In warm weather, he had a single garment either of coarse or fine texture, but he wore it displayed over an inner garment. 4. Over lamb's fur he wore a garment of black; over fawn's fur one of white; and over fox's fur one of yellow. 5. The fur robe of his undress was long, with the right sleeve short. 6. He required his sleeping dress to be half as long again as his body. 7. When staying at home, he used thick furs of the fox or the badger. 8. When he put off mourning, he wore all the appendages of the girdle. 9. His under-garment, except when it was required to be of the curtain shape, was made of silk cut narrow above and wide below. 10. He did not wear lamb's fur or a black cap, on a visit of condolence. 11. On the first day of the month he put on his court robes, and presented himself at court.\n\n[LY10.13] 古文：【一節】君賜食、必正席、先嘗之、君賜腥、必熟而薦之、君賜生、必畜之。【二節】侍食於君、君祭、先飯。【三節】疾、君視之、東首、加朝服拖紳。【四節】君命召、不俟駕行矣。\n英译：1. When the prince sent him a gift of cooked meat, he would adjust his mat, first taste it, and then give it away to others. When the prince sent him a gift of undressed meat, he would have it cooked, and offer it to the spirits of his ancestors. When the prince sent him a gift of a living animal, he would keep it alive. 2. When he was in attendance on the prince and joining in the entertainment, the prince only sacrificed. He first tasted everything. 3. When he was ill and the prince came to visit him, he had his head to the east, made his court robes be spread over him, and drew his girdle across them. 4. When the prince's order called him, without waiting for his carriage to be yoked, he went at once.\n\n[LY13.14] 古文：冉子退朝、子曰、何晏也。對曰、有政。子曰、其事也、如有政、雖不吾以、吾其與聞之。\n英译：The disciple Zan returning from the court, the Master said to him, 'How are you so late?' He replied, 'We had government business.' The Master said, 'It must have been family affairs. If there had been government business, though I am not now in office, I should have been consulted about it.'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "word": "忠",
+  "initial_passage_ids": [
+    "LY01.04",
+    "LY02.20",
+    "LY04.15",
+    "LY12.10"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.04",
+        "LY02.20",
+        "LY04.15",
+        "LY12.10"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "忠",
+      "excluded_ids": [
+        "LY01.04",
+        "LY02.20",
+        "LY04.15",
+        "LY12.10"
+      ],
+      "candidate_count": 4,
+      "result_ids": [
+        "LY12.14",
+        "LY12.23",
+        "LY14.08",
+        "LY16.10"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY12.14",
+        "LY12.23",
+        "LY14.08",
+        "LY16.10"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "忠",
+      "sense_count": 2
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "29_step0_request.json",
+      "response_file": "29_step0_response.json",
+      "seen_passage_ids": [
+        "LY01.04",
+        "LY02.20",
+        "LY04.15",
+        "LY12.10"
+      ],
+      "requested_next_ids": [
+        "LY12.14",
+        "LY12.23",
+        "LY14.08",
+        "LY16.10"
+      ],
+      "selected_next_ids": [
+        "LY12.14",
+        "LY12.23",
+        "LY14.08",
+        "LY16.10"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "当前证据已支持“忠”的两个义项，但需进一步核查是否还有其他含义或语境。",
+      "prompt_tokens": 1241,
+      "generated_tokens": 195,
+      "duration_ns": 31172086416
+    },
+    {
+      "step": 1,
+      "request_file": "29_step1_request.json",
+      "response_file": "29_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.04",
+        "LY02.20",
+        "LY04.15",
+        "LY12.10",
+        "LY12.14",
+        "LY12.23",
+        "LY14.08",
+        "LY16.10"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "已通过所有查看章节确认“忠”的两个义项，无需进一步补查。",
+      "prompt_tokens": 1585,
+      "generated_tokens": 183,
+      "duration_ns": 29280801250
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY01.04",
+    "LY02.20",
+    "LY04.15",
+    "LY12.10",
+    "LY12.14",
+    "LY12.23",
+    "LY14.08",
+    "LY16.10"
+  ],
+  "final_sense_count": 2
+}

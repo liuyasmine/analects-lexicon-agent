@@ -1,0 +1,27 @@
+{
+  "word": "德",
+  "senses": [
+    {
+      "definition_zh": "道德、内在的修养与品德",
+      "definition_en": "moral character, inner cultivation, and virtue",
+      "evidence_passage_ids": [
+        "LY02.03",
+        "LY04.11",
+        "LY07.22",
+        "LY09.17",
+        "LY12.10",
+        "LY14.36",
+        "LY15.03"
+      ]
+    },
+    {
+      "definition_zh": "天赋予的德行或天命",
+      "definition_en": "virtue bestowed by Heaven or the mandate of Heaven",
+      "evidence_passage_ids": [
+        "LY07.22"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "已通过所有查看章节确认“德”的义项，无需进一步补查。"
+}

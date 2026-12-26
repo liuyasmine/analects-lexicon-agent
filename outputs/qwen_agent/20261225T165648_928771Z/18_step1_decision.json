@@ -1,0 +1,29 @@
+{
+  "word": "生",
+  "senses": [
+    {
+      "definition_zh": "生长、产生",
+      "definition_en": "growth, emergence",
+      "evidence_passage_ids": [
+        "LY06.17",
+        "LY17.19"
+      ]
+    },
+    {
+      "definition_zh": "生命、生存",
+      "definition_en": "life, existence",
+      "evidence_passage_ids": [
+        "LY06.17"
+      ]
+    },
+    {
+      "definition_zh": "出生、诞生",
+      "definition_en": "birth, origin",
+      "evidence_passage_ids": [
+        "LY05.23"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已通过已查看章节完成目标字‘生’的义项补查。"
+}

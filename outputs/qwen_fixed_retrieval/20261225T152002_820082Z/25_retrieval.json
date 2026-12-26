@@ -1,0 +1,47 @@
+{
+  "word": "疾",
+  "candidate_count": 10,
+  "rule": "Exact character match in discovery zh; passage_id ascending; first 8 chapters",
+  "selected_passages": [
+    {
+      "passage_id": "LY06.08",
+      "zh": "伯牛有疾、子問之、自牖執其手、曰、亡之、命矣夫、斯人也、而有斯疾也、斯人也、而有斯疾也。",
+      "en": "Po-niu being ill, the Master went to ask for him. He took hold of his hand through the window, and said, 'It is killing him. It is the appointment of Heaven, alas! That such a man should have such a sickness! That such a man should have such a sickness!'"
+    },
+    {
+      "passage_id": "LY07.12",
+      "zh": "子之所慎、齊、戰、疾。",
+      "en": "The things in reference to which the Master exercised the greatest caution were -- fasting, war, and sickness."
+    },
+    {
+      "passage_id": "LY07.34",
+      "zh": "子疾病。子路請禱。子曰、有諸。子路對曰、有之、誄曰、禱爾於上下神祗 。子曰、丘之禱久矣。",
+      "en": "The Master being very sick, Tsze-lu asked leave to pray for him. He said, 'May such a thing be done?' Tsze-lu replied, 'It may. In the Eulogies it is said, \"Prayer has been made for thee to the spirits of the upper and lower worlds.\"' The Master said, 'My praying has been for a long time.'"
+    },
+    {
+      "passage_id": "LY08.03",
+      "zh": "曾子有疾、召門弟子曰、啟予足、啟予手、詩云、戰戰兢兢、如臨深淵、如履薄冰、而今而後、吾知免夫、小子。",
+      "en": "The philosopher Tsang being ill, he called to him the disciples of his school, and said, 'Uncover my feet, uncover my hands. It is said in the Book of Poetry, \"We should be apprehensive and cautious, as if on the brink of a deep gulf, as if treading on thin ice,\" and so have I been. Now and hereafter, I know my escape from all injury to my person, O ye, my little children.'"
+    },
+    {
+      "passage_id": "LY08.10",
+      "zh": "子曰、好勇疾貧、亂也、人而不仁、疾之已甚、亂也。",
+      "en": "The Master said, 'The man who is fond of daring and is dissatisfied with poverty, will proceed to insubordination. So will the man who is not virtuous, when you carry your dislike of him to an extreme.'"
+    },
+    {
+      "passage_id": "LY10.13",
+      "zh": "【一節】君賜食、必正席、先嘗之、君賜腥、必熟而薦之、君賜生、必畜之。【二節】侍食於君、君祭、先飯。【三節】疾、君視之、東首、加朝服拖紳。【四節】君命召、不俟駕行矣。",
+      "en": "1. When the prince sent him a gift of cooked meat, he would adjust his mat, first taste it, and then give it away to others. When the prince sent him a gift of undressed meat, he would have it cooked, and offer it to the spirits of his ancestors. When the prince sent him a gift of a living animal, he would keep it alive. 2. When he was in attendance on the prince and joining in the entertainment, the prince only sacrificed. He first tasted everything. 3. When he was ill and the prince came to visit him, he had his head to the east, made his court robes be spread over him, and drew his girdle across them. 4. When the prince's order called him, without waiting for his carriage to be yoked, he went at once."
+    },
+    {
+      "passage_id": "LY10.17",
+      "zh": "【一節】升車、必正立、執綏。【二節】車中、不內顧、不疾言、不親指。",
+      "en": "1. When he was about to mount his carriage, he would stand straight, holding the cord. 2. When he was in the carriage, he did not turn his head quite round, he did not talk hastily, he did not point with his hands."
+    },
+    {
+      "passage_id": "LY15.19",
+      "zh": "子曰、君子疾沒世、而名不稱焉。",
+      "en": "The Master said, 'The superior man dislikes the thought of his name not being mentioned after his death.'"
+    }
+  ]
+}

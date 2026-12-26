@@ -1,0 +1,47 @@
+{
+  "word": "欲",
+  "candidate_count": 25,
+  "rule": "Exact character match in discovery zh; passage_id ascending; first 8 chapters",
+  "selected_passages": [
+    {
+      "passage_id": "LY02.04",
+      "zh": "【一節】子曰、吾十有五而志于學。【二節】三十而立。【三節】四十而不惑。【四節】五十而知天命。【五節】六十而耳順。【五節】七十而從心所欲、不踰矩。",
+      "en": "1. The Master said, 'At fifteen, I had my mind bent on learning. 2. 'At thirty, I stood firm. 3. 'At forty, I had no doubts. 4. 'At fifty, I knew the decrees of Heaven. 5. 'At sixty, my ear was an obedient organ for the reception of truth. 6. 'At seventy, I could follow what my heart desired, without transgressing what was right.'"
+    },
+    {
+      "passage_id": "LY03.10",
+      "zh": "子曰、禘、自既灌而往者、吾不欲觀之矣。",
+      "en": "The Master said, 'At the great sacrifice, after the pouring out of the libation, I have no wish to look on.'"
+    },
+    {
+      "passage_id": "LY03.17",
+      "zh": "【一節】子貢欲去告朔之餼羊。【二節】子曰、賜也、爾愛其羊、我愛其禮。",
+      "en": "1. Tsze-kung wished to do away with the offering of a sheep connected with the inauguration of the first day of each month. 2. The Master said, 'Ts'ze, you love the sheep; I love the ceremony.'"
+    },
+    {
+      "passage_id": "LY04.05",
+      "zh": "【一節】子曰、富與貴、是人之所欲也、不以其道得之、不處也。貧與賤、是人之所惡也、不以其道得之、不去也。【二節】君子去仁、惡乎成名。【三節】君子無終食之間違仁、造次必於是、顛沛必於是。",
+      "en": "1. The Master said, 'Riches and honours are what men desire. If it cannot be obtained in the proper way, they should not be held. Poverty and meanness are what men dislike. If it cannot be avoided in the proper way, they should not be avoided. 2. 'If a superior man abandon virtue, how can he fulfil the requirements of that name? 3. 'The superior man does not, even for the space of a single meal, act contrary to virtue. In moments of haste, he cleaves to it. In seasons of danger, he cleaves to it.'"
+    },
+    {
+      "passage_id": "LY04.24",
+      "zh": "子曰、君子欲訥於言、而敏於行。",
+      "en": "The Master said, 'The superior man wishes to be slow in his speech and earnest in his conduct.'"
+    },
+    {
+      "passage_id": "LY05.11",
+      "zh": "子貢曰、我不欲人之加諸我也、吾亦欲無加諸人。子曰、賜也、非爾所及也。",
+      "en": "Tsze-kung said, 'What I do not wish men to do to me, I also wish not to do to men.' The Master said, 'Ts'ze, you have not attained to that.'"
+    },
+    {
+      "passage_id": "LY09.10",
+      "zh": "【一節】顏淵喟然歎曰、仰之彌高、鑽之彌堅、瞻之在前、忽焉在後夫子循循然善誘人、博我以文、約我以禮。【三節】欲罷不能、既竭吾才、如有所立卓爾、雖欲從之、末由也已。",
+      "en": "1. Yen Yuan, in admiration of the Master's doctrines, sighed and said, 'I looked up to them, and they seemed to become more high; I tried to penetrate them, and they seemed to become more firm; I looked at them before me, and suddenly they seemed to be behind. 2. 'The Master, by orderly method, skilfully leads men on. He enlarged my mind with learning, and taught me the restraints of propriety. 3. 'When I wish to give over the study of his doctrines, I cannot do so, and having exerted all my ability, there seems something to stand right up before me; but though I wish to follow and lay hold of it, I really find no way to do so.'"
+    },
+    {
+      "passage_id": "LY09.13",
+      "zh": "【一節】子欲居九夷。【二節】或曰、陋、如之何。子曰、君子居之、何陋之有。",
+      "en": "1. The Master was wishing to go and live among the nine wild tribes of the east. 2. Some one said, 'They are rude. How can you do such a thing?' The Master said, 'If a superior man dwelt among them, what rudeness would there be?'"
+    }
+  ]
+}

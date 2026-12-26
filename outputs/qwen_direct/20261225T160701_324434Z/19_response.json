@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:09:25.680623Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"上\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"高处，上面\",\n      \"definition_en\": \"upper part, above\"\n    },\n    {\n      \"definition_zh\": \"尊贵的人，君主\",\n      \"definition_en\": \"superior person, ruler\"\n    },\n    {\n      \"definition_zh\": \"向上，进升\",\n      \"definition_en\": \"upward, to ascend\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7561853042,
+  "load_duration": 799750,
+  "prompt_eval_count": 266,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 1574756000,
+  "eval_count": 103,
+  "eval_duration": 5977368000
+}

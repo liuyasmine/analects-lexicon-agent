@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:22:06.40197Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"師\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"教师，传授知识的人\",\n      \"definition_en\": \"a teacher, one who imparts knowledge\",\n      \"evidence_passage_ids\": [\"LY02.11\", \"LY07.21\"]\n    },\n    {\n      \"definition_zh\": \"乐师，演奏音乐的人\",\n      \"definition_en\": \"a musician, a master of music\",\n      \"evidence_passage_ids\": [\"LY03.23\", \"LY08.15\"]\n    },\n    {\n      \"definition_zh\": \"军队的统帅\",\n      \"definition_en\": \"the commander of an army\",\n      \"evidence_passage_ids\": [\"LY15.35\"]\n    }\n  ],\n  \"next_passage_ids\": [],\n  \"decision_reason_zh\": \"本轮已完成所有义项的证据收集，无需进一步补查。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 25868294125,
+  "load_duration": 1631458,
+  "prompt_eval_count": 1311,
+  "prompt_eval_cached_count": 182,
+  "prompt_eval_duration": 10055711000,
+  "eval_count": 205,
+  "eval_duration": 15725396000
+}

@@ -50,7 +50,7 @@ def main():
     parser.add_argument("--lexicon", action="append", required=True,
                         help="One lexicon.jsonl path; repeat for runs with different words")
     parser.add_argument("--method", required=True, help="Label, for example agent_1rev")
-    parser.add_argument("--out-dir", default="evaluation/dev",
+    parser.add_argument("--out-dir", default="evaluation/pilot_2_chars/dev",
                         help="Directory for the two review CSVs")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_]+", args.method):

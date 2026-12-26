@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“過”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY04.07] 古文：子曰、人之過也、各於其黨、觀過、斯知仁矣。\n英译：The Master said, 'The faults of men are characteristic of the class to which they belong. By observing a man's faults, it may be known that he is virtuous.'\n\n[LY05.06] 古文：子曰、道不行、乘桴浮于海、從我者、其由與。子路聞之喜。子曰、由也、好勇過我、無所取材。\n英译：The Master said, 'My doctrines make no way. I will get upon a raft, and float about on the sea. He that will accompany me will be Yu, I dare say.' Tsze-lu hearing this was glad, upon which the Master said, 'Yu is fonder of daring than I am. He does not exercise his judgment upon matters.'\n\n[LY05.26] 古文：子曰、已矣乎、吾未見能見其過、而內自訟者也。\n英译：The Master said, 'It is all over! I have not yet seen one who could perceive his faults, and inwardly accuse himself.'\n\n[LY07.16] 古文：子曰、加我數年、五十以學易、可以無大過矣。\n英译：The Master said, 'If some years were added to my life, I would give fifty to the study of the Yi, and then I might come to be without great faults.'\n\n[LY07.30] 古文：【一節】陳司敗問昭公知禮乎。孔子曰、知禮。孔子退、揖巫馬期而進之、曰、吾聞君子不黨、君子亦黨乎、君取於吳為同姓、謂之吳孟子、君而知禮、孰不知禮。【三節】 巫馬期以告。子曰、丘也幸、苟有過、人必知之。\n英译：1. The minister of crime of Ch'an asked whether the duke Chao knew propriety, and Confucius said, 'He knew propriety.' 2. Confucius having retired, the minister bowed to Wu- ma Ch'i to come forward, and said, 'I have heard that the superior man is not a partisan. May the superior man be a partisan also? The prince married a daughter of the house of Wu, of the same surname with himself, and called her,-- \"The elder Tsze of Wu.\" If the prince knew propriety, who does not know it?' 3. Wu-ma Ch'i reported these remarks, and the Master said, 'I am fortunate! If I have any errors, people are sure to know them.'\n\n[LY09.09] 古文：子見齊衰者、冕衣裳者、與瞽者、見之、雖少必作、過之必趨。\n英译：When the Master saw a person in a mourning dress, or any one with the cap and upper and lower garments of full dress, or a blind person, on observing them approaching, though they were younger than himself, he would rise up, and if he had to pass by them, he would do so hastily.\n\n[LY10.04] 古文：【一節】入公門、鞠躬如也、如不容。【二節】立不中門、行不履閾。【三節】過位、色勃如也、足躩如也、其言似不足者。【四節】攝齊升堂、鞠躬如也、屏氣似不息者。【五節】出、降一等、逞顏色、怡怡如也、沒階、趨進、翼如也、復其位、踧踖如也。\n英译：1. When he entered the palace gate, he seemed to bend his body, as if it were not sufficient to admit him. 2. When he was standing, he did not occupy the middle of the gate-way; when he passed in or out, he did not tread upon the threshold. 3. When he was passing the vacant place of the prince, his countenance appeared to change, and his legs to bend under him, and his words came as if he hardly had breath to utter them. 4. He ascended the reception hall, holding up his robe with both his hands, and his body bent; holding in his breath also, as if he dared not breathe. 5. When he came out from the audience, as soon as he had descended one step, he began to relax his countenance, and had a satisfied look. When he had got to the bottom of the steps, he advanced rapidly to his place, with his arms like wings, and on occupying it, his manner still showed respectful uneasiness.\n\n[LY11.15] 古文：【一節】子貢問師與商也孰賢。子曰、師也過、商也不及。【二節】曰、然則師愈與。【三節】子曰、過猶不及。\n英译：1. Tsze-kung asked which of the two, Shih or Shang, was the superior. The Master said, 'Shih goes beyond the due mean, and Shang does not come up to it.' 2. 'Then,' said Tsze-kung, 'the superiority is with Shih, I suppose.' 3. The Master said, 'To go beyond is as wrong as to fall short.'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  }
+}

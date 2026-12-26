@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:07:53.486956Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"言\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"说话，表达意见\",\n      \"definition_en\": \"to speak, to express an opinion\"\n    },\n    {\n      \"definition_zh\": \"言论，话语\",\n      \"definition_en\": \"speech, words\"\n    },\n    {\n      \"definition_zh\": \"说，用语言表达\",\n      \"definition_en\": \"to say, to express in words\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 7142653500,
+  "load_duration": 848917,
+  "prompt_eval_count": 266,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 1249111000,
+  "eval_count": 104,
+  "eval_duration": 5882742000
+}

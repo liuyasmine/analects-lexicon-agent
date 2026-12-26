@@ -1,0 +1,32 @@
+{
+  "word": "非",
+  "senses": [
+    {
+      "definition_zh": "否定，不",
+      "definition_en": "negation, not",
+      "evidence_passage_ids": [
+        "LY05.11"
+      ]
+    },
+    {
+      "definition_zh": "不是，非同寻常",
+      "definition_en": "not, not the same as",
+      "evidence_passage_ids": [
+        "LY07.19"
+      ]
+    },
+    {
+      "definition_zh": "非公事，非正式场合",
+      "definition_en": "not related to official business, not in an official context",
+      "evidence_passage_ids": [
+        "LY06.12"
+      ]
+    }
+  ],
+  "next_passage_ids": [
+    "LY11.03",
+    "LY12.01",
+    "LY15.28"
+  ],
+  "decision_reason_zh": "当前证据已支持多个义项，需进一步核查是否还有其他含义或区分现有义项。"
+}

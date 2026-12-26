@@ -1,0 +1,31 @@
+{
+  "word": "後",
+  "senses": [
+    {
+      "definition_zh": "在……之后，表示时间或顺序上的后置",
+      "definition_en": "after, in the order of time or sequence",
+      "evidence_passage_ids": [
+        "LY05.19",
+        "LY06.13",
+        "LY06.16",
+        "LY09.27",
+        "LY15.37"
+      ]
+    },
+    {
+      "definition_zh": "在……之后，表示行为或结果的后置",
+      "definition_en": "after, in the context of action or result",
+      "evidence_passage_ids": [
+        "LY06.13",
+        "LY06.16"
+      ]
+    },
+    {
+      "definition_zh": "在……之后，表示地位或身份的后置",
+      "definition_en": "after, in the context of status or position",
+      "evidence_passage_ids": []
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已完成词条，无需进一步补查。"
+}

@@ -1,0 +1,17 @@
+{
+  "word": "問",
+  "senses": [
+    {
+      "definition_zh": "询问，向他人求教或了解某事。",
+      "definition_en": "To inquire or seek information from someone.",
+      "evidence_passage_ids": [
+        "LY01.10",
+        "LY02.07",
+        "LY02.08",
+        "LY02.20"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "当前证据已足够区分‘問’的询问义项，无需进一步核查。"
+}

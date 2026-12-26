@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:19:55.657666Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"生\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"生长、产生\",\n      \"definition_en\": \"growth, emergence\",\n      \"evidence_passage_ids\": [\"LY06.17\"]\n    },\n    {\n      \"definition_zh\": \"生命、生存\",\n      \"definition_en\": \"life, existence\",\n      \"evidence_passage_ids\": [\"LY06.17\"]\n    },\n    {\n      \"definition_zh\": \"出生、诞生\",\n      \"definition_en\": \"birth, origin\",\n      \"evidence_passage_ids\": [\"LY11.11\"]\n    }\n  ],\n  \"next_passage_ids\": [\"LY07.19\", \"LY07.22\", \"LY17.19\"],\n  \"decision_reason_zh\": \"当前证据已支持“生”字的三种含义，但需进一步核查是否还有其他语境可能增加或区分义项。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 30397442208,
+  "load_duration": 2395250,
+  "prompt_eval_count": 1357,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 11008597000,
+  "eval_count": 209,
+  "eval_duration": 19297721000
+}

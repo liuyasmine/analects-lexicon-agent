@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:07:23.443444Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"得\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"获得，取得（某种利益或地位）\",\n      \"definition_en\": \"to obtain or acquire (a benefit or status)\",\n      \"evidence_passage_ids\": [\"LY04.05\"]\n    },\n    {\n      \"definition_zh\": \"得到（某种品质或行为）\",\n      \"definition_en\": \"to attain or achieve (a quality or behavior)\",\n      \"evidence_passage_ids\": [\"LY04.05\"]\n    },\n    {\n      \"definition_zh\": \"得到（某种结果或状态）\",\n      \"definition_en\": \"to obtain or arrive at (a result or state)\",\n      \"evidence_passage_ids\": [\"LY05.10\"]\n    },\n    {\n      \"definition_zh\": \"得到（某种认可或地位）\",\n      \"definition_en\": \"to obtain or attain (a recognition or status)\",\n      \"evidence_passage_ids\": [\"LY06.12\"]\n    }\n  ],\n  \"next_passage_ids\": [\"LY07.14\", \"LY07.25\", \"LY07.32\", \"LY08.01\", \"LY09.05\", \"LY09.14\", \"LY11.10\", \"LY11.12\", \"LY12.03\", \"LY12.07\", \"LY12.11\", \"LY14.06\", \"LY15.32\", \"LY16.10\", \"LY16.13\", \"LY17.15\", \"LY18.05\", \"LY19.01\", \"LY19.24\", \"LY20.01\", \"LY20.02\"],\n  \"decision_reason_zh\": \"当前证据已支持多个义项，需进一步核查是否还有其他含义或区分现有义项。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 47903217833,
+  "load_duration": 1346458,
+  "prompt_eval_count": 2241,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 15489950000,
+  "eval_count": 430,
+  "eval_duration": 32316012000
+}

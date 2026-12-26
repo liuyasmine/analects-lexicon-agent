@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“得”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：无；这是第一次提出词义。\n你可以从候选预览中选择 0 到 4 个新的 passage_id 进一步核查。优先选看起来可能增加、区分或推翻现有义项的不同语境。如果当前证据已经足够，也可以选择空数组并停止。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY01.10] 古文：【一節】子禽問於子貢曰、夫子至於是邦也、必聞其政、求之與、抑與之與。【二節】子貢曰、夫子溫､良､恭､儉､讓、以得之、夫子之求之也、其諸異乎人之求之與。\n英译：1. Tsze-ch'in asked Tsze-kung, saying, 'When our master comes to any country, he does not fail to learn all about its government. Does he ask his information? or is it given to him?' 2. Tsze-kung said, 'Our master is benign, upright, courteous, temperate, and complaisant, and thus he gets his information. The master's mode of asking information!-- is it not different from that of other men?'\n\n[LY03.22] 古文：【一節】子曰、管仲之器小哉。【二節】或曰、管仲儉乎。【三節】曰、管氏有三歸、官事不攝、焉得儉。【四節】然則管仲知禮乎。【五節】曰、邦君樹塞門、管氏亦樹塞門、邦君為兩君之好、有反坫、管氏亦有反坫、管氏而知禮、孰不知禮。\n英译：1. The Master said, 'Small indeed was the capacity of Kwan Chung!' 2. Some one said, 'Was Kwan Chung parsimonious?' 'Kwan,' was the reply, 'had the San Kwei, and his officers performed no double duties; how can he be considered parsimonious?' 3. 'Then, did Kwan Chung know the rules of propriety?' The Master said, 'The princes of States have a screen intercepting the view at their gates. Kwan had likewise a screen at his gate. The princes of States on any friendly meeting between two of them, had a stand on which to place their inverted cups. Kwan had also such a stand. If Kwan knew the rules of propriety, who does not know them?'\n\n[LY04.01] 古文：子曰、里仁為美、擇不處仁、焉得知。\n英译：The Master said, 'It is virtuous manners which constitute the excellence of a neighborhood. If a man in selecting a residence, do not fix on one where such prevail, how can he be wise?'\n\n[LY04.05] 古文：【一節】子曰、富與貴、是人之所欲也、不以其道得之、不處也。貧與賤、是人之所惡也、不以其道得之、不去也。【二節】君子去仁、惡乎成名。【三節】君子無終食之間違仁、造次必於是、顛沛必於是。\n英译：1. The Master said, 'Riches and honours are what men desire. If it cannot be obtained in the proper way, they should not be held. Poverty and meanness are what men dislike. If it cannot be avoided in the proper way, they should not be avoided. 2. 'If a superior man abandon virtue, how can he fulfil the requirements of that name? 3. 'The superior man does not, even for the space of a single meal, act contrary to virtue. In moments of haste, he cleaves to it. In seasons of danger, he cleaves to it.'\n\n可选的发现集候选预览（仅供决定下一次查看什么）：\n[LY05.10] 、吾未見剛者。或對曰、申棖。子曰、棖也慾、焉得剛。\n[LY06.12] 子游為武城宰、子曰、女得人焉耳乎。曰、有澹臺滅明者、行不由徑、非公事\n[LY07.14] 何人也。曰、古之賢人也。曰、怨乎。曰、求仁而得仁、又何怨。出曰、夫子不為也。\n[LY07.25] 【一節】子曰、聖人吾不得而見之矣、得見君子者、斯可矣。【二節】子曰、\n[LY07.32] 子曰、文、莫吾猶人也、躬行君子、則吾未之有得。\n[LY08.01] 子曰、太伯其可謂至德也已矣、三以天下讓、民無得而稱焉。\n[LY09.05] 文不在茲乎。【三節】天之將喪斯文也、後死者不得與於斯文也、天之未喪斯文也、匡人其如予何。\n[LY09.14] 子曰、吾自衛反魯、然後樂正、雅頌各得其所。\n[LY11.10] 厚葬之。【三節】子曰、回也、視予猶父也、予不得視猶子也、非我也、夫二三子也。\n[LY11.12] 有、子貢、侃侃如也。子樂。【二節】若由也、不得其死然。\n[LY12.03] 、其言也訒、斯謂之仁矣乎。子曰、為之難、言之得無訒乎。\n[LY12.07] 曰足食、足兵、民信之矣。【二節】子貢曰、必不得已而去、於斯三者何先。曰、去兵。子貢曰、必不\n[LY12.11] 如君不君、臣不臣、父不父、子不子、雖有粟、吾得而食諸。\n[LY14.06] 南宮适問於孔子曰、羿善射、奡盪舟、俱不得其死然、禹稷躬稼、而有天下夫子不答。南宮适出\n[LY15.32] 【一節】子曰、知及之、仁不能守之、雖得之、必失之。【二節】知及之、仁能守之、不莊以\n[LY16.10] 、貌思恭、言思忠、事思敬、疑思問、忿思難、見得思義。\n[LY16.13] 【四節】聞斯二者。【五節】陳亢退而喜曰、問一得三、聞詩、聞禮、又聞君子遠其子也。\n[LY17.15] 節】子曰、鄙夫、可與事君也與哉。【二節】其未得之也、患得之、既得之、患失之。【三節】苟患失\n[LY18.05] 殆而。【二節】孔子下、欲與之言。趨而辟之、不得與之言。\n[LY19.01] 子張曰、士、見危致命、見得思義、祭思敬、喪思哀、其可已矣。\n[LY19.24] 人之賢者、丘陵也、猶可踰也、仲尼、日月也、無得而踰焉、人雖欲自絕、其何傷於日月乎、多見其不\n[LY20.01] 焉。【八節】所重民、食、喪、祭。【九節】寬則得眾、信、則民任焉、敏、則有功、公則說。\n[LY20.02] 不亦惠而不費乎、擇可勞而勞之、又誰怨、欲仁而得仁、又焉貪、君子無眾寡、無小大、無敢慢、斯不"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

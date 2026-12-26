@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:08:57.160874Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"下\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"地位低的人或下位者\",\n      \"definition_en\": \"a person of lower status or position\",\n      \"evidence_passage_ids\": [\"LY05.14\"]\n    },\n    {\n      \"definition_zh\": \"向下，位置低处\",\n      \"definition_en\": \"downward, lower position\",\n      \"evidence_passage_ids\": [\"LY14.37\"]\n    }\n  ],\n  \"next_passage_ids\": [],\n  \"decision_reason_zh\": \"已根据现有证据完成对‘下’字的义项整理，无需进一步补查。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 24606811917,
+  "load_duration": 27629875,
+  "prompt_eval_count": 1338,
+  "prompt_eval_cached_count": 182,
+  "prompt_eval_duration": 10094428000,
+  "eval_count": 149,
+  "eval_duration": 14359192000
+}

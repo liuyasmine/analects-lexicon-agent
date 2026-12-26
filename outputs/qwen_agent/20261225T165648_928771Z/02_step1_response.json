@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T16:59:52.614817Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"君\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"君主，国家的统治者。\",\n      \"definition_en\": \"A ruler or sovereign of a state.\",\n      \"evidence_passage_ids\": [\"LY03.05\"]\n    },\n    {\n      \"definition_zh\": \"对人的尊称，表示尊敬。\",\n      \"definition_en\": \"A respectful term of address for a person, indicating respect.\",\n      \"evidence_passage_ids\": [\"LY01.07\"]\n    }\n  ],\n  \"next_passage_ids\": [],\n  \"decision_reason_zh\": \"已通过查看的章节确认了“君”的两个义项，无需进一步补查。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 19871598542,
+  "load_duration": 45016834,
+  "prompt_eval_count": 1588,
+  "prompt_eval_cached_count": 182,
+  "prompt_eval_duration": 10184293000,
+  "eval_count": 156,
+  "eval_duration": 9370807000
+}

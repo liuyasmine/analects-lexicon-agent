@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:18:20.933518Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"使\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"使唤，役使，指让百姓在农闲时劳作。\",\n      \"definition_en\": \"To employ people at the proper seasons, implying the use of labor in accordance with the seasons.\",\n      \"evidence_passage_ids\": [\"LY01.05\"]\n    },\n    {\n      \"definition_zh\": \"使令，指让百姓敬忠勤勉。\",\n      \"definition_en\": \"To cause the people to reverence, be faithful, and eagerly seek virtue.\",\n      \"evidence_passage_ids\": [\"LY02.20\"]\n    },\n    {\n      \"definition_zh\": \"使民战栗，指让百姓因恐惧而敬畏。\",\n      \"definition_en\": \"To cause the people to be in awe, implying instilling fear or reverence.\",\n      \"evidence_passage_ids\": [\"LY03.21\"]\n    },\n    {\n      \"definition_zh\": \"使不仁者不加于身，指不让不仁之事接近自身。\",\n      \"definition_en\": \"To prevent anything that is not virtuous from approaching one's person.\",\n      \"evidence_passage_ids\": [\"LY04.06\"]\n    },\n    {\n      \"definition_zh\": \"使民易使，指让百姓易于役使。\",\n      \"definition_en\": \"To make the people easily subject to service, implying a state of readiness and willingness to serve.\",\n      \"evidence_passage_ids\": [\"LY14.44\"]\n    }\n  ],\n  \"next_passage_ids\": [],\n  \"decision_reason_zh\": \"本轮已完成所有相关义项的补查，无需继续。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 38159074250,
+  "load_duration": 27442792,
+  "prompt_eval_count": 1366,
+  "prompt_eval_cached_count": 182,
+  "prompt_eval_duration": 9048515000,
+  "eval_count": 365,
+  "eval_duration": 28975486000
+}

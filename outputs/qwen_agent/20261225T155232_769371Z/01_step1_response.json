@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T15:53:17.982628Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"而\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"表示递进或并列关系，连接两个动作或状态。\",\n      \"definition_en\": \"Indicates a progressive or parallel relationship, connecting two actions or states.\",\n      \"evidence_passage_ids\": [\"LY01.02\", \"LY01.05\"]\n    },\n    {\n      \"definition_zh\": \"表示承接关系，连接前后内容，表示承接。\",\n      \"definition_en\": \"Indicates a sequential relationship, connecting the preceding and succeeding content to show a sequence.\",\n      \"evidence_passage_ids\": [\"LY01.14\"]\n    },\n    {\n      \"definition_zh\": \"表示转折关系，连接前后内容，表示转折。\",\n      \"definition_en\": \"Indicates a contrastive relationship, connecting the preceding and succeeding content to show a contrast.\",\n      \"evidence_passage_ids\": [\"LY01.15\"]\n    }\n  ],\n  \"next_passage_ids\": [],\n  \"decision_reason_zh\": \"本轮已完成词条补查，无需进一步操作。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 24688666125,
+  "load_duration": 790459,
+  "prompt_eval_count": 1850,
+  "prompt_eval_cached_count": 182,
+  "prompt_eval_duration": 10145241000,
+  "eval_count": 237,
+  "eval_duration": 14240471000
+}

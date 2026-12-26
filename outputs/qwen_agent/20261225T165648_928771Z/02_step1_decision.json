@@ -1,0 +1,21 @@
+{
+  "word": "君",
+  "senses": [
+    {
+      "definition_zh": "君主，国家的统治者。",
+      "definition_en": "A ruler or sovereign of a state.",
+      "evidence_passage_ids": [
+        "LY03.05"
+      ]
+    },
+    {
+      "definition_zh": "对人的尊称，表示尊敬。",
+      "definition_en": "A respectful term of address for a person, indicating respect.",
+      "evidence_passage_ids": [
+        "LY01.07"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "已通过查看的章节确认了“君”的两个义项，无需进一步补查。"
+}

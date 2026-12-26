@@ -1,0 +1,181 @@
+{
+  "word": "言",
+  "initial_passage_ids": [
+    "LY01.03",
+    "LY01.07",
+    "LY01.13",
+    "LY01.14"
+  ],
+  "tool_calls": [
+    {
+      "tool": "get_passages",
+      "purpose": "fixed initial context",
+      "passage_ids": [
+        "LY01.03",
+        "LY01.07",
+        "LY01.13",
+        "LY01.14"
+      ]
+    },
+    {
+      "tool": "search_corpus",
+      "query": "言",
+      "excluded_ids": [
+        "LY01.03",
+        "LY01.07",
+        "LY01.13",
+        "LY01.14"
+      ],
+      "candidate_count": 51,
+      "result_ids": [
+        "LY01.15",
+        "LY02.09",
+        "LY03.08",
+        "LY03.09",
+        "LY04.22",
+        "LY04.24",
+        "LY05.07",
+        "LY07.17",
+        "LY07.28",
+        "LY09.01",
+        "LY09.23",
+        "LY10.01",
+        "LY10.02",
+        "LY10.04",
+        "LY10.17",
+        "LY11.02",
+        "LY11.03",
+        "LY11.04",
+        "LY11.07",
+        "LY11.25",
+        "LY12.01",
+        "LY12.03",
+        "LY12.12",
+        "LY12.20",
+        "LY12.22",
+        "LY13.03",
+        "LY13.15",
+        "LY13.22",
+        "LY14.04",
+        "LY14.10",
+        "LY14.13",
+        "LY14.20",
+        "LY14.21",
+        "LY14.29",
+        "LY14.43",
+        "LY15.07",
+        "LY15.16",
+        "LY15.22",
+        "LY15.26",
+        "LY15.41",
+        "LY16.01",
+        "LY16.06",
+        "LY16.10",
+        "LY16.13",
+        "LY17.01",
+        "LY17.07",
+        "LY17.08",
+        "LY17.17",
+        "LY17.19",
+        "LY18.05",
+        "LY18.08"
+      ]
+    },
+    {
+      "tool": "get_passages",
+      "purpose": "agent-selected context",
+      "passage_ids": [
+        "LY04.24",
+        "LY07.17",
+        "LY12.12",
+        "LY12.20"
+      ]
+    },
+    {
+      "tool": "update_lexicon",
+      "word": "言",
+      "sense_count": 5
+    }
+  ],
+  "model_calls": [
+    {
+      "step": 0,
+      "request_file": "06_step0_request.json",
+      "response_file": "06_step0_response.json",
+      "seen_passage_ids": [
+        "LY01.03",
+        "LY01.07",
+        "LY01.13",
+        "LY01.14"
+      ],
+      "requested_next_ids": [
+        "LY04.24",
+        "LY07.17",
+        "LY12.12",
+        "LY12.20",
+        "LY13.03",
+        "LY13.15",
+        "LY14.04",
+        "LY14.10",
+        "LY14.13",
+        "LY14.21"
+      ],
+      "selected_next_ids": [
+        "LY04.24",
+        "LY07.17",
+        "LY12.12",
+        "LY12.20"
+      ],
+      "ignored_next_ids": [],
+      "search_budget": 4,
+      "provisional_unviewed_evidence_ids": [
+        "LY09.23",
+        "LY14.29",
+        "LY15.07",
+        "LY15.16",
+        "LY15.22",
+        "LY15.26"
+      ],
+      "decision_reason_zh": "当前证据已足够区分“言”的主要义项，但为进一步确认其在不同语境中的细微差异，需核查更多相关章节。",
+      "prompt_tokens": 3007,
+      "generated_tokens": 455,
+      "duration_ns": 58687626167
+    },
+    {
+      "step": 1,
+      "request_file": "06_step1_request.json",
+      "response_file": "06_step1_response.json",
+      "seen_passage_ids": [
+        "LY01.03",
+        "LY01.07",
+        "LY01.13",
+        "LY01.14",
+        "LY04.24",
+        "LY07.17",
+        "LY12.12",
+        "LY12.20"
+      ],
+      "requested_next_ids": [],
+      "selected_next_ids": [],
+      "ignored_next_ids": [],
+      "search_budget": 0,
+      "provisional_unviewed_evidence_ids": [],
+      "decision_reason_zh": "本轮已完成词条补查，所有义项均有明确证据支持。",
+      "prompt_tokens": 1568,
+      "generated_tokens": 317,
+      "duration_ns": 28305540750
+    }
+  ],
+  "stop_reason": "revision_limit_reached",
+  "final_seen_passage_ids": [
+    "LY01.03",
+    "LY01.07",
+    "LY01.13",
+    "LY01.14",
+    "LY04.24",
+    "LY07.17",
+    "LY12.12",
+    "LY12.20"
+  ],
+  "final_sense_count": 5
+}

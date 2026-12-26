@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-26T16:23:27.913674Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"直\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"正直，不偏不倚，符合道德规范。\",\n      \"definition_en\": \"Upright, unbiased, conforming to moral standards.\",\n      \"evidence_passage_ids\": [\"LY02.19\", \"LY06.17\", \"LY12.20\"]\n    },\n    {\n      \"definition_zh\": \"正直的人或行为，与虚伪、谄媚相对。\",\n      \"definition_en\": \"A person or action that is upright, in contrast to hypocrisy or flattery.\",\n      \"evidence_passage_ids\": [\"LY05.23\", \"LY12.20\"]\n    },\n    {\n      \"definition_zh\": \"公正、正直的对待，用于处理怨恨与恩德。\",\n      \"definition_en\": \"Justice in dealing with grievances and kindness, used to respond to offenses and kindnesses.\",\n      \"evidence_passage_ids\": [\"LY14.36\"]\n    },\n    {\n      \"definition_zh\": \"正直的品质，与谄媚、虚伪相对，是君子的美德。\",\n      \"definition_en\": \"A virtue of uprightness, in contrast to flattery and hypocrisy, a quality of the gentleman.\",\n      \"evidence_passage_ids\": [\"LY15.06\"]\n    },\n    {\n      \"definition_zh\": \"正直的品质，是交友中值得推崇的美德。\",\n      \"definition_en\": \"A virtue of uprightness, which is a commendable quality in friendship.\",\n      \"evidence_passage_ids\": [\"LY16.04\"]\n    }\n  ],\n  \"next_passage_ids\": [],\n  \"decision_reason_zh\": \"本轮已完成词条补查，所有义项均有明确的《论语》章节支持，无需进一步查找。\"\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 50411983208,
+  "load_duration": 1122750,
+  "prompt_eval_count": 1888,
+  "prompt_eval_cached_count": 182,
+  "prompt_eval_duration": 13002677000,
+  "eval_count": 399,
+  "eval_duration": 37275144000
+}

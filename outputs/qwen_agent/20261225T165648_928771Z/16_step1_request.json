@@ -1,0 +1,71 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标字“使”建立可追溯的古汉语—英语词条。只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。英译仅辅助理解语境，不要把整句译文当成字义。每个义项给出简短现代汉语和英文定义，并在 evidence_passage_ids 中列出至少一个已查看、确实支持该义项的章节 ID；不要引用候选预览或未查看章节作为义项证据。区分不同含义，合并同义改写；删去没有证据的猜测。不要使用其他语料、词典、开发集或测试集。\n上一版词条：{\"senses\": [{\"definition_zh\": \"使唤，役使，指让百姓在农闲时劳作。\", \"definition_en\": \"To employ people at the proper seasons, implying the use of labor in accordance with the seasons.\", \"evidence_passage_ids\": [\"LY01.05\"]}, {\"definition_zh\": \"使令，指让百姓敬忠勤勉。\", \"definition_en\": \"To cause the people to reverence, be faithful, and eagerly seek virtue.\", \"evidence_passage_ids\": [\"LY02.20\"]}, {\"definition_zh\": \"使民战栗，指让百姓因恐惧而敬畏。\", \"definition_en\": \"To cause the people to be in awe, implying instilling fear or reverence.\", \"evidence_passage_ids\": [\"LY03.21\"]}, {\"definition_zh\": \"使不仁者不加于身，指不让不仁之事接近自身。\", \"definition_en\": \"To prevent anything that is not virtuous from approaching one's person.\", \"evidence_passage_ids\": [\"LY04.06\"]}]}\n本轮必须完成词条；next_passage_ids 返回空数组。\ndecision_reason_zh 用一句话概述本轮为何补查或停止，不需要详细推理。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}, \"evidence_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"definition_zh\", \"definition_en\", \"evidence_passage_ids\"], \"additionalProperties\": false}}, \"next_passage_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"decision_reason_zh\": {\"type\": \"string\"}}, \"required\": [\"word\", \"senses\", \"next_passage_ids\", \"decision_reason_zh\"], \"additionalProperties\": false}\n\n已查看的完整章节：\n[LY01.05] 古文：子曰、道千乘之國、敬事而信、節用而愛人、使民以時。\n英译：The Master said, To rule a country of a thousand chariots, there must be reverent attention to business, and sincerity; economy in expenditure, and love for men; and the employment of the people at the proper seasons.'\n\n[LY02.20] 古文：季康子問使民敬忠以勤、如之何。子曰、臨之以莊、則敬、孝慈、則忠、舉善而教不能、則勤。\n英译：Chi K'ang asked how to cause the people to reverence their ruler, to be faithful to him, and to go on to nerve themselves to virtue. The Master said, 'Let him preside over them with gravity;-- then they will reverence him. Let him be filial and kind to all;-- then they will be faithful to him. Let him advance the good and teach the incompetent;-- then they will eagerly seek to be virtuous.'\n\n[LY03.21] 古文：【一節】哀公問社於宰我。宰我對曰、夏后氏以松、殷人以柏、周人以栗、曰、使民戰栗。【二節】子聞之曰、成事不說、遂事不諫、既往不咎。\n英译：1. The Duke Ai asked Tsai Wo about the altars of the spirits of the land. Tsai Wo replied, 'The Hsia sovereign planted the pine tree about them; the men of the Yin planted the cypress; and the men of the Chau planted the chestnut tree, meaning thereby to cause the people to be in awe.' 2. When the Master heard it, he said, 'Things that are done, it is needless to speak about; things that have had their course, it is needless to remonstrate about; things that are past, it is needless to blame.'\n\n[LY04.06] 古文：【一節】子曰、我未見好仁者、惡不仁者、好仁者、無以尚之、惡不仁者、其為仁矣、不使不仁者、加乎其身。【二節】有能一日用其力於仁矣乎、我未見力不足者。【三節】蓋有之矣、我未之見也。\n英译：1. The Master said, 'I have not seen a person who loved virtue, or one who hated what was not virtuous. He who loved virtue, would esteem nothing above it. He who hated what is not virtuous, would practise virtue in such a way that he would not allow anything that is not virtuous to approach his person. 2. 'Is any one able for one day to apply his strength to virtue? I have not seen the case in which his strength would be insufficient. 3. 'Should there possibly be any such case, I have not seen it.'\n\n[LY14.44] 古文：子曰、上好禮、則民易使也。\n英译：The Master said, 'When rulers love to observe the rules of propriety, the people respond readily to the calls on them for service.'"
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            },
+            "evidence_passage_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en",
+            "evidence_passage_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "next_passage_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "decision_reason_zh": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "word",
+      "senses",
+      "next_passage_ids",
+      "decision_reason_zh"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 16384,
+    "num_predict": 2048
+  }
+}

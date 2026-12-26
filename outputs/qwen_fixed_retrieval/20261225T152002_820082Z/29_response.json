@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T15:31:16.90186Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"忠\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"忠诚，对他人或事务的忠实\",\n      \"definition_en\": \"faithfulness, loyalty to others or matters\"\n    },\n    {\n      \"definition_zh\": \"真诚，言行一致\",\n      \"definition_en\": \"sincerity, consistency in words and actions\"\n    },\n    {\n      \"definition_zh\": \"尽心尽力，不怠慢\",\n      \"definition_en\": \"diligence, not being remiss\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 22813035458,
+  "load_duration": 1285708,
+  "prompt_eval_count": 1398,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 11232508000,
+  "eval_count": 119,
+  "eval_duration": 11514673000
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Classical Chinese–English lexicon project focused on The Analects. Browse saved entries, source passages and Agent revisions in English or Chinese.">
+  <title>Classical Chinese–English Lexicon · The Analects</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Analects Lexicon Agent home"><span class="brand-mark">論</span><span><span data-i18n="brand">Analects</span><span class="brand-sub" data-i18n="brandSub">LEXICON AGENT</span></span></a>
+    <div class="top-actions">
+      <a href="/docs" target="_blank" rel="noopener" class="quiet-link" data-i18n="api">Tool API ↗</a>
+      <a id="language" class="small-button language-link" href="?lang=zh" lang="zh-CN">中文</a>
+      <button id="refresh" class="small-button" type="button" data-i18n="refresh">Refresh runs</button>
+    </div>
+  </header>
+  <main class="page">
+    <section class="intro">
+      <div><p class="eyebrow" data-i18n="welcome">Welcome to the Analects Lexicon Agent</p><h1 data-i18n="title">Classical Chinese–English Lexicon</h1><p class="intro-copy" data-i18n="subtitle">A lexicon-construction project focused on The Analects, a Classical Chinese text compiled more than 2,000 years ago. Explore saved entries, their source passages and the Agent’s revision history.</p></div>
+      <div class="mode-label"><span class="live-dot"></span><span data-i18n="readOnly">Read-only · No model calls</span></div>
+    </section>
+    <section class="workspace-controls" aria-label="Experiment controls">
+      <label class="select-field"><span data-i18n="experiment">Experiment</span><select id="experiment"><option value="main_30_chars">Main Experiment (30 Characters)</option><option value="pilot_2_chars">Pilot Experiment (2 Characters: 道, 信)</option></select></label>
+      <div class="control-divider"></div>
+      <div class="dataset-stats"><strong id="targetCount">30</strong><span data-i18n="targets">target characters</span><span class="stat-separator">/</span><strong id="chapterCount">349</strong><span data-i18n="chapters">construction chapters</span></div>
+      <span class="data-note" data-i18n="dataNote">Saved provenance · Human scoring stays separate</span>
+    </section>
+    <div id="error" class="error-banner" role="alert" hidden></div>
+    <div class="workspace">
+      <aside class="sidebar">
+        <section class="panel browse-panel">
+          <div class="section-heading"><h2 data-i18n="browse">Choose a character</h2><span id="gridCount" class="muted-count">30</span></div>
+          <form id="lookupForm" class="lookup-form"><label for="wordInput" class="sr-only" data-i18n="inputLabel">Enter one simplified or traditional target character</label><input id="wordInput" type="text" autocomplete="off" maxlength="8" placeholder="One character, e.g. 问"><button type="submit" id="searchButton" aria-label="Look up">↗</button></form>
+          <div id="wordGrid" class="word-grid" aria-label="Target characters"></div>
+          <p class="panel-note" id="selectionNote" data-i18n="selectionNote">30 characters sampled from 73 candidates by chapter-frequency group. Meanings still require review.</p>
+        </section>
+        <section class="sidebar-note"><span class="note-number">E1—E4</span><h3 data-i18n="whyCompare">One character. Four construction methods.</h3><p data-i18n="comparisonNote">This page reads saved experiments. Switching methods does not generate text or spend API credits.</p></section>
+      </aside>
+      <section class="main-column" aria-live="polite">
+        <div id="methodTabs" class="method-tabs" aria-label="Construction method"></div>
+        <section id="pilotHistory" class="pilot-history" hidden>
+          <h3 data-i18n="pilotHistory">Historical pilot record</h3>
+          <p data-i18n="pilotHistoryNote">The two-revision setting is retained here as a development record. It is not a fifth main method and does not need to be rerun for the 30-character experiment.</p>
+          <div id="pilotHistoryMethods"></div>
+        </section>
+        <div class="run-toolbar"><label for="runSelect" data-i18n="run">Saved run</label><select id="runSelect" aria-label="Saved run"></select><span id="runHint" class="run-hint"></span></div>
+        <section id="entryPanel" class="panel entry-panel">
+          <div class="loading-state" data-i18n="loading">Reading saved artifacts…</div>
+        </section>
+        <section class="panel evidence-panel">
+          <div class="section-heading evidence-heading"><div><p class="eyebrow" data-i18n="evidenceEyebrow">SOURCE & CONTEXT</p><h2 data-i18n="evidence">Evidence & construction corpus</h2></div><span class="source-tag" data-i18n="sourceName">James Legge</span></div>
+          <div class="view-tabs"><button id="citedTab" type="button" class="active" data-i18n="cited">Recorded context</button><button id="corpusTab" type="button" data-i18n="corpus">Browse construction examples</button></div>
+          <p id="evidenceNotice" class="context-notice"></p><div id="evidenceList"></div>
+        </section>
+        <section class="panel trace-panel">
+          <div class="section-heading"><div><p class="eyebrow" data-i18n="observability">AGENT PROCESS</p><h2 data-i18n="trace">Retrieval & revision trace</h2></div><span id="traceBadge" class="source-tag"></span></div>
+          <div id="traceContent"></div>
+        </section>
+      </section>
+    </div>
+    <footer><span data-i18n="projectName">Analects Lexicon Agent</span><span data-i18n="footer">Published translations provide chapter context, not verified word alignment. Model outputs are not human-verified entries.</span><a href="/docs" target="_blank" rel="noopener" data-i18n="apiDocs">API docs ↗</a></footer>
+  </main>
+</body>
+</html>

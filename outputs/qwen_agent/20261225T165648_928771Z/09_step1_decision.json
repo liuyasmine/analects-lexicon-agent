@@ -1,0 +1,21 @@
+{
+  "word": "下",
+  "senses": [
+    {
+      "definition_zh": "地位低的人或下位者",
+      "definition_en": "a person of lower status or position",
+      "evidence_passage_ids": [
+        "LY05.14"
+      ]
+    },
+    {
+      "definition_zh": "向下，位置低处",
+      "definition_en": "downward, lower position",
+      "evidence_passage_ids": [
+        "LY14.37"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "已根据现有证据完成对‘下’字的义项整理，无需进一步补查。"
+}

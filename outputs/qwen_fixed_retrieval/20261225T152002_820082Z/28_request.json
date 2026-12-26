@@ -1,0 +1,53 @@
+{
+  "model": "qwen3:8b",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
+    },
+    {
+      "role": "user",
+      "content": "请为《论语》中的目标词“多”生成一个古汉语—英语双语词条。\n下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，列出目标词在其中能得到支持的不同词义；这些章节未必涵盖《论语》的全部用法。\n每个词义用简短现代汉语解释，并给出对应的简短英文定义；不要把同义改写拆成多个义项。\n英译是理解上下文的辅助材料，不要把整句英译当作目标词的词义。不要使用其他语料、词典或检索工具。不要编写例句、引文、章号或参考来源。\n不确定的词义不要列入；无法提出词义时，senses 返回空数组。\n只返回符合以下结构的 JSON：\n{\"type\": \"object\", \"properties\": {\"word\": {\"type\": \"string\"}, \"senses\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"definition_zh\": {\"type\": \"string\"}, \"definition_en\": {\"type\": \"string\"}}, \"required\": [\"definition_zh\", \"definition_en\"], \"additionalProperties\": false}}}, \"required\": [\"word\", \"senses\"], \"additionalProperties\": false}\n\n检索到的章节：\n[LY04.12] 古文：子曰、放於利而行、多怨。\n英译：The Master said: 'He who acts with a constant view to his own advantage will be much murmured against.'\n\n[LY07.27] 古文：子曰、蓋有不知而作之者、我無是也。多聞、擇其善者而從之、多見而識之、知之次也。\n英译：The Master said, 'There may be those who act without knowing why. I do not do so. Hearing much and selecting what is good and following it; seeing much and keeping it in memory:-- this is the second style of knowledge.'\n\n[LY08.05] 古文：曾子曰、以能問於不能、以多問於寡、有若無、實若處、犯而不校、昔者吾友、嘗從事於斯矣。\n英译：The philosopher Tsang said, 'Gifted with ability, and yet putting questions to those who were not so; possessed of much, and yet putting questions to those possessed of little; having, as though he had not; full, and yet counting himself as empty; offended against, and yet entering into no altercation; formerly I had a friend who pursued this style of conduct.'\n\n[LY09.06] 古文：【一節】大宰問於子貢、曰、夫子聖者與、何其多能也。【二節】子貢曰、固天縱之將聖、又多能也。【三節】子聞之曰、大宰知我乎、吾少也賤、故多能、鄙事、君子多乎哉、不多也。【四節】牢曰、子云、吾不試、故藝。\n英译：1. A high officer asked Tsze-kung, saying, 'May we not say that your Master is a sage? How various is his ability!' 2. Tsze-kung said, 'Certainly Heaven has endowed him unlimitedly. He is about a sage. And, moreover, his ability is various.' 3. The Master heard of the conversation and said, 'Does the high officer know me? When I was young, my condition was low, and therefore I acquired my ability in many things, but they were mean matters. Must the superior man have such variety of ability? He does not need variety of ability.' 4. Lao said, 'The Master said, \"Having no official employment, I acquired many arts.\"'\n\n[LY16.04] 古文：孔子曰、益者三友、損者三友、友直、友諒、友多聞、益矣、友便辟、友善柔、友便佞、損矣。\n英译：Confucius said, 'There are three friendships which are advantageous, and three which are injurious. Friendship with the upright; friendship with the sincere; and friendship with the man of much observation:-- these are advantageous. Friendship with the man of specious airs; friendship with the insinuatingly soft; and friendship with the glib-tongued:-- these are injurious.'\n\n[LY16.05] 古文：孔子曰、益者三樂、損者三樂、樂節禮樂、樂道人之善、樂多賢友、益矣。樂驕樂、樂佚遊、樂宴樂、損矣。\n英译：Confucius said, 'There are three things men find enjoyment in which are advantageous, and three things they find enjoyment in which are injurious. To find enjoyment in the discriminating study of ceremonies and music; to find enjoyment in speaking of the goodness of others; to find enjoyment in having many worthy friends:-- these are advantageous. To find enjoyment in extravagant pleasures; to find enjoyment in idleness and sauntering; to find enjoyment in the pleasures of feasting:-- these are injurious.'\n\n[LY17.09] 古文：【一節】子曰、小子、何莫學夫詩。【二節】詩可以興。【三節】可以觀。【四節】可以群。【五節】可以怨。【六節】邇之事父、遠之事君。【七節】多識於鳥獸草木之名。\n英译：1. The Master said, 'My children, why do you not study the Book of Poetry? 2. 'The Odes serve to stimulate the mind. 3. 'They may be used for purposes of self-contemplation. 4. 'They teach the art of sociability. 5. 'They show how to regulate feelings of resentment. 6. 'From them you learn the more immediate duty of serving one's father, and the remoter one of serving one's prince. 7. 'From them we become largely acquainted with the names of birds, beasts, and plants.'\n\n[LY19.24] 古文：叔孫武叔毀仲尼。子貢曰、無以為也、仲尼不可毀也、他人之賢者、丘陵也、猶可踰也、仲尼、日月也、無得而踰焉、人雖欲自絕、其何傷於日月乎、多見其不知量也。\n英译：Shu-sun Wu-shu having spoken revilingly of Chung-ni, Tsze-kung said, 'It is of no use doing so. Chung-ni cannot be reviled. The talents and virtue of other men are hillocks and mounds which may be stepped over. Chung-ni is the sun or moon, which it is not possible to step over. Although a man may wish to cut himself off from the sage, what harm can he do to the sun or moon? He only shows that he does not know his own capacity."
+    }
+  ],
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "senses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "definition_zh": {
+              "type": "string"
+            },
+            "definition_en": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "definition_zh",
+            "definition_en"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "word",
+      "senses"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 4096,
+    "num_predict": 2048
+  }
+}

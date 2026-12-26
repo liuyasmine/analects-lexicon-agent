@@ -1,0 +1,17 @@
+{
+  "model": "qwen3:8b",
+  "created_at": "2026-12-25T15:22:31.461542Z",
+  "message": {
+    "role": "assistant",
+    "content": "{\n  \"word\": \"仁\",\n  \"senses\": [\n    {\n      \"definition_zh\": \"仁爱、仁德，指内在的道德品质，体现对他人的关爱与尊重。\",\n      \"definition_en\": \"Benevolence, a moral quality reflecting care and respect for others.\"\n    },\n    {\n      \"definition_zh\": \"仁者，指具有仁德之人，能实践仁爱并坚持道德。\",\n      \"definition_en\": \"A virtuous person who practices benevolence and adheres to moral principles.\"\n    },\n    {\n      \"definition_zh\": \"仁，指道德的根本，是实现社会和谐与个人修养的核心。\",\n      \"definition_en\": \"The root of virtue, essential for achieving social harmony and personal cultivation.\"\n    }\n  ]\n}"
+  },
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 30425817875,
+  "load_duration": 12819750,
+  "prompt_eval_count": 1280,
+  "prompt_eval_cached_count": 44,
+  "prompt_eval_duration": 12081013000,
+  "eval_count": 165,
+  "eval_duration": 18189097000
+}

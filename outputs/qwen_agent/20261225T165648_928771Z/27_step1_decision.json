@@ -1,0 +1,42 @@
+{
+  "word": "舉",
+  "senses": [
+    {
+      "definition_zh": "选拔、任用正直的人",
+      "definition_en": "to promote the upright and set aside the crooked",
+      "evidence_passage_ids": [
+        "LY02.19"
+      ]
+    },
+    {
+      "definition_zh": "举出、提出某事",
+      "definition_en": "to present or bring up a subject",
+      "evidence_passage_ids": [
+        "LY07.08"
+      ]
+    },
+    {
+      "definition_zh": "飞起、升起",
+      "definition_en": "to rise or fly up",
+      "evidence_passage_ids": [
+        "LY10.18"
+      ]
+    },
+    {
+      "definition_zh": "选拔贤才",
+      "definition_en": "to select and promote virtuous and talented people",
+      "evidence_passage_ids": [
+        "LY13.02"
+      ]
+    },
+    {
+      "definition_zh": "不因言辞而举荐人",
+      "definition_en": "not to promote a person solely on the basis of his words",
+      "evidence_passage_ids": [
+        "LY15.22"
+      ]
+    }
+  ],
+  "next_passage_ids": [],
+  "decision_reason_zh": "本轮已完成所有可追溯的义项，无需进一步补查。"
+}
