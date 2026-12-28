@@ -1,0 +1,123 @@
+{
+  "method": "direct",
+  "provider": "vercel_ai_gateway",
+  "run_id": "20261228T163648_592881Z",
+  "words": [
+    "而",
+    "君",
+    "與",
+    "問",
+    "知",
+    "言",
+    "仁",
+    "得",
+    "下",
+    "後",
+    "欲",
+    "諸",
+    "居",
+    "德",
+    "過",
+    "使",
+    "非",
+    "生",
+    "上",
+    "師",
+    "直",
+    "中",
+    "將",
+    "朝",
+    "疾",
+    "亡",
+    "舉",
+    "多",
+    "忠",
+    "說"
+  ],
+  "requested_model": "openai/gpt-5",
+  "model_info": {
+    "id": "openai/gpt-5",
+    "object": "model",
+    "created": 1755815280,
+    "released": 1754524800,
+    "owned_by": "openai",
+    "name": "GPT-5",
+    "description": "GPT-5 is OpenAI's flagship language model that excels at complex reasoning, broad real-world knowledge, code-intensive, and multi-step agentic tasks.",
+    "context_window": 400000,
+    "max_tokens": 128000,
+    "type": "language",
+    "zdr": "all",
+    "audited_zdr": "all",
+    "strict_audited_zdr": "none",
+    "no_training": "all",
+    "tags": [
+      "file-input",
+      "implicit-caching",
+      "reasoning",
+      "tool-use",
+      "vision",
+      "web-search",
+      "structured-output"
+    ],
+    "supported_specifications": [
+      "v2",
+      "v3",
+      "v4"
+    ],
+    "modalities": {
+      "input": [
+        "text",
+        "image",
+        "pdf"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "supported_parameters": [
+      "max_tokens",
+      "stop",
+      "tools",
+      "tool_choice",
+      "reasoning",
+      "include_reasoning",
+      "response_format",
+      "structured_outputs"
+    ],
+    "temperature": false,
+    "reasoning_options": [
+      {
+        "type": "effort",
+        "values": [
+          "minimal",
+          "low",
+          "medium",
+          "high"
+        ]
+      }
+    ],
+    "knowledge": "2024-09-30",
+    "pricing": {
+      "input": "0.00000125",
+      "output": "0.00001",
+      "input_cache_read": "0.00000013",
+      "web_search": "14"
+    }
+  },
+  "endpoint": "https://ai-gateway.vercel.sh/v1/chat/completions",
+  "reasoning_effort": "low",
+  "max_completion_tokens": 4096,
+  "providerOptions": {
+    "gateway": {
+      "only": [
+        "azure"
+      ]
+    }
+  },
+  "targets_sha256": "be04cad60eab495a498e1a4bc8fbaadea0aece7a73a9f803dd5679bfc85eaa32",
+  "targets_file": "data/splits/target_words_main_30.json",
+  "scope": "Analects",
+  "supplied_passages": [],
+  "review_status": "unreviewed",
+  "note": "Same messages and entry schema as Qwen; model/version metadata is provider-reported."
+}
