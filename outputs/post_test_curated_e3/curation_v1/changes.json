@@ -1,0 +1,180 @@
+[
+  {
+    "word": "得",
+    "action": "revise_sense",
+    "sense_id": "S1",
+    "example_ids": [
+      "LY12.21_得_01"
+    ],
+    "old": {
+      "definition_zh": "获得，得到",
+      "definition_en": "to obtain, to get"
+    },
+    "new": {
+      "definition_zh": "获得，得到；收获，成功",
+      "definition_en": "to obtain, to get; to gain, to reap reward or success"
+    }
+  },
+  {
+    "word": "諸",
+    "action": "revise_sense",
+    "sense_id": "S1",
+    "example_ids": [
+      "LY03.11_諸_01",
+      "LY19.12_諸_01"
+    ],
+    "old": {
+      "definition_zh": "代词，表示'之于'，用于动词前，相当于'到'或'对'。",
+      "definition_en": "A pronoun meaning 'to' or 'for', used before a verb, equivalent to 'to' or 'for'."
+    },
+    "new": {
+      "definition_zh": "「之於」的合音（代词「之」+ 介词「於」）",
+      "definition_en": "contraction of zhī yú (之於): 'it/this to/in/on'"
+    }
+  },
+  {
+    "word": "諸",
+    "action": "revise_sense",
+    "sense_id": "S2",
+    "example_ids": [
+      "LY06.04_諸_01"
+    ],
+    "old": {
+      "definition_zh": "代词，表示'之乎'，用于句末，表示疑问或反问。",
+      "definition_en": "A pronoun meaning 'how' or 'is it not', used at the end of a sentence for questioning or rhetorical purposes."
+    },
+    "new": {
+      "definition_zh": "「之乎」的合音（代词「之」+ 疑问/反问语气词「乎」，用于句末）",
+      "definition_en": "sentence-final contraction of zhī hū (之乎): object pronoun 'it' + interrogative/rhetorical particle"
+    }
+  },
+  {
+    "word": "居",
+    "action": "revise_sense",
+    "sense_id": "S2",
+    "example_ids": [
+      "LY06.01_居_02"
+    ],
+    "old": {
+      "definition_zh": "处于某种状态或位置",
+      "definition_en": "to be in a state or position"
+    },
+    "new": {
+      "definition_zh": "处在某种状态或位置；守持，居心",
+      "definition_en": "to be in a state or position; to hold to, to cherish in mind"
+    }
+  },
+  {
+    "word": "居",
+    "action": "revise_sense",
+    "sense_id": "S1",
+    "example_ids": [
+      "LY13.19_居_01"
+    ],
+    "old": {
+      "definition_zh": "居住，安身之处",
+      "definition_en": "to dwell, to reside"
+    },
+    "new": {
+      "definition_zh": "居住，停留；闲居，日常居家",
+      "definition_en": "to dwell, to reside; in retirement or private daily life"
+    }
+  },
+  {
+    "word": "上",
+    "action": "revise_sense",
+    "sense_id": "S2",
+    "example_ids": [
+      "LY16.09_上_01"
+    ],
+    "old": {
+      "definition_zh": "地位高的人，上级",
+      "definition_en": "superior, person in high position"
+    },
+    "new": {
+      "definition_zh": "在上者，上位者；上等，最高级",
+      "definition_en": "superior, person in high position; the highest grade or class"
+    }
+  },
+  {
+    "word": "中",
+    "action": "revise_sense",
+    "sense_id": "S1",
+    "example_ids": [
+      "LY05.01_中_01",
+      "LY06.10_中_01",
+      "LY13.18_中_01"
+    ],
+    "old": {
+      "definition_zh": "中间，中心",
+      "definition_en": "middle, center"
+    },
+    "new": {
+      "definition_zh": "中间、中心；里面、之中；中途、半途",
+      "definition_en": "middle or center; inside or within; midway or halfway"
+    }
+  },
+  {
+    "word": "與",
+    "action": "add_sense",
+    "sense_id": "S5",
+    "example_ids": [
+      "LY09.29_與_01",
+      "LY09.29_與_04"
+    ],
+    "new": {
+      "definition_zh": "介词/连词，偕，和，同（与……一起）",
+      "definition_en": "with, together with (preposition/conjunction indicating accompaniment or shared action)"
+    }
+  },
+  {
+    "word": "得",
+    "action": "add_sense",
+    "sense_id": "S5",
+    "example_ids": [
+      "LY03.24_得_01",
+      "LY05.18_得_01"
+    ],
+    "new": {
+      "definition_zh": "能，能够；得以",
+      "definition_en": "to be able to, to be permitted to, can"
+    }
+  },
+  {
+    "word": "說",
+    "action": "add_sense",
+    "sense_id": "S5",
+    "example_ids": [
+      "LY03.11_說_02",
+      "LY12.08_說_01"
+    ],
+    "new": {
+      "definition_zh": "学说，说法，解释，言论",
+      "definition_en": "explanation, account, doctrine, saying, words"
+    }
+  },
+  {
+    "word": "與",
+    "action": "add_usage_note",
+    "example_ids": [
+      "LY07.35_與_01"
+    ],
+    "note_en": "Construction/fixed frame: 與其……寧…… ('rather than ..., it would be better to ...'). Not a standalone verb; keep as a usage/construction note rather than adding a separate single-character sense."
+  },
+  {
+    "word": "下",
+    "action": "add_usage_note",
+    "example_ids": [
+      "LY03.11_下_01"
+    ],
+    "note_en": "Compound-specific: 天下 ('under Heaven', i.e., the realm/world/empire). Add a compound usage note under 下 rather than a standalone single-character sense."
+  },
+  {
+    "word": "師",
+    "action": "add_usage_note",
+    "example_ids": [
+      "LY19.19_師_01"
+    ],
+    "note_en": "Compound-specific official title: 士師 ('chief criminal judge / judicial officer'). Add a compound usage note under 師 rather than a new general single-character sense."
+  }
+]

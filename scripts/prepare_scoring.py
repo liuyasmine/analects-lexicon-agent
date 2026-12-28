@@ -20,7 +20,6 @@ OUTPUT_COLUMNS = [
     "bnu_sense_id", "reference_meaning_zh", "method", "model", "run_id",
     "generated_senses_en", "matching_sense_id", "coverage_score_0_1_2",
     "error_type", "reviewer_notes",
-    "generated_senses_zh", "reference_status",
 ]
 
 
@@ -179,11 +178,6 @@ def main():
                 "coverage_score_0_1_2": "",
                 "error_type": "",
                 "reviewer_notes": "",
-                "generated_senses_zh": " | ".join(
-                    f"{sense.get('sense_id', f'S{number}')}: {sense.get('definition_zh', '')}"
-                    for number, sense in enumerate(entry["senses"], start=1)
-                ),
-                "reference_status": "entered" if row["meaning_zh"].strip() else "pending",
             })
     print(f"Created {len(annotation_rows)} {args.split} scoring rows in {output}")
     print("Human reviewers must fill matching_sense_id, coverage_score_0_1_2, and error notes.")

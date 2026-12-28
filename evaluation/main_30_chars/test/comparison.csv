@@ -1,0 +1,4 @@
+﻿method,evaluated_words,test_occurrences,score_2,score_1,score_0,exact_coverage,total_points,max_points
+qwen_direct,28,78,55,13,10,0.7051282051282052,123,156
+qwen_fixed_retrieval,28,78,59,12,7,0.7564102564102564,130,156
+qwen_agent_1rev,28,78,54,12,12,0.6923076923076923,120,156

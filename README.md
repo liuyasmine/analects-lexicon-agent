@@ -58,7 +58,7 @@ Saved lexicons + construction passages -> read-only web demonstration
 
 The generation and reference-annotation branches are separate. Researchers can prepare reference meanings while model runs are in progress, without consulting generated entries. The web interface can display saved results before evaluation is complete; it does not generate entries or fill scores. This pipeline is a workflow overview, not an automatic script that launches all models.
 
-**For the current project copy, cleaning, splitting, target selection and blank evaluation preparation have already been done.** Continue with the remaining model runs and human annotation; routine generation does not require rerunning data preparation.
+**For the current project copy, cleaning, splitting, target selection, three Qwen runs and the 78-example human evaluation have been completed.** The post-test human-curated E3 lexicon is kept separately from the original held-out comparison. Do not rerun data preparation or model generation merely to display the saved results.
 
 ## Data and target selection
 
@@ -187,7 +187,7 @@ analects-lexicon-agent-main/
 │   ├── prepare_scoring.py         # Join real generated entries with human reference meanings
 │   ├── prepare_resource_review.py # Optional sense-correctness and citation-support review sheets
 │   ├── summarize_scores.py        # Summarize completed human scores overall and per character
-│   ├── index_runs.py              # Build a catalogue of saved runs, without judging meanings
+│   ├── build_post_test_lexicon.py  # Build the separate human-curated E3 resource
 │   └── run_ui.py                  # Start the read-only local UI/API; choose a free port and open browser
 ├── web/
 │   ├── __init__.py                # Python package marker
@@ -214,9 +214,10 @@ The remaining Python files support generation, human evaluation, preparation/rep
 |---|---|---|
 | Main generation | `run_vercel_gpt5_direct.py`, `run_qwen_direct.py`, `run_qwen_fixed_retrieval.py`, `run_qwen_agent.py` | E1–E4; run each needed condition separately |
 | Main evaluation | `prepare_evaluation.py`, `prepare_scoring.py`, `summarize_scores.py` | Prepare reference/scoring sheets and summarize human judgments |
+| Post-test curation | `build_post_test_lexicon.py` | Build a separate human-curated E3 resource from the completed review sheet |
 | Interface and shared code | `run_ui.py`, `experiment_paths.py`, `web/__init__.py`, `web/server.py`, `web/store.py` | Start the interface, identify methods and read saved artifacts |
 | Preparation/reproduction | `clean_analects.py`, `split_data.py`, `select_main_targets.py` | Retained to document and reproduce the supplied data; not repeated for routine model runs |
-| Optional utilities | `index_runs.py`, `prepare_resource_review.py` | Run catalogue and separate Agent sense/citation review |
+| Optional review | `prepare_resource_review.py` | Prepare separate Agent sense/citation review sheets if that evaluation is undertaken |
 | Alternative E1 route | `run_azure_gpt5_direct.py` | Azure alternative to the selected Vercel route; not an extra method |
 
 ### Selection, reference annotations and human scores
@@ -228,15 +229,21 @@ evaluation/
 │   │   ├── candidates.csv         # All 73 eligible characters, ranks, variants and selection flags
 │   │   ├── manifest.json          # Sampling rule, inputs, software versions and reference mappings
 │   │   └── METHOD.md              # Short selection-protocol explanation
-│   └── test/
+│   ├── test/
 │       ├── README.md              # Instructions for reference annotation and coverage scoring
 │       ├── test_occurrences.csv   # All 253 target occurrences in the test split
-│       ├── reference_annotations.csv # 78 selected occurrences; humans enter contextual meanings
+│       ├── reference_annotations.csv # 78 selected occurrences with jointly reviewed meanings
 │       ├── bnu_candidate_senses.csv # Original reference candidates and source-row pointers
 │       ├── manifest.json          # Frozen sample IDs, source hashes and preparation metadata
-│       ├── scoring_qwen_direct_template.csv # E2 blank scoring-layout preview
-│       ├── scoring_qwen_fixed_retrieval_template.csv # E3 blank scoring-layout preview
-│       └── scoring_qwen_agent_1rev_template.csv # E4 blank scoring-layout preview
+│       ├── scoring_qwen_direct.csv # Completed E2 human scores
+│       ├── scoring_qwen_fixed_retrieval.csv # Completed E3 human scores
+│       ├── scoring_qwen_agent_1rev.csv # Completed E4 human scores
+│       ├── comparison.csv        # Overall E2/E3/E4 score summary
+│       └── comparison_by_word.csv # Per-character score summary
+│   └── post_test/
+│       ├── candidate_review.csv  # Joint decisions on E3 test scores of 0 or 1
+│       ├── manifest.json         # Input hashes and review provenance
+│       └── README.md             # Post-test curation procedure and limitations
 └── pilot_2_chars/
     ├── dev/
     │   ├── dev_occurrences.csv    # Pilot development occurrences
@@ -261,7 +268,7 @@ evaluation/
         └── scoring_qwen_agent_1rev.csv # Preserved pilot test scores for E4
 ```
 
-The main `*_template.csv` files are layout previews, not completed scoring results. E1 scoring is generated from a real GPT output when available; no GPT answer or score is prefilled. The scoring commands below create `scoring_gpt5_direct.csv`, `scoring_qwen_direct.csv`, `scoring_qwen_fixed_retrieval.csv` and `scoring_qwen_agent_1rev.csv` after their prerequisites are ready.
+The E2/E3/E4 scoring sheets are completed human judgments, not blank templates. E1 scoring will be prepared from a real GPT-5 run when available; no GPT-5 answer or score is prefilled. The scoring command below is an example for creating a new sheet and does not need to be rerun for the completed Qwen results.
 
 ### Generated model runs
 
@@ -269,11 +276,11 @@ Each run has a new timestamped directory. The following path patterns describe r
 
 | Path or filename pattern | Purpose |
 |---|---|
-| `outputs/run_index.csv` | Derived catalogue: experiment, method, model, saved/planned targets and paths |
 | `outputs/gpt5_direct/<run_id>/` | Created by a real E1 run through the selected provider |
 | `outputs/qwen_direct/<run_id>/` | E2 runs |
 | `outputs/qwen_fixed_retrieval/<run_id>/` | E3 runs |
 | `outputs/qwen_agent/<run_id>/` | E4 runs and preserved historical pilot attempts |
+| `outputs/post_test_curated_e3/curation_v1/` | Separate, partially human-curated E3 lexicon and change log; no independent test score |
 | `config.json` | Requested targets, model/provider metadata and generation settings |
 | `lexicon.jsonl` | Saved entries with Chinese/English definitions and original review status |
 | `NN_request.json`, `NN_response.json` | Exact request and raw response for one target |
@@ -348,17 +355,11 @@ python3 scripts/run_qwen_agent.py --targets data/splits/target_words_main_30.jso
 
 E1 makes provider API requests and requires an account with access. See [PROVIDERS](docs/PROVIDERS.md) for environment variables and the alternative Azure route. Keep keys out of project files and saved artifacts. E2–E4 require the local Ollama service. Check `options.num_ctx` in each Qwen run’s `config.json` before scoring.
 
-After a run, the optional catalogue command is:
-
-```bash
-python3 scripts/index_runs.py
-```
-
-It updates only the derived run index. Human answers and scores belong in `evaluation/`, not in `outputs/run_index.csv`.
+The interface reads saved run folders in `outputs/` directly. Human answers and scores belong in `evaluation/`.
 
 ### Reproducing preparation separately
 
-The current corpus, split, targets and blank reference sheets are already supplied. The following commands are for intentional reproduction in fresh destinations, not routine model runs:
+The current corpus, split, targets and completed reference sheets are already supplied. The following commands are for intentional reproduction in fresh destinations, not routine model runs:
 
 ```bash
 # Re-clean the supplied edition without replacing processed files.
@@ -417,15 +418,18 @@ In each scoring CSV, reviewers enter `matching_sense_id`, `coverage_score_0_1_2`
 
 ```bash
 python3 scripts/summarize_scores.py \
-  --scores evaluation/main_30_chars/test/scoring_gpt5_direct.csv \
-           evaluation/main_30_chars/test/scoring_qwen_direct.csv \
+  --scores evaluation/main_30_chars/test/scoring_qwen_direct.csv \
            evaluation/main_30_chars/test/scoring_qwen_fixed_retrieval.csv \
            evaluation/main_30_chars/test/scoring_qwen_agent_1rev.csv \
   --targets data/splits/target_words_main_30.json \
   --out evaluation/main_30_chars/test/comparison.csv
 ```
 
-The script creates `comparison.csv` for overall results and `comparison_by_word.csv` for per-character results. Use an unused output name. Omit uncompleted methods from a provisional summary and state that the planned comparison is incomplete. Final conclusions must use actual scored data, with unavailable coverage for 舉 and 多 distinguished from zero.
+The saved `comparison.csv` and `comparison_by_word.csv` contain the completed E2/E3/E4 Qwen comparison. E1 GPT-5 has no completed run or score. The main 0/1/2 exact-coverage results are E2 55/78, E3 59/78 and E4 54/78; 舉 and 多 have no test occurrences and are N/A, not zero.
+
+## Post-test human-curated resource
+
+After freezing the comparison, the team reviewed E3's 19 test occurrences scored 0 or 1. The [review sheet and provenance](evaluation/main_30_chars/post_test/README.md) record the human decisions, including one corrected reference annotation. `scripts/build_post_test_lexicon.py` produced a separate 30-character resource at `outputs/post_test_curated_e3/curation_v1/lexicon.jsonl`. It contains three added senses, seven revised senses and three usage notes. It is labelled as partially human-curated after test in the interface and has **no independent held-out score** on the same 78 examples. The original E3 model output and E2/E3/E4 scores remain frozen.
 
 ## Open the read-only interface
 
@@ -437,7 +441,7 @@ python3 scripts/run_ui.py
 
 The launcher starts at port 8000, tries the next port if occupied, and opens the default browser after startup. Use the actual address printed in the terminal. Keep that terminal open; press Ctrl+C to stop the service. `--no-browser` suppresses automatic browser opening.
 
-English is the default interface. Select **中文** for the Chinese view (`/?lang=zh`); **English** switches back. Chinese mode initially folds English definitions and translations into expandable sections. The main page has exactly the four E1–E4 method tabs. Missing results are labelled pending; the two-revision setting appears only in the pilot history section. After generating more entries, use **Refresh runs** to read the saved artifacts.
+English is the default interface. Select **中文** for the Chinese view (`/?lang=zh`); **English** switches back. Chinese mode initially folds English definitions and translations into expandable sections. The main page shows the four E1–E4 construction conditions and a separately labelled post-test human-curated E3 resource. The curated resource is not a fifth experimental method. Missing results are labelled pending; the two-revision setting appears only in the pilot history section. After generating more entries, use **Refresh runs** to read the saved artifacts.
 
 The interface does not call Qwen/GPT, require a model API key or write evaluation scores. It exposes construction-only search and passage retrieval through local HTTP endpoints. API documentation is at `/docs`, with the schema at `/openapi.json`. The batch Agent retains its in-process Python tool harness; a local resource API is not a claim that the Agent was rewritten to call HTTP. Detailed endpoint notes remain in [the archived UI guide](docs/archive/UI.md); use this README for current startup and installation commands.
 
@@ -454,4 +458,4 @@ The Markdown files are documentation; Python scripts do not need them to run. Us
 
 The separate UI, naming and pilot-history notes were moved into `docs/archive/` after their current operational guidance was consolidated here. They are retained for traceability, not additional documents to follow before every run. The local evaluation directory's README explains its CSV fields, and selection/METHOD.md records the frozen sampling rule.
 
-This README explains the project and its runnable workflow; it is not the finished coursework paper. The final report and conference-format paper still need the completed main evaluation, selected run IDs, actual costs/call counts, error analysis and appropriate limitations. No GPT result, Agent improvement, verified sense-precision rate or fully reviewed dictionary is claimed solely because the code and interface are present.
+This README explains the project and its runnable workflow; it is not the finished coursework paper. The final report and conference-format paper still need to incorporate the completed main evaluation, selected run IDs, actual costs/call counts, error analysis and appropriate limitations. No GPT result, Agent improvement, verified sense-precision rate or fully reviewed dictionary is claimed solely because the code and interface are present.

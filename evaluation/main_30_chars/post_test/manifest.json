@@ -1,0 +1,35 @@
+{
+  "stage": "post_test_human_curation",
+  "status": "candidate_review_only",
+  "base_method": "qwen_fixed_retrieval",
+  "base_run_id": "20261225T161329_218391Z",
+  "selection_rule": "Include E3-scored test occurrences with coverage score 0 or 1; these are candidates, not automatically new senses.",
+  "candidate_occurrences": 19,
+  "candidate_words": 9,
+  "scores": {
+    "0": 7,
+    "1": 12
+  },
+  "input_sha256": {
+    "scoring_qwen_fixed_retrieval.csv": "ef3383003d2f12e48be0050f6363851d978dfa4264f4a1f240367b86c0735bc3",
+    "reference_annotations.csv": "749d2200f9f1e47316ec8a9a7068007c4bb5866f2a425c1363e3b026595e0d66",
+    "base_lexicon.jsonl": "64d3c390d5e1e81b03b119cd4e33151cdd68fbc51fd7407b053ab987e8603a9f"
+  },
+  "evaluation_boundary": "The original E3 lexicon and its 78-row test scores are frozen. Any curated lexicon made from these test examples is a separate human-assisted resource and must not be rescored on the same 78 examples as a held-out result.",
+  "reference_correction": {
+    "example_id": "LY06.04_諸_01",
+    "reason": "Joint human review corrected the contraction from 之於 to sentence-final 之乎. BNU has no matching 之乎 candidate; ID changed to none. Existing human method scores were checked and retained.",
+    "old_file_sha256": {
+      "reference_annotations.csv": "e142edbf02a53f0c23ab557cbcd7932393d59a9a9a0ce48151ee1a80fed8bfb2",
+      "scoring_qwen_direct.csv": "5e9598ecd7520e6470b33c5a517bc20a4d47b50ae076cd9a9eea32088a999d95",
+      "scoring_qwen_fixed_retrieval.csv": "76b9cfd62e6494c13c0f68e81c916c8d2cf0586fad46ffc6e4b47bd94584e0dc",
+      "scoring_qwen_agent_1rev.csv": "e225e4f82b31151c34d7f66e1b30d84d581ee876c8dd1922ef56d4a41d38e7cc"
+    },
+    "new_file_sha256": {
+      "reference_annotations.csv": "749d2200f9f1e47316ec8a9a7068007c4bb5866f2a425c1363e3b026595e0d66",
+      "scoring_qwen_direct.csv": "69df4767afee97ab080cbd3a1836c2926cb36e1b6f4fecb4c20f93bf7399597e",
+      "scoring_qwen_fixed_retrieval.csv": "ef3383003d2f12e48be0050f6363851d978dfa4264f4a1f240367b86c0735bc3",
+      "scoring_qwen_agent_1rev.csv": "b7bb69f5d4c9bb1d25673c5f106146a663caeaed0c2c96ed6385ba6bc82b8adf"
+    }
+  }
+}

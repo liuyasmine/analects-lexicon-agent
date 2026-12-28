@@ -18,6 +18,10 @@ METHODS = [
     {"id": "qwen_fixed_retrieval", "en": "Qwen — Fixed Retrieval", "zh": "Qwen固定检索后生成", "short": "E3"},
     {"id": "qwen_agent_1rev", "en": "Qwen Agent — Up to 1 Revision", "zh": "Qwen智能体（最多修订1次）", "short": "E4"},
 ]
+CURATED_METHODS = [
+    {"id": "post_test_curated_e3", "en": "Post-test human-curated E3",
+     "zh": "测试后人工修订词典（基于E3）", "short": "Curated", "post_test": True},
+]
 PILOT_ONLY_METHODS = [
     {"id": "qwen_agent_2rev", "en": "Historical Pilot — Up to 2 Revisions",
      "zh": "预实验历史：最多修订2次", "short": "", "history_only": True},
@@ -25,7 +29,7 @@ PILOT_ONLY_METHODS = [
 
 
 def methods_for(experiment):
-    return METHODS + (PILOT_ONLY_METHODS if experiment == PILOT else [])
+    return METHODS + (CURATED_METHODS if experiment == MAIN else PILOT_ONLY_METHODS)
 
 
 def canonical_experiment(name):

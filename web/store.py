@@ -7,7 +7,7 @@ from pathlib import Path
 from opencc import OpenCC
 
 from scripts.experiment_paths import (
-    MAIN, PILOT, TARGET_FILES, METHODS, PILOT_ONLY_METHODS, methods_for, run_experiment,
+    MAIN, PILOT, TARGET_FILES, METHODS, CURATED_METHODS, PILOT_ONLY_METHODS, methods_for, run_experiment,
 )
 
 
@@ -100,6 +100,7 @@ class ProjectStore:
                              "method_ids": [item["id"] for item in methods_for(key)]}
                             for key, words in self.targets.items()],
             "methods": METHODS,
+            "curated_methods": CURATED_METHODS,
             "pilot_methods": PILOT_ONLY_METHODS,
             "runs": [self.public_run(run) for run in self.runs()],
             "discovery_chapters": len(self.discovery),
@@ -126,7 +127,7 @@ class ProjectStore:
 
     def entry(self, word, experiment, method, run_id=None):
         word = self.resolve_word(word, experiment)
-        if method not in {item["id"] for item in METHODS + PILOT_ONLY_METHODS}:
+        if method not in {item["id"] for item in METHODS + CURATED_METHODS + PILOT_ONLY_METHODS}:
             raise ValueError("Unknown method.")
         run = self.select_run(experiment, method, word, run_id)
         entry = run["_entries"].get(word) if run else None

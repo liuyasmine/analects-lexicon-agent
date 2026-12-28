@@ -4,11 +4,11 @@ const copy = {
     pageTitle:'Classical Chinese–English Lexicon · The Analects',brand:'Analects',brandSub:'LEXICON AGENT',refresh:'Refresh runs',api:'Tool API ↗',apiDocs:'API docs ↗',sourceName:'James Legge',observability:'AGENT PROCESS',projectName:'Analects Lexicon Agent',
     readOnly:'Read-only · No model calls',experiment:'Experiment',targets:'target characters',chapters:'construction chapters',dataNote:'Saved provenance · Human scoring stays separate',
     browse:'Choose a character',inputLabel:'Enter one simplified or traditional target character',selectionNote:'30 characters sampled from 73 candidates by chapter-frequency group. Meanings still require review.',
-    whyCompare:'One character. Four construction methods.',comparisonNote:'This page reads saved experiments. Switching methods does not generate text or spend API credits.',
+    whyCompare:'One character. Four construction methods plus a separate curated resource.',comparisonNote:'The post-test human-curated lexicon is not a fifth held-out experiment. Switching entries makes no model calls.',
     run:'Saved run',loading:'Reading saved artifacts…',evidenceEyebrow:'SOURCE & CONTEXT',evidence:'Evidence & construction corpus',cited:'Recorded context',corpus:'Browse construction examples',
     trace:'Retrieval & revision trace',footer:'Published translations provide chapter context, not verified word alignment. Model outputs are not human-verified entries.',
     formal:'Main Experiment (30 Characters)',pilot:'Pilot Experiment (2 Characters: 道, 信)',placeholder:'One character, e.g. 问',query:'Look up',notRun:'Not run yet',saved:'saved',noRun:'No saved run',
-    autoRun:'Latest saved run containing this character',senses:'proposed senses',unreviewed:'Not human-reviewed',reviewed:'Recorded review status',senseLabel:'Model-proposed sense',export:'Export JSON',
+    autoRun:'Latest saved run containing this character',senses:'senses',unreviewed:'Not human-reviewed',reviewed:'Recorded review status',curated:'Partially human-curated after test',senseLabel:'Original model sense',addedSense:'Human-added after test',revisedSense:'Human-revised after test',usageNotes:'Post-test usage notes',export:'Export JSON',
     info:'Experiment details',model:'Model',context:'Requested context window',revisionLimit:'Maximum revisions',pendingTitle:'No saved result for this method yet',
     pendingBody:'You can inspect another method now. When a batch finishes, use “Refresh runs” to read its saved entries.',
     notSavedTitle:'This run has not saved this character',notSavedBody:'The directory may contain only part of a batch. Choose another run, or refresh after the batch finishes.',
@@ -33,11 +33,11 @@ const copy = {
     pageTitle:'古汉语—英语双语词典 · 论语',brand:'论语',brandSub:'词典构建助手',refresh:'刷新结果',api:'工具接口 ↗',apiDocs:'接口说明 ↗',sourceName:'理雅各',observability:'智能体构建过程',projectName:'论语词典构建助手',
     readOnly:'只读查看 · 不调用模型',experiment:'实验范围',targets:'个目标字',chapters:'个构建集章节',dataNote:'保留来源记录，人工评分独立进行',
     browse:'选择目标字',inputLabel:'输入一个简体或繁体目标字',selectionNote:'从73个候选字中，按构建集章频分组抽取30字。词义仍需人工核查。',
-    whyCompare:'同一个字，四种构建方法',comparisonNote:'这里展示已保存的实验结果。切换方法不会重新生成词条，也不消耗模型额度。',
+    whyCompare:'同一个字，四种构建方法及单独的人工修订词典',comparisonNote:'测试后人工修订版不是第五个留出测试实验；切换词条不会调用模型。',
     run:'运行记录',loading:'正在读取已保存结果……',evidenceEyebrow:'来源与上下文',evidence:'证据与构建集',cited:'本次词条的上下文',corpus:'浏览构建集用例',
     trace:'检索与修订过程',footer:'理雅各译文提供整章上下文，不是已核验的逐词对齐。模型输出不等于人工确认。',
     formal:'主实验（30字）',pilot:'预实验（2字：道、信）',placeholder:'输入单字，例如“问”',query:'查询',notRun:'待运行',saved:'已保存',noRun:'尚无运行记录',
-    autoRun:'最近包含该字的已保存记录',senses:'个候选义项',unreviewed:'未人工复核',reviewed:'已有复核状态记录',senseLabel:'模型提出的义项',export:'导出词条文件',
+    autoRun:'最近包含该字的已保存记录',senses:'个义项',unreviewed:'未人工复核',reviewed:'已有复核状态记录',curated:'测试后部分人工修订',senseLabel:'原模型义项',addedSense:'测试后人工新增',revisedSense:'测试后人工修改',usageNotes:'测试后用法说明',export:'导出词条文件',
     info:'实验信息',model:'模型',context:'请求的上下文长度',revisionLimit:'最多修订次数',pendingTitle:'该方法尚无已保存结果',
     pendingBody:'可以先查看其他方法。批量运行完成后，点击“刷新结果”读取新词条。',
     notSavedTitle:'本次运行尚未保存该字',notSavedBody:'当前目录可能只包含部分结果。请选择其他运行记录，或在运行结束后刷新。',
@@ -78,7 +78,7 @@ async function api(path, options) {
 function showError(message) {$('error').textContent=message||'';$('error').hidden=!message;}
 function words() {return state.catalog?.experiments.find(item=>item.id===state.experiment)?.words || [];}
 function runs() {return (state.catalog?.runs||[]).filter(run=>run.experiment===state.experiment&&run.method===state.method);}
-function availableMethods() {return [...(state.catalog?.methods||[]),...(state.experiment==='pilot_2_chars'?(state.catalog?.pilot_methods||[]):[])];}
+function availableMethods() {return [...(state.catalog?.methods||[]),...(state.experiment==='pilot_2_chars'?(state.catalog?.pilot_methods||[]):(state.catalog?.curated_methods||[]))];}
 
 function methodButton(method) {
   const methodRuns=state.catalog.runs.filter(run=>run.experiment===state.experiment&&run.method===method.id);
@@ -121,6 +121,9 @@ function renderControls() {
   });
   $('methodTabs').replaceChildren();
   state.catalog.methods.forEach(method=>$('methodTabs').append(methodButton(method)));
+  if(state.experiment==='main_30_chars'){
+    (state.catalog.curated_methods||[]).forEach(method=>$('methodTabs').append(methodButton(method)));
+  }
   $('pilotHistory').hidden=state.experiment!=='pilot_2_chars';
   $('pilotHistoryMethods').replaceChildren();
   if(state.experiment==='pilot_2_chars'){
@@ -157,8 +160,9 @@ function renderEntry() {
   const header=node('div','entry-header');header.append(node('div','entry-character',data.word));
   const title=node('div','entry-title');title.append(node('h2','',`${senses.length} ${t('senses')}`));
   const sub=node('div','entry-sub');sub.append(node('span','',methodName()),node('span','','·'),node('span','',entry.model||data.run.model));
+  const curated=state.method==='post_test_curated_e3';
   const reviewed=['reviewed','verified','human_verified'].includes(entry.review_status);
-  sub.append(node('span','badge'+(reviewed?' reviewed':''),t(reviewed?'reviewed':'unreviewed')));title.append(sub);header.append(title);
+  sub.append(node('span','badge'+(reviewed||curated?' reviewed':''),t(curated?'curated':reviewed?'reviewed':'unreviewed')));title.append(sub);header.append(title);
   const download=node('button','export-button',t('export'));download.type='button';download.onclick=()=>{
     const url=URL.createObjectURL(new Blob([JSON.stringify(entry,null,2)],{type:'application/json'}));
     const link=node('a');link.href=url;link.download=`${data.word}_${state.method}_${data.run.run_id}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -166,7 +170,8 @@ function renderEntry() {
   const list=node('div','sense-list');
   senses.forEach((sense,index)=>{
     const card=node('article','sense-card');const top=node('div','sense-top');
-    top.append(node('span','sense-id',sense.sense_id||`S${index+1}`),node('span','sense-kicker',t('senseLabel')));
+    const senseType=sense.curation_action==='added_after_test'?'addedSense':sense.curation_action==='revised_after_test'?'revisedSense':'senseLabel';
+    top.append(node('span','sense-id',sense.sense_id||`S${index+1}`),node('span','sense-kicker',t(senseType)));
     (sense.evidence_passage_ids||[]).forEach(id=>{
       const link=node('button','citation-link',id);link.type='button';link.onclick=()=>{
         state.view='cited';renderEvidence();const target=document.getElementById('passage-'+id.replaceAll('.','-'));
@@ -177,6 +182,11 @@ function renderEntry() {
   });
   if(!senses.length)list.append(node('p','context-notice',t('noSenses')));
   panel.append(list);
+  if(curated && (entry.post_test_usage_notes||[]).length){
+    const notes=node('section','sense-list');notes.append(node('h3','',t('usageNotes')));
+    entry.post_test_usage_notes.forEach(item=>notes.append(node('p','context-notice',item.note_en)));
+    panel.append(notes);
+  }
   const details=node('details','run-details');details.append(node('summary','',t('info')));
   const facts=node('dl');[[t('run'),data.run.run_id],[t('model'),data.run.model],[t('context'),data.run.num_ctx??'—'],[t('revisionLimit'),data.run.max_revisions??'—']].forEach(([label,value])=>{facts.append(node('dt','',label),node('dd','',value));});
   details.append(facts);panel.append(details);
