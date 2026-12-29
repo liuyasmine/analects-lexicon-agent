@@ -49,6 +49,30 @@ def make_request(word, passages):
     context = "\n\n".join(
         f"[{row['passage_id']}] 古文：{row['zh']}\n英译：{row['en']}" for row in passages
     )
+    # English translation for reference (paper appendix)
+    # Create a Classical Chinese–English dictionary entry for the target word “[target]”
+    # in the Analects.
+    #
+    # The passages below were obtained through a single fixed retrieval step. They
+    # contain the original Classical Chinese text of the Analects and James Legge's
+    # English translation. Use only these chapters to list the distinct senses of the
+    # target word that they support. These chapters may not cover every use in the
+    # Analects.
+    #
+    # For each sense, give a brief explanation in modern Chinese and a corresponding
+    # brief English definition. Do not list synonymous paraphrases as separate senses.
+    #
+    # Use the English translation to help you understand the context. Do not treat the
+    # translation of an entire sentence as the meaning of the target word. Do not use
+    # any other corpora, dictionaries, or retrieval tools. Do not write example
+    # sentences, quotations, chapter numbers, or references.
+    #
+    # Omit any senses you are unsure of. If you cannot propose any senses, return an
+    # empty array in senses.
+    #
+    # Return only JSON conforming to the following schema: [schema].
+    #
+    # Retrieved chapters: [bilingual passages].
     prompt = (
         f"请为《论语》中的目标词“{word}”生成一个古汉语—英语双语词条。\n"
         "下面是一次固定检索得到的《论语》古文和 James Legge 英译。只根据这些章节，"

@@ -39,6 +39,9 @@ SCHEMA = {
     "required": ["word", "senses"],
     "additionalProperties": False,
 }
+# English translation for reference (paper appendix)
+# You are an assistant compiling a dictionary of Classical Chinese. Follow the specified
+# JSON format, distinguish between senses, and do not invent evidence.
 SYSTEM = "你是一名古汉语词典编纂助手。按指定 JSON 格式回答，区分词义，不虚构证据。"
 
 
@@ -56,6 +59,23 @@ def save_json(path, value):
 
 def make_request(word):
     """Query each word independently, without carrying over earlier answers."""
+    # English translation for reference (paper appendix)
+    # Create a Classical Chinese–English dictionary entry for the target word “[target]”
+    # in the Analects.
+    #
+    # Rely on your existing knowledge. List only the distinct senses that you believe
+    # occur in the Analects.
+    #
+    # For each sense, give a brief explanation in modern Chinese and a corresponding
+    # English definition. Do not list synonymous paraphrases as separate senses.
+    #
+    # No corpus is provided for this task, and no retrieval tools are used. Do not write
+    # example sentences, quotations, chapter numbers, or references.
+    #
+    # Omit any senses you are unsure of. If you cannot propose any senses, return an
+    # empty array in senses.
+    #
+    # Return only JSON conforming to the following schema: [schema].
     prompt = (
         f"请为《论语》中的目标词“{word}”生成一个古汉语—英语双语词条。\n"
         "依靠你已有的知识，只列出你认为在《论语》中使用的不同词义。\n"

@@ -73,13 +73,60 @@ def make_request(word, seen, previews, previous, budget):
         {"senses": previous["senses"]}, ensure_ascii=False
     )
     if budget:
+        # English translation for reference (paper appendix)
+        # The previous entry field reads “ None. This is the first attempt to propose
+        # senses.” The program inserts the following instruction and supplies the
+        # previews.
+        #
+        # You may select between zero and four new passage IDs from the candidate
+        # previews for further examination. Prioritize contrasting contexts that might
+        # reveal a new sense, distinguish existing senses, or challenge a proposed
+        # interpretation. If the current evidence is sufficient, you may return an empty
+        # array and stop.
         next_instruction = (
             f"你可以从候选预览中选择 0 到 {budget} 个新的 passage_id 进一步核查。"
             "优先选看起来可能增加、区分或推翻现有义项的不同语境。"
             "如果当前证据已经足够，也可以选择空数组并停止。"
         )
     else:
+        # English translation for reference (paper appendix)
+        # When the agent requests more passages, the program supplies the previous draft
+        # and all chapters read in full. It omits the previews and inserts the following
+        # instruction.
+        #
+        # You must complete the entry in this round. Return an empty array in
+        # next_passage_ids.
         next_instruction = "本轮必须完成词条；next_passage_ids 返回空数组。"
+    # English translation for reference (paper appendix)
+    # Create a Classical Chinese–English dictionary entry for the target character
+    # “[target]” in the Analects so that each sense can be traced to its source. Use
+    # only the passages from the Analects that you have already read below and James
+    # Legge's English translations as evidence for the senses. Use the English
+    # translation only to help you understand the context. Do not treat the translation
+    # of an entire sentence as the meaning of the character.
+    #
+    # For each sense, give brief definitions in modern Chinese and English. In
+    # evidence_passage_ids, list at least one ID of a chapter you have read that
+    # genuinely supports the sense. Do not cite candidate previews or unread chapters as
+    # evidence.
+    #
+    # Distinguish different meanings, merge synonymous paraphrases, and remove
+    # unsupported guesses. Do not use other corpora, dictionaries, the development set,
+    # or the test set.
+    #
+    # Previous entry: [previous draft].
+    #
+    # [Instruction for the current round.]
+    #
+    # In decision_reason_zh, briefly explain in one sentence why you chose to search
+    # further or stop in this round. No detailed reasoning is required.
+    #
+    # Return only JSON conforming to the following schema: [schema].
+    #
+    # Full chapters already read: [bilingual passages].
+    #
+    # Optional previews of candidates from the construction set (only for deciding what
+    # to read next): [Chinese previews].
     prompt = (
         f"请为《论语》中的目标字“{word}”建立可追溯的古汉语—英语词条。"
         "只能使用下列已查看的《论语》古文及 James Legge 英译作为义项证据。"
@@ -203,6 +250,20 @@ def run_word(word, rows, by_id, max_revisions, output, index):
                 while (output / f"{stem}_request.json").exists():
                     stem += "_retry"
                 request = make_request(word, seen, previews, previous, budget)
+                # English translation for reference (paper appendix)
+                # If a citation fails validation, the program appends the following
+                # instruction to the prompt for that round.
+                #
+                # The citations in your previous response were invalid. Check the draft
+                # below again and return the complete corrected entry. For each sense,
+                # cite only the IDs of chapters you have read in full. Do not repeat IDs
+                # or use previews as evidence. Delete any sense that lacks sufficient
+                # support. If you need to examine further chapters, put the new chapter
+                # IDs only in next_passage_ids.
+                #
+                # Chapter IDs already read: [IDs].
+                #
+                # Original draft: [response with invalid citations].
                 request["messages"][1]["content"] += (
                     "\n上次回答的引用无效。请重新核对以下草稿，完整返回修正后的词条。"
                     "每个义项只引用已读全文的章号，不重复，也不要把预览当成证据。"
