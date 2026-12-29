@@ -2,13 +2,13 @@ const copy = {
   en: {
     welcome:'Welcome to the Analects Lexicon Agent',title:'Classical Chinese–English Lexicon',subtitle:'A lexicon-construction project focused on The Analects, a Classical Chinese text compiled more than 2,000 years ago. Explore saved entries, their source passages and the Agent’s revision history.',
     pageTitle:'Classical Chinese–English Lexicon · The Analects',brand:'Analects',brandSub:'LEXICON AGENT',refresh:'Refresh runs',api:'Tool API ↗',apiDocs:'API docs ↗',sourceName:'James Legge',observability:'AGENT PROCESS',projectName:'Analects Lexicon Agent',
-    readOnly:'Read-only · No model calls',experiment:'Experiment',targets:'target characters',chapters:'construction chapters',dataNote:'Saved provenance · Human scoring stays separate',
+    readOnly:'Read-only · No model calls',experiment:'Experiment',targets:'target characters',chapters:'construction chapters',dataNote:'View human evaluation ↓',
     browse:'Choose a character',inputLabel:'Enter one simplified or traditional target character',selectionNote:'30 characters sampled from 73 candidates by chapter-frequency group. Meanings still require review.',
     whyCompare:'One character. Four construction methods plus a separate curated resource.',comparisonNote:'The post-test human-curated lexicon is not a fifth held-out experiment. Switching entries makes no model calls.',
     run:'Saved run',loading:'Reading saved artifacts…',evidenceEyebrow:'SOURCE & CONTEXT',evidence:'Evidence & construction corpus',cited:'Recorded context',corpus:'Browse construction examples',
     trace:'Retrieval & revision trace',footer:'Published translations provide chapter context, not verified word alignment. Model outputs are not human-verified entries.',
     formal:'Main Experiment (30 Characters)',pilot:'Pilot Experiment (2 Characters: 道, 信)',placeholder:'One character, e.g. 问',query:'Look up',notRun:'Not run yet',saved:'saved',noRun:'No saved run',
-    autoRun:'Latest saved run containing this character',senses:'senses',unreviewed:'Not human-reviewed',reviewed:'Recorded review status',curated:'Partially human-curated after test',senseLabel:'Original model sense',addedSense:'Human-added after test',revisedSense:'Human-revised after test',usageNotes:'Post-test usage notes',export:'Export JSON',
+    autoRun:'Latest saved run containing this character',senses:'senses',reviewed:'Recorded review status',curated:'Partially human-curated after test',senseLabel:'Original model sense',addedSense:'Human-added after test',revisedSense:'Human-revised after test',usageNotes:'Post-test usage notes',export:'Export JSON',
     info:'Experiment details',model:'Model',context:'Requested context window',revisionLimit:'Maximum revisions',pendingTitle:'No saved result for this method yet',
     pendingBody:'You can inspect another method now. When a batch finishes, use “Refresh runs” to read its saved entries.',
     notSavedTitle:'This run has not saved this character',notSavedBody:'The directory may contain only part of a batch. Choose another run, or refresh after the batch finishes.',
@@ -31,13 +31,13 @@ const copy = {
   zh: {
     welcome:'欢迎使用《论语》词典构建助手',title:'古汉语—英语双语词典',subtitle:'以两千多年前逐步编集的《论语》为语料，展示词条、原文依据和智能体的修订过程。',
     pageTitle:'古汉语—英语双语词典 · 论语',brand:'论语',brandSub:'词典构建助手',refresh:'刷新结果',api:'工具接口 ↗',apiDocs:'接口说明 ↗',sourceName:'理雅各',observability:'智能体构建过程',projectName:'论语词典构建助手',
-    readOnly:'只读查看 · 不调用模型',experiment:'实验范围',targets:'个目标字',chapters:'个构建集章节',dataNote:'保留来源记录，人工评分独立进行',
+    readOnly:'只读查看 · 不调用模型',experiment:'实验范围',targets:'个目标字',chapters:'个构建集章节',dataNote:'查看人工评测 ↓',
     browse:'选择目标字',inputLabel:'输入一个简体或繁体目标字',selectionNote:'从73个候选字中，按构建集章频分组抽取30字。词义仍需人工核查。',
     whyCompare:'同一个字，四种构建方法及单独的人工修订词典',comparisonNote:'测试后人工修订版不是第五个留出测试实验；切换词条不会调用模型。',
     run:'运行记录',loading:'正在读取已保存结果……',evidenceEyebrow:'来源与上下文',evidence:'证据与构建集',cited:'本次词条的上下文',corpus:'浏览构建集用例',
     trace:'检索与修订过程',footer:'理雅各译文提供整章上下文，不是已核验的逐词对齐。模型输出不等于人工确认。',
     formal:'主实验（30字）',pilot:'预实验（2字：道、信）',placeholder:'输入单字，例如“问”',query:'查询',notRun:'待运行',saved:'已保存',noRun:'尚无运行记录',
-    autoRun:'最近包含该字的已保存记录',senses:'个义项',unreviewed:'未人工复核',reviewed:'已有复核状态记录',curated:'测试后部分人工修订',senseLabel:'原模型义项',addedSense:'测试后人工新增',revisedSense:'测试后人工修改',usageNotes:'测试后用法说明',export:'导出词条文件',
+    autoRun:'最近包含该字的已保存记录',senses:'个义项',reviewed:'已有复核状态记录',curated:'测试后部分人工修订',senseLabel:'原模型义项',addedSense:'测试后人工新增',revisedSense:'测试后人工修改',usageNotes:'测试后用法说明',export:'导出词条文件',
     info:'实验信息',model:'模型',context:'请求的上下文长度',revisionLimit:'最多修订次数',pendingTitle:'该方法尚无已保存结果',
     pendingBody:'可以先查看其他方法。批量运行完成后，点击“刷新结果”读取新词条。',
     notSavedTitle:'本次运行尚未保存该字',notSavedBody:'当前目录可能只包含部分结果。请选择其他运行记录，或在运行结束后刷新。',
@@ -109,6 +109,7 @@ function renderStrings() {
   showError('');
 }
 function renderControls() {
+  renderEvaluation();
   $('experiment').value=state.experiment;
   $('targetCount').textContent=words().length;$('gridCount').textContent=words().length;
   $('chapterCount').textContent=state.catalog.discovery_chapters;
@@ -152,6 +153,100 @@ function appendEnglish(parent, text, className='sense-en', label='showEnglish') 
   const details=node('details','translation-details');details.append(node('summary','',t(label)),paragraph);parent.append(details);
 }
 
+function senseExample(example) {
+  const zh=state.lang==='zh';
+  const labels=zh ? {
+    citation:'模型引用的构建集章节',
+    reviewed:'人工评分匹配的测试词例（2 分）',
+    partial:'人工评分部分匹配的测试词例（1 分）',
+    curation:'人工修订依据 · 测试集',
+    context:'构建集参考例句 · 仅匹配字形，未核实此义项',
+  } : {
+    citation:'Chapter cited by the model',
+    reviewed:'Human-scored test example · Exact match (2/2)',
+    partial:'Human-scored test example · Partial match (1/2)',
+    curation:'Example used in human curation · Test set',
+    context:'Construction example · Character match only, sense unverified',
+  };
+  const block=node('div','sense-example');
+  block.append(node('p','example-label',labels[example.kind]));
+  example.passages.forEach((row,index)=>{
+    const passage=node(index?'details':'div','example-passage');
+    const heading=node(index?'summary':'div','example-source',row.passage_id+' · '+(zh?'理雅各英译':'James Legge'));
+    const original=node('p','original-text');
+    if(row.zh.includes('⟦')){
+      const [before,rest]=row.zh.split('⟦');
+      const [target,after]=rest.split('⟧');
+      original.append(before,node('mark','',target),after);
+    }else{
+      markText(original,row.zh,state.word);
+    }
+    passage.append(heading,original,node('p','translation-text',row.en));
+    block.append(passage);
+  });
+  return block;
+}
+
+
+$('evaluationLink').onclick=()=>{$('evaluation').open=true;};
+function renderEvaluation(){
+  const panel=$('evaluation');
+  const scores=state.scores;
+  panel.hidden=state.experiment!=='main_30_chars'||!scores?.overall.length||!scores.rows.length;
+  $('evaluationLink').hidden=panel.hidden;
+  if(panel.hidden)return;
+  const zh=state.lang==='zh', methods=state.catalog.methods;
+  const overall=scores.overall;
+  const first=overall[0];
+  const summary=$('evalSummary');
+  summary.replaceChildren(document.createTextNode(zh?'人工评测结果':'Human evaluation'),
+    node('span','',zh?`${first.evaluated_words} 个字 · ${first.test_occurrences} 个测试词例`:`${first.evaluated_words} characters · ${first.test_occurrences} test occurrences`));
+  const body=$('evalBody');
+  body.replaceChildren();
+  function table(headers,rows){
+    const wrapper=node('div','scroll'),table=node('table'),head=table.createTHead().insertRow();
+    headers.forEach(label=>{const cell=node('th','',label);cell.scope='col';head.append(cell);});
+    const tbody=table.createTBody();
+    for(const row of rows){
+      const tr=tbody.insertRow();
+      row.forEach((value,i)=>{
+        const cell=node(i?'td':'th',value==='N/A'?'na':'',value);
+        if(!i)cell.scope='row';
+        tr.append(cell);
+      });
+    }
+    wrapper.append(table);
+    body.append(wrapper);
+    return table;
+  }
+  const main=table(zh?['方法','准确覆盖率','2 分','1 分','0 分','总分']:['Method','Exact coverage','Score 2','Score 1','Score 0','Total points'],
+    methods.map(m=>{
+      const r=overall.find(x=>x.method===m.id);
+      if(!r)return [m.short+' · '+m[state.lang],'—','—','—','—','—'];
+      return [m.short+' · '+m[state.lang],(100*r.exact_coverage).toFixed(1)+'%',r.score_2,r.score_1,r.score_0,r.total_points+'/'+r.max_points];
+    }));
+  for(const col of [1,5]){
+    const cells=Array.from(main.tBodies[0].rows,row=>row.cells[col]);
+    const max=Math.max(...cells.map(c=>parseFloat(c.textContent)));
+    cells.filter(c=>parseFloat(c.textContent)===max).forEach(c=>c.classList.add('best'));
+  }
+  body.append(node('p','',zh?'2 分表示准确覆盖，1 分表示部分覆盖，0 分表示缺失或错误。这里只评估四组原始词典。':'2 = exact match, 1 = partial match, 0 = missing or incorrect. Scores apply to the four original lexicons before human curation.'));
+  body.append(node('h3','',zh?'逐字得分':'Scores by character'));
+  body.append(node('p','',zh?'「舉」和「多」在测试集中没有出现，因此没有分数（N/A）。':'舉 and 多 did not occur in the test set, so neither received a score (N/A).'));
+  const byWord=table([zh?'目标字':'Character',zh?'测试词例':'Test occurrences',...methods.map(m=>m.short)],
+    words().map(w=>{
+      const rows=scores.rows.filter(r=>r.word===w);
+      return [w,rows[0]?.test_occurrences||'—',...methods.map(m=>{
+        const r=rows.find(x=>x.method===m.id);
+        return r?.max_points?r.total_points+'/'+r.max_points:'N/A';
+      })];
+    }));
+  for(const tr of byWord.tBodies[0].rows){
+    tr.cells[0].classList.add('char');
+    if(tr.cells[0].textContent===state.word)tr.classList.add('selected');
+  }
+}
+
 function renderEntry() {
   const panel=$('entryPanel');panel.replaceChildren();const data=state.data;
   if(!data){panel.append(node('div','loading-state',t('loading')));return;}
@@ -162,7 +257,8 @@ function renderEntry() {
   const sub=node('div','entry-sub');sub.append(node('span','',methodName()),node('span','','·'),node('span','',entry.model||data.run.model));
   const curated=state.method==='post_test_curated_e3';
   const reviewed=['reviewed','verified','human_verified'].includes(entry.review_status);
-  sub.append(node('span','badge'+(reviewed||curated?' reviewed':''),t(curated?'curated':reviewed?'reviewed':'unreviewed')));title.append(sub);header.append(title);
+  if(curated||reviewed)sub.append(node('span','badge reviewed',t(curated?'curated':'reviewed')));
+  title.append(sub);header.append(title);
   const download=node('button','export-button',t('export'));download.type='button';download.onclick=()=>{
     const url=URL.createObjectURL(new Blob([JSON.stringify(entry,null,2)],{type:'application/json'}));
     const link=node('a');link.href=url;link.download=`${data.word}_${state.method}_${data.run.run_id}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
@@ -178,7 +274,11 @@ function renderEntry() {
         if(target){target.open=true;target.scrollIntoView({behavior:'smooth',block:'center'});}
       };top.append(link);
     });
-    card.append(top,node('p','sense-zh',sense.definition_zh||''));appendEnglish(card,sense.definition_en);list.append(card);
+    card.append(top,node('p','sense-zh',sense.definition_zh||''));
+    appendEnglish(card,sense.definition_en);
+    const example=data.sense_examples?.[sense.sense_id];
+    if(example)card.append(senseExample(example));
+    list.append(card);
   });
   if(!senses.length)list.append(node('p','context-notice',t('noSenses')));
   panel.append(list);
@@ -281,7 +381,14 @@ async function loadEntry(candidate=state.word) {
 }
 async function refresh() {
   $('refresh').disabled=true;
-  try{state.catalog=await api('/api/catalog');if(!availableMethods().some(method=>method.id===state.method))state.method='qwen_direct';if(!words().includes(state.word))state.word=words()[0];state.run='';await loadEntry();}
+  try{
+    state.catalog=await api('/api/catalog');
+    state.scores=await api('/api/evaluation').catch(()=>null);
+    if(!availableMethods().some(method=>method.id===state.method))state.method='qwen_direct';
+    if(!words().includes(state.word))state.word=words()[0];
+    state.run='';
+    await loadEntry();
+  }
   catch(error){showError(error.message);}
   finally{$('refresh').disabled=false;}
 }

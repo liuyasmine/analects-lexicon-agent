@@ -21,13 +21,14 @@
   <main class="page">
     <section class="intro">
       <div><p class="eyebrow" data-i18n="welcome">Welcome to the Analects Lexicon Agent</p><h1 data-i18n="title">Classical Chinese–English Lexicon</h1><p class="intro-copy" data-i18n="subtitle">A lexicon-construction project focused on The Analects, a Classical Chinese text compiled more than 2,000 years ago. Explore saved entries, their source passages and the Agent’s revision history.</p></div>
+      <div class="ink" aria-hidden="true">學而時習之<br>不亦說乎</div>
       <div class="mode-label"><span class="live-dot"></span><span data-i18n="readOnly">Read-only · No model calls</span></div>
     </section>
     <section class="workspace-controls" aria-label="Experiment controls">
       <label class="select-field"><span data-i18n="experiment">Experiment</span><select id="experiment"><option value="main_30_chars">Main Experiment (30 Characters)</option><option value="pilot_2_chars">Pilot Experiment (2 Characters: 道, 信)</option></select></label>
       <div class="control-divider"></div>
       <div class="dataset-stats"><strong id="targetCount">30</strong><span data-i18n="targets">target characters</span><span class="stat-separator">/</span><strong id="chapterCount">349</strong><span data-i18n="chapters">construction chapters</span></div>
-      <span class="data-note" data-i18n="dataNote">Saved provenance · Human scoring stays separate</span>
+      <a class="data-note" id="evaluationLink" href="#evaluation" data-i18n="dataNote">View human evaluation ↓</a>
     </section>
     <div id="error" class="error-banner" role="alert" hidden></div>
     <div class="workspace">
@@ -56,12 +57,17 @@
           <div class="view-tabs"><button id="citedTab" type="button" class="active" data-i18n="cited">Recorded context</button><button id="corpusTab" type="button" data-i18n="corpus">Browse construction examples</button></div>
           <p id="evidenceNotice" class="context-notice"></p><div id="evidenceList"></div>
         </section>
-        <section class="panel trace-panel">
-          <div class="section-heading"><div><p class="eyebrow" data-i18n="observability">AGENT PROCESS</p><h2 data-i18n="trace">Retrieval & revision trace</h2></div><span id="traceBadge" class="source-tag"></span></div>
+        <details class="panel trace-panel">
+          <summary class="section-heading evidence-heading"><div><p class="eyebrow" data-i18n="observability">AGENT PROCESS</p><h2 data-i18n="trace">Retrieval & revision trace</h2></div><span id="traceBadge" class="source-tag"></span></summary>
           <div id="traceContent"></div>
-        </section>
+        </details>
+
       </section>
     </div>
+    <details id="evaluation" class="panel evaluation" hidden>
+      <summary id="evalSummary"></summary>
+      <div id="evalBody"></div>
+    </details>
     <footer><span data-i18n="projectName">Analects Lexicon Agent</span><span data-i18n="footer">Published translations provide chapter context, not verified word alignment. Model outputs are not human-verified entries.</span><a href="/docs" target="_blank" rel="noopener" data-i18n="apiDocs">API docs ↗</a></footer>
   </main>
 </body>

@@ -1,5 +1,6 @@
 """Read saved artifacts. This module never calls a model or writes evaluation data."""
 
+import csv
 import json
 import re
 from pathlib import Path
@@ -125,6 +126,73 @@ class ProjectStore:
                 return trace
         return None
 
+    def evaluation_rows(self, experiment, filename):
+        path = self.root / "evaluation" / experiment / "test" / filename
+        if not path.is_file():
+            return []
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    def evaluation(self):
+        return {
+            "overall": self.evaluation_rows(MAIN, "comparison.csv"),
+            "rows": self.evaluation_rows(MAIN, "comparison_by_word.csv"),
+        }
+
+    def sense_examples(self, entry, experiment, method):
+        """Keep reader examples separate from the model's original evidence."""
+        word = entry["word"]
+        curated = method == "post_test_curated_e3"
+        source_method = "qwen_fixed_retrieval" if curated else method
+        run_id = entry.get("base_run_id") if curated else entry.get("run_id")
+        scores = self.evaluation_rows(experiment, f"scoring_{source_method}.csv")
+        matches = [row for row in scores if row["word"] == word and row["run_id"] == run_id
+                   and row["coverage_score_0_1_2"] in {"1", "2"}]
+        references = {}
+        if curated:
+            references = {row["example_id"]: row for row in
+                          self.evaluation_rows(experiment, "reference_annotations.csv")}
+        contexts = entry.get("base_retrieved_passage_ids", entry.get("evidence_passage_ids", []))
+        if not contexts:
+            contexts = [row["passage_id"] for row in self.search(word)["items"]]
+
+        examples = {}
+        for sense in entry.get("senses", []):
+            sid = sense["sense_id"]
+            cited = sense.get("evidence_passage_ids", [])
+            revision_ids = sense.get("post_test_example_ids", [])
+            if cited:
+                rows = [self.discovery[pid] for pid in cited if pid in self.discovery]
+                if rows:
+                    examples[sid] = {"kind": "citation", "passages": rows}
+                    continue
+            if revision_ids:
+                selected = [references[key] for key in revision_ids if key in references]
+                kind = "curation"
+            else:
+                selected = [row for row in matches if row["matching_sense_id"] == sid]
+                exact = [row for row in selected if row["coverage_score_0_1_2"] == "2"]
+                kind = "reviewed" if exact else "partial"
+                selected = exact or selected
+            if selected:
+                examples[sid] = {"kind": kind, "passages": [
+                    {"passage_id": row["passage_id"], "zh": row["marked_zh"],
+                     "en": row["translation_en"]} for row in selected
+                ]}
+                continue
+            # For an unmapped sense, prefer a short passage containing a word from
+            # the English gloss. This is a browsing aid, not a sense annotation.
+            candidates = [self.discovery[pid] for pid in contexts if pid in self.discovery]
+            if candidates:
+                gloss = set(re.findall(r"[a-z]{4,}", sense.get("definition_en", "").lower()))
+                gloss -= {"that", "with", "from", "someone", "something", "indicates", "meaning"}
+                def relevance(row):
+                    words = set(re.findall(r"[a-z]{4,}", row["en"].lower()))
+                    return len(words & gloss), -len(row["zh"])
+                example = max(candidates, key=relevance)
+                examples[sid] = {"kind": "context", "passages": [example]}
+        return examples
+
     def entry(self, word, experiment, method, run_id=None):
         word = self.resolve_word(word, experiment)
         if method not in {item["id"] for item in METHODS + CURATED_METHODS + PILOT_ONLY_METHODS}:
@@ -138,6 +206,7 @@ class ProjectStore:
             "passages": [], "unresolved_evidence_ids": [], "trace_available": False,
         }
         if entry is not None:
+            response["sense_examples"] = self.sense_examples(entry, experiment, method)
             ids = list(entry.get("evidence_passage_ids") or [])
             for sense in entry.get("senses", []):
                 ids.extend(sense.get("evidence_passage_ids") or [])

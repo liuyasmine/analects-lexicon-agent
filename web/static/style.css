@@ -1033,3 +1033,47 @@ footer a {
     letter-spacing:2px
   }
 }
+
+.intro{position:relative;isolation:isolate;min-height:175px;padding:12px 0}
+.intro>div:first-child{max-width:84%}
+.intro h1{font:600 clamp(32px,3.7vw,53px)/1.1 Georgia,"Songti SC",serif;letter-spacing:-.035em}
+.intro-copy{max-width:690px;color:#51645b;font-size:14px}
+.intro .mode-label{position:absolute;right:0;bottom:0}
+.ink{position:absolute;z-index:-1;right:4%;top:-21px;writing-mode:vertical-rl;font:30px/1.65 "Kaiti SC","STKaiti","KaiTi","Songti SC",serif;letter-spacing:.12em;color:#285b4838;pointer-events:none;transform:rotate(-5deg)}
+.workspace-controls{margin-bottom:14px}
+.evaluation{margin-bottom:24px;padding:0 22px;background:#fffefa}
+.evaluation summary{cursor:pointer;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0;color:var(--green);font-size:17px;font-weight:650}
+.evaluation summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.evaluation[open] summary::before{transform:rotate(45deg)}
+.evaluation summary span{font-size:13px;font-weight:400;color:#52675b}
+.evaluation .scroll{overflow:auto;max-height:320px}
+.evaluation table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.evaluation th,.evaluation td{padding:9px 14px;border-bottom:1px solid var(--line)}
+.evaluation thead th{position:sticky;top:0;background:#edf2eb;font-weight:600;color:#39594a;font-size:13px}
+.evaluation tr>:first-child{text-align:left}
+.evaluation tbody th{font-weight:500}
+.evaluation .best{font-weight:700;color:var(--green);background:#edf5ee}
+.evaluation .na{color:#7a694f;background:#fbf5eb}
+.evaluation p{font-size:13px;color:#52645b;margin:14px 0}
+.evaluation h3{margin:18px 0 8px;font-size:16px}
+.evaluation .char{font:20px "Songti SC",serif}
+@media(max-width:850px){.ink{font-size:25px;right:0;top:0;opacity:.65}.intro>div:first-child{max-width:80%}.intro .mode-label{position:static;align-self:flex-start}.intro{align-items:flex-start;flex-direction:column}.evaluation{padding:0 12px}.evaluation summary{gap:9px}}
+
+.trace-panel > summary {cursor:pointer;list-style:none;margin:0}
+.trace-panel > summary::after {content:"+";font-size:20px;color:var(--green)}
+.trace-panel[open] > summary::after {content:"−"}
+.trace-panel[open] > summary {margin-bottom:18px}
+.sense-example {margin-top:16px;padding:14px 18px;background:#f7f8f4;border-left:3px solid #b6c8b7;border-radius:0 6px 6px 0}
+.example-label {font-size:12px;color:var(--green);font-weight:600;margin:0 0 6px}
+.example-source {font-size:12px;color:#596b5f}
+summary.example-source {cursor:pointer;margin-top:12px}
+.sense-example .original-text {margin:6px 0;font-size:17px}
+.sense-example .translation-text {color:#46544c;font-size:14px}
+.evaluation {margin-top:24px}
+.evaluation .scroll {max-height:380px}
+.evaluation .selected {background:var(--pale)}
+.evaluation th[scope="col"] {text-align:inherit}
+@media (max-width: 990px) and (min-width: 851px) {
+  .intro .mode-label {position:static;align-self:flex-end}
+  .intro {flex-direction:column;align-items:flex-start}
+}

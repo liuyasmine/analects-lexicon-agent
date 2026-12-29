@@ -45,6 +45,10 @@ def create_app(root=ROOT):
     def catalog():
         return store.catalog()
 
+    @app.get("/api/evaluation", summary="Read the main experiment's human scores")
+    def evaluation():
+        return store.evaluation()
+
     @app.get("/api/entry", summary="Read a saved lexical entry")
     def entry(word: str, experiment: str = "main_30_chars", method: str = "qwen_direct", run_id: str | None = None):
         logger.info("lookup experiment=%s method=%s word=%s", experiment, method, word)
