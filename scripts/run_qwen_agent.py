@@ -8,6 +8,8 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
 from filelock import FileLock
 
@@ -17,6 +19,7 @@ from run_qwen_fixed_retrieval import load_discovery
 
 INITIAL_K = 4
 MAX_FULL_PASSAGES = 8
+API_SEARCH_LIMIT = 349  # every construction chapter
 PROMPT_VERSION = "agent_v1"
 SENSE_SCHEMA = {
     "type": "object",
@@ -41,21 +44,59 @@ DECISION_SCHEMA = {
 }
 
 
-def search_corpus(rows, word, seen_ids):
-    """Return discovery-only concordance previews, sorted by passage ID."""
-    results = []
-    for row in sorted(rows, key=lambda item: item["passage_id"]):
-        if word not in row["zh"] or row["passage_id"] in seen_ids:
-            continue
-        position = row["zh"].find(word)
-        preview = row["zh"][max(0, position - 22):position + 23]
-        results.append({"passage_id": row["passage_id"], "preview_zh": preview})
-    return results
+class LocalTools:
+    """Run the two corpus tools in this process (used for the main experiment)."""
+
+    name = "python"
+
+    def __init__(self, rows):
+        self.rows = sorted(rows, key=lambda row: row["passage_id"])
+        self.by_id = {row["passage_id"]: row for row in rows}
+
+    def search_corpus(self, word):
+        """Return a preview of every construction chapter containing the character."""
+        results = []
+        for row in self.rows:
+            if word in row["zh"]:
+                position = row["zh"].find(word)
+                preview = row["zh"][max(0, position - 22):position + 23]
+                results.append({"passage_id": row["passage_id"], "preview_zh": preview})
+        return results
+
+    def get_passages(self, ids):
+        """Return complete bilingual construction chapters."""
+        return [self.by_id[passage_id] for passage_id in ids]
 
 
-def get_passages(by_id, ids):
-    """Fetch only IDs from the already loaded discovery corpus."""
-    return [by_id[passage_id] for passage_id in ids]
+class ApiTools:
+    """Call the same two tools through the project's HTTP API."""
+
+    name = "http"
+
+    def __init__(self, base_url, corpus_sha256):
+        self.base_url = base_url.rstrip("/")
+        if self.call("/api/health").get("construction_corpus_sha256") != corpus_sha256:
+            raise ValueError("The tool API uses different or outdated data. Restart scripts/run_ui.py from this project.")
+
+    def call(self, path, payload=None):
+        data = None if payload is None else json.dumps(payload).encode("utf-8")
+        request = Request(self.base_url + path, data=data, headers={"Content-Type": "application/json"})
+        try:
+            with urlopen(request, timeout=30) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except HTTPError as error:
+            raise ValueError(f"Tool API error {error.code}: {error.read().decode('utf-8', errors='replace')}") from error
+        except (URLError, TimeoutError) as error:
+            raise ValueError(f"Cannot reach the tool API at {self.base_url}. Start scripts/run_ui.py first. ({error})") from error
+
+    def search_corpus(self, word):
+        result = self.call("/api/tools/search_corpus?" + urlencode({"word": word, "limit": API_SEARCH_LIMIT}))
+        if result["total"] != len(result["items"]):
+            raise ValueError("The tool API did not return every matching chapter.")
+        return result["items"]
+
+    def get_passages(self, ids):
+        return self.call("/api/tools/get_passages", {"ids": ids})["passages"]
 
 
 def make_request(word, seen, previews, previous, budget):
@@ -176,16 +217,17 @@ def validate_decision(entry, word, seen_ids, candidate_ids, budget):
             raise CitationError(f"Invalid evidence IDs for {word}; inspect the saved response.")
 
 
-def run_word(word, rows, by_id, max_revisions, output, index):
+def run_word(word, tools, max_revisions, output, index):
     """Run one target, preserving every model decision and tool action."""
-    initial = [row for row in sorted(rows, key=lambda item: item["passage_id"]) if word in row["zh"]][:INITIAL_K]
-    if len(initial) < INITIAL_K:
+    matches = tools.search_corpus(word)
+    if len(matches) < INITIAL_K:
         raise ValueError(f"Fewer than {INITIAL_K} discovery chapters contain {word}.")
+    initial = tools.get_passages([item["passage_id"] for item in matches[:INITIAL_K]])
     seen = list(initial)
     seen_ids = {row["passage_id"] for row in seen}
     trace = {
         "word": word, "initial_passage_ids": [row["passage_id"] for row in initial],
-        "tool_calls": [], "model_calls": [], "stop_reason": None,
+        "tool_access": tools.name, "tool_calls": [], "model_calls": [], "stop_reason": None,
     }
     trace["tool_calls"].append({
         "tool": "get_passages", "purpose": "fixed initial context",
@@ -195,7 +237,7 @@ def run_word(word, rows, by_id, max_revisions, output, index):
     for step in range(max_revisions + 1):
         remaining_rounds = max_revisions - step
         budget = math.ceil((MAX_FULL_PASSAGES - len(seen)) / remaining_rounds) if remaining_rounds else 0
-        previews = search_corpus(rows, word, seen_ids) if budget else []
+        previews = [item for item in matches if item["passage_id"] not in seen_ids] if budget else []
         if budget:
             trace["tool_calls"].append({
                 "tool": "search_corpus", "query": word, "excluded_ids": sorted(seen_ids),
@@ -304,7 +346,7 @@ def run_word(word, rows, by_id, max_revisions, output, index):
                 "no_novel_passage_requested" if requested_ids else "no_more_search_requested"
             )
             break
-        new_rows = get_passages(by_id, next_ids)
+        new_rows = tools.get_passages(next_ids)
         trace["tool_calls"].append({"tool": "get_passages", "purpose": "agent-selected context", "passage_ids": next_ids})
         seen.extend(new_rows)
         seen_ids.update(next_ids)
@@ -340,6 +382,8 @@ def main():
                         help="Target list JSON; current experiment: data/splits/target_words_main_30.json")
     parser.add_argument("--num-ctx", type=int, default=OPTIONS["num_ctx"],
                         help="Ollama context window; keep the same value across Qwen methods")
+    parser.add_argument("--tools-api", metavar="URL",
+                        help="Use the corpus tools through the running HTTP API, e.g. http://127.0.0.1:8000")
     parser.add_argument("--resume", help="Continue an existing run by its timestamp ID")
     args = parser.parse_args()
     OPTIONS["num_ctx"] = args.num_ctx
@@ -350,7 +394,7 @@ def main():
         parser.error(f"--word must be one of: {', '.join(allowed)}")
     words = [args.word] if args.word else allowed
     rows, discovery_sha256 = load_discovery()
-    by_id = {row["passage_id"]: row for row in rows}
+    tools = ApiTools(args.tools_api, discovery_sha256) if args.tools_api else LocalTools(rows)
     models = api("/api/tags")["models"]
     model_info = next((item for item in models if item["name"] == MODEL), None)
     if model_info is None:
@@ -365,7 +409,7 @@ def main():
         "options": OPTIONS, "think": False, "initial_k": INITIAL_K,
         "max_full_passages": MAX_FULL_PASSAGES, "max_revisions": args.max_revisions,
         "retrieval_source": "data/splits/discovery.jsonl",
-        "retrieval_source_sha256": discovery_sha256,
+        "retrieval_source_sha256": discovery_sha256, "tool_access": tools.name,
         "scope": "Analects", "review_status": "unreviewed",
         "note": "Only discovery is read. Candidate snippets are extra visible context beyond the eight full pairs.",
     }
@@ -400,7 +444,7 @@ def main():
                 continue
             print(f"[{index}/{len(words)}] Agent for {word}", flush=True)
             try:
-                record, trace = run_word(word, rows, by_id, args.max_revisions, output, index)
+                record, trace = run_word(word, tools, args.max_revisions, output, index)
             except (ValueError, KeyError, TypeError) as error:
                 failures.append(word)
                 with (output / "failures.jsonl").open("a", encoding="utf-8") as log:
