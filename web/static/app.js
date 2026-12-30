@@ -1,20 +1,20 @@
 const copy = {
   en: {
-    welcome:'Welcome to the Analects Lexicon Agent',title:'Classical Chinese–English Lexicon',subtitle:'Explore lexicon entries for 30 characters in The Analects. Compare four generation methods, read Classical Chinese passages with English translations, and follow the Agent’s retrieval and revision steps.',
-    pageTitle:'Classical Chinese–English Lexicon · The Analects',brand:'Analects',brandSub:'LEXICON AGENT',refresh:'Refresh runs',api:'Tool API ↗',apiDocs:'API docs ↗',sourceName:'James Legge',observability:'AGENT PROCESS',projectName:'Analects Lexicon Agent',
-    readOnly:'Read-only · No model calls',targets:'target characters',chapters:'construction chapters',
-    browse:'Choose a character',inputLabel:'Enter one simplified or traditional target character',selectionNote:'30 characters sampled from 73 candidates by chapter-frequency group. Meanings still require review.',
-    whyCompare:'One character. Four construction methods plus a separate curated resource.',comparisonNote:'The post-test human-curated lexicon is not a fifth held-out experiment. Switching entries makes no model calls.',
-    run:'Saved run',loading:'Reading saved artifacts…',evidenceEyebrow:'SOURCE & CONTEXT',evidence:'Evidence & construction corpus',cited:'Recorded context',corpus:'Browse construction examples',
-    trace:'Retrieval & revision trace',footer:'Published translations provide chapter context, not verified word alignment. Model outputs are not human-verified entries.',
-    placeholder:'One character, e.g. 问',query:'Look up',notRun:'Not run yet',saved:'saved',noRun:'No saved run',
-    autoRun:'Latest saved run containing this character',senses:'senses',reviewed:'Recorded review status',curated:'Partially human-curated after test',senseLabel:'Original model sense',addedSense:'Human-added after test',revisedSense:'Human-revised after test',usageNotes:'Post-test usage notes',export:'Export JSON',
+    welcome:'Welcome to the Analects Lexicon',lead:'Let’s explore Classical Chinese from more than 2,000 years ago.',subtitle:'Pick a character from The Analects, see how four AI methods explain it, and read the original passages in Chinese and English.',start:'Start exploring',verse:'“Is it not pleasant to learn with a constant perseverance and application?” The Analects, 1.1',
+    pageTitle:'Classical Chinese–English Lexicon · The Analects',brand:'Analects',brandSub:'Lexicon Agent',refresh:'Refresh runs',api:'Tool API ↗',apiDocs:'API docs ↗',
+    quickWord:'Character',quickMethod:'Explained by',backToGrid:'All characters ↑',tryHint:'Not sure where to start? Try',
+    browse:'Choose a character',inputLabel:'Enter one simplified or traditional target character',
+    chooseMethod:'Choose who explains',methodHint:'The same character, explained in four different ways. Switch between them to compare.',readEntry:'Read the entry',readHint:'Definitions, passages from The Analects, and where each explanation came from.',ourAgent:'Our Agent',
+    run:'Saved run',loading:'Opening the lexicon…',evidence:'Source passages',cited:'Used for this entry',corpus:'More examples',
+    trace:'How the Agent worked',traceHint:'Its first draft, the chapters it chose, and its revision',footer:'English passages are by James Legge and are aligned by chapter, not word by word. Model definitions may contain errors.',
+    placeholder:'Type a character, e.g. 问',query:'Look up',notRun:'Not run yet',noRun:'No saved run',
+    senses:'senses',sense:'sense',reviewed:'Recorded review status',curated:'Partially human-curated after test',senseLabel:'Original model sense',addedSense:'Human-added after test',revisedSense:'Human-revised after test',usageNotes:'Post-test usage notes',export:'Export JSON',
     info:'Experiment details',model:'Model',context:'Requested context window',revisionLimit:'Maximum revisions',pendingTitle:'No saved result for this method yet',
     pendingBody:'You can inspect another method now. When a batch finishes, use “Refresh runs” to read its saved entries.',
     notSavedTitle:'This run has not saved this character',notSavedBody:'The directory may contain only part of a batch. Choose another run, or refresh after the batch finishes.',
     noSenses:'This run proposed no senses. The empty list is the actual output, not human confirmation that no other use exists.',
-    noCitesTitle:'Direct generation used no retrieved examples',noCitesBody:'This entry was generated without corpus context. Construction-set browsing is separate and must not be presented as evidence used by this run.',
-    browseButton:'Browse construction examples',citedNotice:'These are recorded model citations or retrieval context. A valid chapter ID is not independent semantic verification.',
+    noCitesTitle:'This method did not read any passages',noCitesBody:'The model answered from memory. You can still browse examples from the text, but they were not used to write this entry.',
+    browseButton:'See examples from the text',citedNotice:'These are recorded model citations or retrieval context. A valid chapter ID is not independent semantic verification.',
     fixedNotice:'These chapters formed the fixed retrieval context. They are not individually aligned to each generated sense.',
     searchNotice:'Keyword search reads the construction set only. A match here does not mean this entry used the chapter.',matches:'matching construction chapters',
     noMatches:'No construction chapter matches this character.',original:'COMPLETE CHINESE CHAPTER',translation:'JAMES LEGGE · COMPLETE CHAPTER',sourceNote:'Original source preserved. Chapter alignment does not certify semantic accuracy.',
@@ -24,24 +24,24 @@ const copy = {
     viewed:'Viewed',fetched:'Newly fetched chapters',draftSenses:'Inspect this step’s senses',tokens:'Input / output tokens',recordedReason:'Original decision note (Chinese)',
     stop:'Stop reason',revision_limit_reached:'Revision limit reached',no_more_search_requested:'No further search requested',no_novel_passage_requested:'No novel passage requested',
     traceMissing:'The entry is saved, but its matching trace file was not found.',
-    showEnglish:'Show English definition',showTranslation:'Show Legge’s English translation',savedTrace:'Saved trace',unresolved:'Unresolved IDs: ',
+    showEnglish:'Show English definition',showTranslation:'Show Legge’s English translation',unresolved:'Unresolved IDs: ',
   },
   zh: {
-    welcome:'欢迎使用《论语》词典构建助手',title:'古汉语—英语双语词典',subtitle:'查看《论语》中30个汉字的古汉语—英语词条。你可以比较四种生成方法，阅读古文及英译，并查看智能体如何检索和修订词条。',
-    pageTitle:'古汉语—英语双语词典 · 论语',brand:'论语',brandSub:'词典构建助手',refresh:'刷新结果',api:'工具接口 ↗',apiDocs:'接口说明 ↗',sourceName:'理雅各',observability:'智能体构建过程',projectName:'论语词典构建助手',
-    readOnly:'只读查看 · 不调用模型',targets:'个目标字',chapters:'个构建集章节',
-    browse:'选择目标字',inputLabel:'输入一个简体或繁体目标字',selectionNote:'从73个候选字中，按构建集章频分组抽取30字。词义仍需人工核查。',
-    whyCompare:'同一个字，四种构建方法及单独的人工修订词典',comparisonNote:'测试后人工修订版不是第五个留出测试实验；切换词条不会调用模型。',
-    run:'运行记录',loading:'正在读取已保存结果……',evidenceEyebrow:'来源与上下文',evidence:'证据与构建集',cited:'本次词条的上下文',corpus:'浏览构建集用例',
-    trace:'检索与修订过程',footer:'理雅各译文提供整章上下文，不是已核验的逐词对齐。模型输出不等于人工确认。',
-    placeholder:'输入单字，例如“问”',query:'查询',notRun:'待运行',saved:'已保存',noRun:'尚无运行记录',
-    autoRun:'最近包含该字的已保存记录',senses:'个义项',reviewed:'已有复核状态记录',curated:'测试后部分人工修订',senseLabel:'原模型义项',addedSense:'测试后人工新增',revisedSense:'测试后人工修改',usageNotes:'测试后用法说明',export:'导出词条文件',
+    welcome:'欢迎来到《论语》词典',lead:'让我们一起探索两千多年前的古汉语。',subtitle:'从《论语》中选一个字，看看四种 AI 方法怎样解释它，再读一读中英对照的原文。',start:'开始探索',verse:'学习并且时常温习，不也是很高兴的事吗？——《论语》1.1',
+    pageTitle:'古汉语—英语双语词典 · 论语',brand:'论语',brandSub:'词典构建助手',refresh:'刷新结果',api:'工具接口 ↗',apiDocs:'接口说明 ↗',
+    quickWord:'当前的字',quickMethod:'解释者',backToGrid:'返回选字 ↑',tryHint:'不知道从哪里开始？试试',
+    browse:'选一个字',inputLabel:'输入一个简体或繁体目标字',
+    chooseMethod:'选择由谁来解释',methodHint:'同一个字，四种不同的解释方法。可以来回切换，比较它们的不同。',readEntry:'阅读词条',readHint:'释义、《论语》原文，以及每个解释的来源。',ourAgent:'我们的智能体',
+    run:'运行记录',loading:'正在打开词典……',evidence:'原文出处',cited:'本词条使用的章节',corpus:'更多例句',
+    trace:'智能体的工作过程',traceHint:'它的初稿、选读的章节和修改',footer:'英译出自理雅各，按章对应，不是逐词对应。模型写的释义可能有错误。',
+    placeholder:'输入一个字，如“问”',query:'查询',notRun:'待运行',noRun:'尚无运行记录',
+    senses:'个义项',sense:'个义项',reviewed:'已有复核状态记录',curated:'测试后部分人工修订',senseLabel:'原模型义项',addedSense:'测试后人工新增',revisedSense:'测试后人工修改',usageNotes:'测试后用法说明',export:'导出词条文件',
     info:'实验信息',model:'模型',context:'请求的上下文长度',revisionLimit:'最多修订次数',pendingTitle:'该方法尚无已保存结果',
     pendingBody:'可以先查看其他方法。批量运行完成后，点击“刷新结果”读取新词条。',
     notSavedTitle:'本次运行尚未保存该字',notSavedBody:'当前目录可能只包含部分结果。请选择其他运行记录，或在运行结束后刷新。',
     noSenses:'本次运行没有提出义项。这是模型实际返回的空列表，并不表示人工确认该字没有其他用法。',
-    noCitesTitle:'直接生成没有使用检索例句',noCitesBody:'该词条由模型直接生成。另行浏览构建集，不代表本次生成使用过这些章节。',
-    browseButton:'浏览构建集用例',citedNotice:'以下是模型记录的引用或检索上下文。章号有效，不等于义项已获得独立的语义验证。',
+    noCitesTitle:'这种方法没有读原文',noCitesBody:'模型直接凭记忆作答。你可以另外浏览原文例句，但写这个词条时没有用到它们。',
+    browseButton:'看看原文例句',citedNotice:'以下是模型记录的引用或检索上下文。章号有效，不等于义项已获得独立的语义验证。',
     fixedNotice:'这些章节是本次固定检索提供的上下文，没有逐义项对应关系，不能据此认定每个定义都有支持。',
     searchNotice:'关键词检索只读取构建集。这里找到的章节不一定被当前词条使用。',matches:'个构建集章节命中',
     noMatches:'构建集中没有找到该字。',original:'古文整章',translation:'理雅各 · 整章英译',sourceNote:'保留源文本；章节对齐并不等于语义已经核验。',
@@ -51,11 +51,20 @@ const copy = {
     viewed:'已查看',fetched:'补取章节',draftSenses:'查看本次义项',tokens:'输入／输出词元数',recordedReason:'原始决策说明',
     stop:'停止原因',revision_limit_reached:'达到修订上限',no_more_search_requested:'模型未要求继续检索',no_novel_passage_requested:'没有新的可读取章节',
     traceMissing:'词条已保存，但没有找到对应轨迹文件。',
-    showEnglish:'查看英文释义',showTranslation:'查看理雅各英文译文',savedTrace:'已保存轨迹',unresolved:'未找到的章号：',
+    showEnglish:'查看英文释义',showTranslation:'查看理雅各英文译文',unresolved:'未找到的章号：',
   },
 };
+// Reader-facing names; the experiment IDs (E1–E4) stay visible for comparison with the paper.
+const methodCopy = {
+  gpt5_direct:{en:['GPT-5','Answers from memory'],zh:['GPT-5','凭记忆作答']},
+  qwen_direct:{en:['Qwen','Answers from memory'],zh:['Qwen','凭记忆作答']},
+  qwen_fixed_retrieval:{en:['Qwen + 8 chapters','Reads up to eight chapters first'],zh:['Qwen + 8章原文','先读最多八章原文']},
+  qwen_agent_1rev:{en:['Qwen Agent','Chooses chapters and can revise its draft'],zh:['Qwen 智能体','自己选章节，可以修改初稿']},
+  post_test_curated_e3:{en:['Human-edited version','Qwen + 8 chapters, corrected by the authors after the test'],zh:['人工修订版','在“Qwen + 8章原文”的基础上，由作者在测试后修订']},
+};
+const suggestions = ['使','得','說'];
 // The root page defaults to English; an explicit URL selects the Chinese interface.
-const state = {lang:new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en',catalog:null,experiment:'main_30_chars',method:'qwen_direct',word:'而',run:'',data:null,trace:null,view:'cited',search:null,request:0};
+const state = {lang:new URLSearchParams(location.search).get('lang')==='zh'?'zh':'en',catalog:null,experiment:'main_30_chars',method:'qwen_agent_1rev',word:'使',run:'',data:null,trace:null,view:'cited',search:null,request:0};
 const $ = id => document.getElementById(id);
 const t = key => copy[state.lang][key] || key;
 const node = (tag, cls, text) => {const element=document.createElement(tag);if(cls)element.className=cls;if(text!==undefined&&text!==null)element.textContent=String(text);return element;};
@@ -66,8 +75,9 @@ async function api(path, options) {
   const data=await response.json();
   if(!response.ok){
     const message=typeof data.detail==='string'?data.detail:JSON.stringify(data.detail);
-    const errors={'Unknown experiment.':'未知实验。','Enter one Chinese character.':'请输入一个汉字。','This character is not included in the selected experiment.':'本次实验未收录该字。','The selected run is not available for this method.':'该方法没有此运行记录。','This method is not available in the selected experiment.':'当前实验不使用此方法。','Unknown method.':'未知方法。','Request at most eight chapters at a time.':'一次最多读取八章。','Only construction-set chapter IDs are accepted.':'只能读取构建集章节。'};
-    throw new Error(state.lang==='zh'?(errors[message]||'读取失败，请稍后刷新重试。'):message);
+    const errors={'Unknown experiment.':'未知实验。','Enter one Chinese character.':'请输入一个汉字。','This character is not included in the selected experiment.':'这本词典只有30个字，没有收录这个字。请从下面的格子里选一个。','The selected run is not available for this method.':'该方法没有此运行记录。','This method is not available in the selected experiment.':'当前实验不使用此方法。','Unknown method.':'未知方法。','Request at most eight chapters at a time.':'一次最多读取八章。','Only construction-set chapter IDs are accepted.':'只能读取构建集章节。'};
+    const friendly={'This character is not included in the selected experiment.':'This lexicon has 30 characters, and that one is not among them. Please choose one from the grid.'};
+    throw new Error(state.lang==='zh'?(errors[message]||'读取失败，请稍后刷新重试。'):(friendly[message]||message));
   }
   return data;
 }
@@ -76,16 +86,30 @@ function words() {return state.catalog?.experiments.find(item=>item.id===state.e
 function runs() {return (state.catalog?.runs||[]).filter(run=>run.experiment===state.experiment&&run.method===state.method);}
 function availableMethods() {return [...(state.catalog?.methods||[]),...(state.catalog?.curated_methods||[])];}
 
+function methodText(id) {
+  const method=availableMethods().find(item=>item.id===id);
+  return methodCopy[id]?.[state.lang]||[method?.[state.lang]||id,''];
+}
+function chooseWord(word,target) {state.word=word;state.run='';state.search=null;loadEntry();scrollToStep(target);}
+function chooseMethod(id,target) {state.method=id;state.run='';loadEntry();scrollToStep(target);}
+function scrollToStep(id) {
+  if(!id)return;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $(id).scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+}
+
 function methodButton(method) {
-  const methodRuns=state.catalog.runs.filter(run=>run.experiment===state.experiment&&run.method===method.id);
-  const saved=new Set(methodRuns.flatMap(run=>run.saved_words).filter(word=>words().includes(word)));
-  const button=node('button','method-button'+(state.method===method.id?' active':''));button.type='button';
-  button.setAttribute('aria-pressed',String(state.method===method.id));
-  const title=node('span','method-title');
-  if(method.short)title.append(node('small','',method.short));
-  title.append(document.createTextNode(method[state.lang]||method.en));
-  button.append(title,node('span','method-status',methodRuns.length?`${saved.size}/${words().length} ${t('saved')}`:t('notRun')));
-  button.onclick=()=>{state.method=method.id;state.run='';loadEntry();};
+  const saved=state.catalog.runs.some(run=>run.experiment===state.experiment&&run.method===method.id);
+  const active=state.method===method.id,agent=method.id==='qwen_agent_1rev';
+  const button=node('button','method-button'+(active?' active':''));button.type='button';
+  button.setAttribute('aria-pressed',String(active));
+  const [name,description]=methodText(method.id);
+  const top=node('span','method-top');
+  if(/^E\d$/.test(method.short||''))top.append(node('span','method-tag',method.short));
+  if(agent)top.append(node('span','agent-tag',t('ourAgent')));
+  if(top.childNodes.length)button.append(top);
+  button.append(node('span','method-title',name),node('span','method-status',saved?description:t('notRun')));
+  button.onclick=()=>chooseMethod(method.id);
   return button;
 }
 
@@ -93,33 +117,37 @@ function renderStrings() {
   document.documentElement.lang=state.lang==='zh'?'zh-CN':'en';
   document.title=t('pageTitle');
   document.querySelectorAll('[data-i18n]').forEach(element=>{element.textContent=t(element.dataset.i18n);});
-  $('wordInput').placeholder=t('placeholder');$('searchButton').setAttribute('aria-label',t('query'));
+  $('wordInput').placeholder=t('placeholder');
   $('language').textContent=state.lang==='en'?'中文':'English';
   $('language').lang=state.lang==='en'?'zh-CN':'en';
   $('language').href=state.lang==='en'?'?lang=zh':'?lang=en';
   $('language').setAttribute('aria-label',state.lang==='en'?'Switch to Chinese':'切换到英文');
   $('wordGrid').setAttribute('aria-label',t('browse'));
-  $('methodTabs').setAttribute('aria-label',t('whyCompare'));
+  $('methodTabs').setAttribute('aria-label',t('chooseMethod'));
   $('runSelect').setAttribute('aria-label',t('run'));
   showError('');
 }
 function renderControls() {
-  $('targetCount').textContent=words().length;$('gridCount').textContent=words().length;
-  $('chapterCount').textContent=state.catalog.discovery_chapters;
   $('wordGrid').replaceChildren();
   words().forEach(word=>{
     const button=node('button','word-chip'+(word===state.word?' active':''),word);button.type='button';
     button.setAttribute('aria-pressed',String(word===state.word));
-    button.onclick=()=>{state.word=word;state.run='';state.search=null;loadEntry();};$('wordGrid').append(button);
+    button.onclick=()=>chooseWord(word,'stepMethod');$('wordGrid').append(button);
   });
+  $('suggestions').replaceChildren(...suggestions.filter(word=>words().includes(word)).map(word=>{
+    const button=node('button','suggestion',word);button.type='button';button.onclick=()=>chooseWord(word,'stepMethod');return button;
+  }));
+  $('methodWord').textContent=state.word;
   $('methodTabs').replaceChildren();
   state.catalog.methods.forEach(method=>$('methodTabs').append(methodButton(method)));
-  (state.catalog.curated_methods||[]).forEach(method=>$('methodTabs').append(methodButton(method)));
+  $('curatedTabs').replaceChildren(...(state.catalog.curated_methods||[]).map(methodButton));
+  $('quickWord').replaceChildren(...words().map(word=>new Option(word,word)));$('quickWord').value=state.word;
+  $('quickMethod').replaceChildren(...availableMethods().map(method=>new Option(methodText(method.id)[0],method.id)));$('quickMethod').value=state.method;
+  $('tracePanel').hidden=!state.method.startsWith('qwen_agent');
   $('runSelect').replaceChildren();
   const available=runs();
   if(!available.length){$('runSelect').append(new Option(t('noRun'),''));$('runSelect').disabled=true;}
   else{available.forEach(run=>$('runSelect').append(new Option(`${run.run_id} · ${run.saved_count}/${run.planned_count}`,run.id)));$('runSelect').disabled=false;if(state.run)$('runSelect').value=state.run;}
-  $('runHint').textContent=available.length?t('autoRun'):'';
 }
 function empty(title,body,buttonText,onClick) {
   const element=node('div','empty-state');element.append(node('span','empty-symbol','◇'),node('h3','',title),node('p','',body));
@@ -129,7 +157,7 @@ function empty(title,body,buttonText,onClick) {
 function markText(element,text,word) {
   String(text||'').split(word).forEach((part,index)=>{if(index)element.append(node('mark','',word));element.append(document.createTextNode(part));});
 }
-function methodName() {return availableMethods().find(method=>method.id===state.method)?.[state.lang]||state.method;}
+function methodName() {return methodText(state.method)[0];}
 
 function appendEnglish(parent, text, className='sense-en', label='showEnglish') {
   if(!text)return;
@@ -179,7 +207,7 @@ function renderEntry() {
   if(data.status!=='ready'){panel.append(empty(t(data.status==='not_saved'?'notSavedTitle':'pendingTitle'),t(data.status==='not_saved'?'notSavedBody':'pendingBody')));return;}
   const entry=data.entry,senses=entry.senses||[];
   const header=node('div','entry-header');header.append(node('div','entry-character',data.word));
-  const title=node('div','entry-title');title.append(node('h2','',`${senses.length} ${t('senses')}`));
+  const title=node('div','entry-title');title.append(node('h3','',`${senses.length} ${t(senses.length===1?'sense':'senses')}`));
   const sub=node('div','entry-sub');sub.append(node('span','',methodName()),node('span','','·'),node('span','',entry.model||data.run.model));
   const curated=state.method==='post_test_curated_e3';
   const reviewed=['reviewed','verified','human_verified'].includes(entry.review_status);
@@ -209,7 +237,7 @@ function renderEntry() {
   if(!senses.length)list.append(node('p','context-notice',t('noSenses')));
   panel.append(list);
   if(curated && (entry.post_test_usage_notes||[]).length){
-    const notes=node('section','sense-list');notes.append(node('h3','',t('usageNotes')));
+    const notes=node('section','sense-list');notes.append(node('h4','',t('usageNotes')));
     entry.post_test_usage_notes.forEach(item=>notes.append(node('p','context-notice',item.note_en)));
     panel.append(notes);
   }
@@ -264,7 +292,7 @@ async function showCorpus() {
 }
 
 function renderTrace() {
-  const container=$('traceContent');container.replaceChildren();$('traceBadge').textContent=state.trace?.available?t('savedTrace'):'';$('traceBadge').hidden=!state.trace?.available;
+  const container=$('traceContent');container.replaceChildren();
   if(!state.trace?.available){
     container.append(empty(t('noTraceTitle'),t('noTraceBody')));return;
   }
@@ -288,7 +316,8 @@ function renderTrace() {
 
 async function loadEntry(candidate=state.word) {
   const request=++state.request;showError('');renderControls();
-  $('entryPanel').replaceChildren(node('div','loading-state',t('loading')));
+  // Keep the previous entry in place while loading so the page does not jump.
+  $('entryPanel').setAttribute('aria-busy','true');
   try{
     const data=await api('/api/entry?'+params({word:candidate,experiment:state.experiment,method:state.method,run_id:state.run}));
     if(request!==state.request)return;
@@ -299,13 +328,14 @@ async function loadEntry(candidate=state.word) {
       if(request!==state.request)return;state.trace=trace;renderTrace();
     }
     if(state.view==='corpus')showCorpus();
-  }catch(error){if(request===state.request){showError(error.message);renderEntry();}}
+  }catch(error){if(request===state.request){showError(error.message);if(state.data)state.word=state.data.word;renderControls();renderEntry();$('error').scrollIntoView({block:'center'});}}
+  finally{if(request===state.request)$('entryPanel').removeAttribute('aria-busy');}
 }
 async function refresh() {
   $('refresh').disabled=true;
   try{
     state.catalog=await api('/api/catalog');
-    if(!availableMethods().some(method=>method.id===state.method))state.method='qwen_direct';
+    if(!availableMethods().some(method=>method.id===state.method))state.method='qwen_agent_1rev';
     if(!words().includes(state.word))state.word=words()[0];
     state.run='';
     await loadEntry();
@@ -313,9 +343,14 @@ async function refresh() {
   catch(error){showError(error.message);}
   finally{$('refresh').disabled=false;}
 }
-$('lookupForm').addEventListener('submit',event=>{event.preventDefault();const word=$('wordInput').value.trim();if(word){state.run='';loadEntry(word);}});
+$('lookupForm').addEventListener('submit',event=>{event.preventDefault();const word=$('wordInput').value.trim();if(word){state.run='';loadEntry(word).then(()=>{if($('error').hidden)scrollToStep('stepMethod');});}});
 $('runSelect').addEventListener('change',()=>{state.run=$('runSelect').value;loadEntry();});
 $('refresh').onclick=refresh;
+$('quickWord').addEventListener('change',()=>chooseWord($('quickWord').value,'stepEntry'));
+$('quickMethod').addEventListener('change',()=>chooseMethod($('quickMethod').value,'stepEntry'));
+// The quick bar appears once the character grid and method cards have scrolled away.
+const updateQuickBar=()=>{$('quickBar').hidden=$('stepMethod').getBoundingClientRect().bottom>64;};
+addEventListener('scroll',updateQuickBar,{passive:true});addEventListener('resize',updateQuickBar);
 $('citedTab').onclick=()=>{state.view='cited';renderEvidence();};$('corpusTab').onclick=showCorpus;
 $('language').onclick=event=>{
   event.preventDefault();state.lang=state.lang==='en'?'zh':'en';

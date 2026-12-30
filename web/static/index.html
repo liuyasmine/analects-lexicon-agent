@@ -3,59 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Classical Chinese–English lexicon project focused on The Analects. Browse saved entries, source passages and Agent revisions in English or Chinese.">
+  <meta name="description" content="A Classical Chinese lexicon from The Analects, with definitions in modern Chinese and English. Compare entries, source passages and Agent revisions.">
   <title>Classical Chinese–English Lexicon · The Analects</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/static/style.css">
-  <script src="/static/app.js" defer></script>
+  <link rel="preload" href="/static/fonts/analects-brush.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/style.css?v=2">
+  <script src="/static/app.js?v=2" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Analects Lexicon Agent home"><span class="brand-mark">論</span><span><span data-i18n="brand">Analects</span><span class="brand-sub" data-i18n="brandSub">LEXICON AGENT</span></span></a>
+    <a class="brand" href="/" aria-label="Analects Lexicon Agent home"><span class="brand-mark" aria-hidden="true">論</span><span><span data-i18n="brand">Analects</span><span class="brand-sub" data-i18n="brandSub">Lexicon Agent</span></span></a>
     <div class="top-actions">
       <a href="/docs" target="_blank" rel="noopener" class="quiet-link" data-i18n="api">Tool API ↗</a>
-      <a id="language" class="small-button language-link" href="?lang=zh" lang="zh-CN">中文</a>
       <button id="refresh" class="small-button" type="button" data-i18n="refresh">Refresh runs</button>
+      <a id="language" class="small-button language-link" href="?lang=zh" lang="zh-CN">中文</a>
     </div>
   </header>
-  <main class="page">
-    <section class="intro">
-      <div><p class="eyebrow" data-i18n="welcome">Welcome to the Analects Lexicon Agent</p><h1 data-i18n="title">Classical Chinese–English Lexicon</h1><p class="intro-copy" data-i18n="subtitle">Explore lexicon entries for 30 characters in The Analects. Compare four generation methods, read Classical Chinese passages with English translations, and follow the Agent’s retrieval and revision steps.</p></div>
-      <div class="mode-label"><span class="live-dot"></span><span data-i18n="readOnly">Read-only · No model calls</span></div>
+
+  <div id="quickBar" class="quick-bar" hidden>
+    <div class="quick-inner">
+      <label><span data-i18n="quickWord">Character</span><select id="quickWord" class="quick-word"></select></label>
+      <label><span data-i18n="quickMethod">Explained by</span><select id="quickMethod"></select></label>
+      <a href="#stepWord" class="quick-top" data-i18n="backToGrid">All characters ↑</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1 data-i18n="welcome">Welcome to the Analects Lexicon</h1>
+        <p class="hero-lead" data-i18n="lead">Let’s explore Classical Chinese from more than 2,000 years ago.</p>
+        <p class="hero-copy" data-i18n="subtitle">Pick a character from The Analects, see how four AI methods explain it, and read the original passages in Chinese and English.</p>
+        <a class="start-button" href="#stepWord"><span data-i18n="start">Start exploring</span> <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="scroll">
+        <div class="verse" lang="zh-Hant"><span>學而時習之</span><span>不亦說乎</span></div>
+        <span class="seal" lang="zh-Hant" aria-hidden="true">論語</span>
+        <figcaption data-i18n="verse">“Is it not pleasant to learn with a constant perseverance and application?” The Analects, 1.1</figcaption>
+      </figure>
     </section>
-    <section class="workspace-controls" aria-label="Experiment controls">
-      <div class="dataset-stats"><strong id="targetCount">30</strong><span data-i18n="targets">target characters</span><span class="stat-separator">/</span><strong id="chapterCount">349</strong><span data-i18n="chapters">construction chapters</span></div>
-    </section>
-    <div id="error" class="error-banner" role="alert" hidden></div>
-    <div class="workspace">
-      <aside class="sidebar">
-        <section class="panel browse-panel">
-          <div class="section-heading"><h2 data-i18n="browse">Choose a character</h2><span id="gridCount" class="muted-count">30</span></div>
-          <form id="lookupForm" class="lookup-form"><label for="wordInput" class="sr-only" data-i18n="inputLabel">Enter one simplified or traditional target character</label><input id="wordInput" type="text" autocomplete="off" maxlength="8" placeholder="One character, e.g. 问"><button type="submit" id="searchButton" aria-label="Look up">↗</button></form>
-          <div id="wordGrid" class="word-grid" aria-label="Target characters"></div>
-          <p class="panel-note" id="selectionNote" data-i18n="selectionNote">30 characters sampled from 73 candidates by chapter-frequency group. Meanings still require review.</p>
-        </section>
-        <section class="sidebar-note"><span class="note-number">E1—E4</span><h3 data-i18n="whyCompare">One character. Four construction methods.</h3><p data-i18n="comparisonNote">This page reads saved experiments. Switching methods does not generate text or spend API credits.</p></section>
-      </aside>
-      <section class="main-column" aria-live="polite">
+
+    <div class="page">
+      <div id="error" class="error-banner" role="alert" hidden></div>
+
+      <section id="stepWord" class="step">
+        <div class="step-head">
+          <span class="step-number" aria-hidden="true">1</span>
+          <div><h2 data-i18n="browse">Choose a character</h2>
+          <p class="step-hint"><span data-i18n="tryHint">Not sure where to start? Try</span> <span id="suggestions" class="suggestions"></span></p></div>
+          <form id="lookupForm" class="lookup-form"><label for="wordInput" class="sr-only" data-i18n="inputLabel">Enter one simplified or traditional target character</label><input id="wordInput" type="text" autocomplete="off" maxlength="8" placeholder="Type a character, e.g. 问"><button type="submit" id="searchButton" data-i18n="query">Look up</button></form>
+        </div>
+        <div id="wordGrid" class="word-grid" aria-label="Target characters"></div>
+      </section>
+
+      <section id="stepMethod" class="step">
+        <div class="step-head">
+          <span class="step-number" aria-hidden="true">2</span>
+          <div><h2><span data-i18n="chooseMethod">Choose who explains</span> <span id="methodWord" class="inline-word"></span></h2>
+          <p class="step-hint" data-i18n="methodHint">The same character, explained in four different ways. Switch between them to compare.</p></div>
+        </div>
         <div id="methodTabs" class="method-tabs" aria-label="Construction method"></div>
-        <div class="run-toolbar"><label for="runSelect" data-i18n="run">Saved run</label><select id="runSelect" aria-label="Saved run"></select><span id="runHint" class="run-hint"></span></div>
-        <section id="entryPanel" class="panel entry-panel">
-          <div class="loading-state" data-i18n="loading">Reading saved artifacts…</div>
-        </section>
-        <section class="panel evidence-panel">
-          <div class="section-heading evidence-heading"><div><p class="eyebrow" data-i18n="evidenceEyebrow">SOURCE & CONTEXT</p><h2 data-i18n="evidence">Evidence & construction corpus</h2></div><span class="source-tag" data-i18n="sourceName">James Legge</span></div>
-          <div class="view-tabs"><button id="citedTab" type="button" class="active" data-i18n="cited">Recorded context</button><button id="corpusTab" type="button" data-i18n="corpus">Browse construction examples</button></div>
-          <p id="evidenceNotice" class="context-notice"></p><div id="evidenceList"></div>
-        </section>
-        <details class="panel trace-panel">
-          <summary class="section-heading evidence-heading"><div><p class="eyebrow" data-i18n="observability">AGENT PROCESS</p><h2 data-i18n="trace">Retrieval & revision trace</h2></div><span id="traceBadge" class="source-tag"></span></summary>
+        <div id="curatedTabs" class="curated-tabs"></div>
+      </section>
+
+      <section id="stepEntry" class="step">
+        <div class="step-head">
+          <span class="step-number" aria-hidden="true">3</span>
+          <div><h2 data-i18n="readEntry">Read the entry</h2>
+          <p class="step-hint" data-i18n="readHint">Definitions, passages from The Analects, and where each explanation came from.</p></div>
+          <div class="run-toolbar"><label for="runSelect" data-i18n="run">Saved run</label><select id="runSelect" aria-label="Saved run"></select></div>
+        </div>
+        <div aria-live="polite">
+          <section id="entryPanel" class="panel entry-panel">
+            <div class="loading-state" data-i18n="loading">Opening the lexicon…</div>
+          </section>
+        </div>
+        <details id="tracePanel" class="panel trace-panel" hidden>
+          <summary><div><h3 data-i18n="trace">How the Agent worked</h3><p class="step-hint" data-i18n="traceHint">Its first draft, the chapters it chose, and its revision</p></div></summary>
           <div id="traceContent"></div>
         </details>
-
+        <section class="panel evidence-panel">
+          <h3 data-i18n="evidence">Source passages</h3>
+          <div class="view-tabs"><button id="citedTab" type="button" class="active" data-i18n="cited">Used for this entry</button><button id="corpusTab" type="button" data-i18n="corpus">More examples</button></div>
+          <p id="evidenceNotice" class="context-notice"></p><div id="evidenceList"></div>
+        </section>
       </section>
+
+      <footer><span data-i18n="footer">English passages are by James Legge and are aligned by chapter, not word by word. Model definitions may contain errors.</span><a href="/docs" target="_blank" rel="noopener" data-i18n="apiDocs">API docs ↗</a></footer>
     </div>
-    <footer><span data-i18n="projectName">Analects Lexicon Agent</span><span data-i18n="footer">Published translations provide chapter context, not verified word alignment. Model outputs are not human-verified entries.</span><a href="/docs" target="_blank" rel="noopener" data-i18n="apiDocs">API docs ↗</a></footer>
   </main>
 </body>
 </html>
