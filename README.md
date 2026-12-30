@@ -1,12 +1,51 @@
 # Analects Lexicon Agent
 
-We build a small Classical Chinese–English lexicon from *The Analects* and James Legge's English translation. Four methods generate entries for the same 30 characters. The repository includes their saved outputs, human evaluation, and an English/Chinese web interface.
+**Explore Classical Chinese from more than 2,000 years ago.** Many characters in *The Analects* are still used today, but often with different meanings. This project uses an AI agent to build a small lexicon of the text, with definitions in modern Chinese and English.
 
-## Quick start: inspect the saved results
+We compare the agent with three simpler methods on the same 30 characters. The repository includes the code, a web interface, the saved outputs, and our human evaluation.
 
-Use Python 3.10 or newer. From the project directory, run the commands for your operating system. **The interface needs neither Ollama nor an API key.**
+**To look at the results, you only need Python.** No API key or local model is required: see [Run the project](#run-the-project).
 
-macOS or Linux:
+## Table of contents
+
+- [Interface preview](#interface-preview)
+- [Run the project](#run-the-project)
+- [How the Agent works](#how-the-agent-works)
+- [Results](#results)
+- [Repository structure](#repository-structure)
+- [Reproduce the experiment](#reproduce-the-experiment)
+- [Sources](#sources)
+
+## Interface preview
+
+Choose a character and a method, then read the entry with its source passages, in English or Chinese.
+
+<details>
+<summary><b><mark>Show interface preview</mark></b></summary>
+
+**Choose a character**
+
+![Home page with the welcome text and the grid of 30 characters](docs/images/home.png)
+
+**Choose who explains the character**
+
+![Cards for the four methods and the human-edited version](docs/images/methods.png)
+
+**Read the entry, with the chapters it cites**
+
+![The first two senses of 使 written by the Agent, with the cited chapters](docs/images/entry.png)
+
+**See how the Agent worked**
+
+![The Agent's first draft, the chapters it read, and its revision](docs/images/trace.png)
+
+</details>
+
+## Run the project
+
+You need Python 3.10 or newer. Download the repository, open a terminal in its folder, and run:
+
+**macOS or Linux**
 
 ```bash
 python3 -m venv .venv
@@ -14,7 +53,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/run_ui.py
 ```
 
-Windows PowerShell:
+**Windows PowerShell**
 
 ```powershell
 py -3 -m venv .venv
@@ -22,54 +61,87 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe scripts\run_ui.py
 ```
 
-Open the address printed in the terminal, usually `http://127.0.0.1:8000`. Search for a character, switch between the four methods, and inspect its definitions, source passages, and Agent trace. The interface only reads saved files. Press Ctrl+C in the terminal to stop it. Its local data API is documented at `/docs`.
+Then open the address printed in the terminal, usually `http://127.0.0.1:8000`. Press Ctrl+C to stop.
 
-## Run the Agent for one character
+### Run the Agent yourself (optional)
 
-Start Ollama and download `qwen3:8b` once with `ollama pull qwen3:8b`. Ollama must be running when you generate an entry. The following example runs the Agent for **君**, one of the selected targets, and saves a new timestamped directory under `outputs/qwen_agent/`.
-
-macOS or Linux:
+This step needs [Ollama](https://ollama.com). With Ollama running, download the model once, then generate an entry for one of the 30 characters, for example 君:
 
 ```bash
+ollama pull qwen3:8b
 .venv/bin/python scripts/run_qwen_agent.py --word 君 --max-revisions 1 --num-ctx 16384
 ```
 
-Windows PowerShell:
+On Windows, start the command with `.\.venv\Scripts\python.exe`. Click **Refresh runs** in the interface to see the new entry.
 
-```powershell
-.\.venv\Scripts\python.exe scripts\run_qwen_agent.py --word 君 --max-revisions 1 --num-ctx 16384
+## How the Agent works
+
+1. **Read.** The program gives Qwen the first four chapters that contain the character, and short previews of the other matches.
+2. **Draft.** Qwen writes a first entry and can ask for up to four more chapters.
+3. **Revise.** If it asked for chapters, Qwen reads them and can revise its entry once.
+4. **Check and save.** Each sense must cite a chapter that Qwen has read in full. The program saves the entry and every step.
+
+### Tools and API
+
+The Agent has two tools. Both are also available through a local HTTP API:
+
+| Tool | What it does | API address |
+| --- | --- | --- |
+| `search_corpus` | Finds the construction chapters that contain a character | `GET /api/tools/search_corpus` |
+| `get_passages` | Returns complete chapters in Chinese and English | `POST /api/tools/get_passages` |
+
+By default, the Agent calls them as Python functions, as in our main experiment. To use the API instead, keep `run_ui.py` running and add this option to the Agent command above, in a second terminal:
+
+```text
+--tools-api http://127.0.0.1:8000
 ```
 
-The model needs enough memory for a 16,384-token context. One character may still take several calls. Refresh the interface to see the new run. The same script can process all 30 targets by omitting `--word`.
+Use the address that `run_ui.py` prints. Both options send the same passages to the model. The API documentation is at `/docs` on the same address.
 
-### Let the Agent use the tools through the API
+## Results
 
-The Agent has two corpus tools: `search_corpus` finds the construction chapters that contain a character, and `get_passages` reads complete chapters. By default it calls them as Python functions. It can also call them through the project's HTTP API. Keep `run_ui.py` running in one terminal, then run this in another, using the address that the first terminal prints:
+We tested the four methods on 78 occurrences of 28 characters. The other two do not occur in the test chapters.
 
-```bash
-.venv/bin/python scripts/run_qwen_agent.py --word 君 --max-revisions 1 --num-ctx 16384 --tools-api http://127.0.0.1:8000
-```
-
-On Windows, start the command with `.\.venv\Scripts\python.exe`. The first terminal shows each request the Agent makes. Both options send the same passages to the model, and each run records which one it used under `tool_access` in `config.json`.
-
-## Study design and results
-
-We cleaned 499 bilingual chapters and froze a chapter split of 349 construction, 75 development, and 75 test chapters. Selection used only construction text and BNU reference IDs. It produced 73 eligible characters; a fixed random sample of ten from each of three frequency groups produced the 30 targets. The two-character pilot, 道 and 信, was kept separate.
-
-| Method | Generation procedure | Test examples scored 2/78 | Total points /156 |
+| Method | How it writes an entry | Fully covered (of 78) | Points (of 156) |
 | --- | --- | ---: | ---: |
-| E1 GPT-5 direct | Target character, no retrieved chapters | 61 | 128 |
-| E2 Qwen direct | Target character, no retrieved chapters | 55 | 123 |
-| E3 Qwen fixed retrieval | First eight matching construction chapters, one model call | 59 | 130 |
-| E4 Qwen Agent | Four initial chapters, optional search, at most one revision | 54 | 120 |
+| E1 GPT-5 direct | From memory, no chapters | **61** | 128 |
+| E2 Qwen direct | From memory, no chapters | 55 | 123 |
+| E3 Qwen fixed retrieval | Reads the first eight matching chapters | 59 | **130** |
+| E4 Qwen Agent | Reads four chapters, can choose up to four more and revise once | 54 | 120 |
 
-The test set contains 78 sampled occurrences across 28 characters. 舉 and 多 have no test occurrence, so their test coverage is not applicable. We jointly wrote each contextual reference meaning before scoring the generated entries. A score of 2 means clear coverage, 1 means partial or overly broad coverage, and 0 means missing or wrong coverage. The scores measure coverage of these examples, not the correctness of every proposed sense or citation. E3 has the highest total points; E1 has the most score-2 examples.
+Each example receives 2 points for clear coverage, 1 for partial coverage, and 0 if the meaning is missing or wrong. The two authors scored the entries together. The accompanying report explains the method, the errors, and the limitations.
 
-The Agent saves each request, response, search choice, retrieved chapter ID, revision, and final entry. The saved main experiment called its two corpus tools as Python functions. The same tools are available over HTTP at `/api/tools/search_corpus` and `/api/tools/get_passages`, and the Agent can use them there with `--tools-api`.
+## Repository structure
 
-## Script guide
+```text
+analects-lexicon-agent/
+├── README.md
+├── requirements.txt            # Python packages
+├── data/
+│   ├── raw/                    # Bilingual Analects and BNU workbook
+│   ├── processed/              # Cleaned and aligned chapters
+│   └── splits/                 # Chapter split and the 30 characters
+├── scripts/                    # Prepare data, run the methods, open the interface
+├── web/                        # Web interface and local API
+├── outputs/                    # Saved entries, requests, and responses
+│   ├── gpt5_direct/            # E1
+│   ├── qwen_direct/            # E2
+│   ├── qwen_fixed_retrieval/   # E3
+│   ├── qwen_agent/             # E4, with the Agent's records
+│   └── post_test_curated_e3/   # Human-edited version of E3
+├── evaluation/
+│   ├── main_30_chars/
+│   │   ├── selection/          # How the 30 characters were chosen
+│   │   ├── test/               # Test examples, reference meanings, and scores
+│   │   └── post_test/          # Review used for the human-edited version
+│   └── pilot_2_chars/          # Early trial with 道 and 信
+└── docs/images/                # Screenshots for this README
+```
 
-The saved data and results are already included. **To browse them, run only `run_ui.py`.** The other scripts are for reproducing a stage of the experiment or creating a new run. They are listed below in workflow order.
+<details>
+<summary><b>Show what each script does</b></summary>
+
+To browse the saved results, run only `run_ui.py`. The other scripts reproduce one stage of the experiment. They are listed in workflow order.
 
 | Script in `scripts/` | What it does |
 | --- | --- |
@@ -87,7 +159,26 @@ The saved data and results are already included. **To browse them, run only `run
 | `run_ui.py` | Opens the local web interface and read-only API for saved results. |
 | `experiment_paths.py` | Shares experiment names and paths across scripts and the interface. It is not run directly. |
 
-## Reproduce the four generation methods
+</details>
+
+<details>
+<summary><b>Show the run IDs used in the paper and report</b></summary>
+
+`outputs/` also contains earlier trials. The main comparison uses only these runs:
+
+| Method | Run ID |
+| --- | --- |
+| E1 | `20261228T163648_592881Z` |
+| E2 | `20261225T160701_324434Z` |
+| E3 | `20261225T161329_218391Z` |
+| E4 | `20261225T165648_928771Z` |
+
+</details>
+
+## Reproduce the experiment
+
+<details>
+<summary><b>Show the commands for all four methods</b></summary>
 
 The selected outputs are already included. Rerunning creates **new** directories and does not change the evaluated entries. Use `.venv/bin/python` below on macOS/Linux, or `.\.venv\Scripts\python.exe` on Windows. The three Qwen runs require Ollama with `qwen3:8b` and use the same requested context size.
 
@@ -105,30 +196,7 @@ E1 uses Vercel AI Gateway with the requested model `openai/gpt-5` and upstream p
 
 Each new output needs a new human review. The scripts do not assign semantic scores automatically. The saved four-method comparison is in `evaluation/main_30_chars/test/comparison.csv`, with the completed scoring sheets beside it.
 
-## Find the selected artifacts
-
-| Location | Contents |
-| --- | --- |
-| `data/raw/` | Supplied bilingual text and BNU reference workbook |
-| `data/processed/`, `data/splits/` | Cleaned chapters, frozen split, and target list |
-| `evaluation/main_30_chars/selection/` | Candidate list and selection manifest |
-| `evaluation/main_30_chars/test/` | Test examples, reference meanings, four human scoring sheets, and comparisons |
-| `evaluation/pilot_2_chars/` | Two-character development and test records |
-| `outputs/` | Saved model entries, configurations, requests, responses, and Agent traces |
-| `outputs/post_test_curated_e3/curation_v1/` | Separate human-edited display lexicon; no independent held-out score |
-| `scripts/` | Preparation, generation, evaluation, and interface commands; see the script guide above |
-| `web/` | Web page and read-only local API used by `run_ui.py` |
-
-The main comparison uses these saved run IDs. Keep them if you remove other trial outputs.
-
-| Method | Selected run ID |
-| --- | --- |
-| E1 | `20261228T163648_592881Z` |
-| E2 | `20261225T160701_324434Z` |
-| E3 | `20261225T161329_218391Z` |
-| E4 | `20261225T165648_928771Z` |
-
-The post-test human-edited E3 lexicon is for demonstration. It was changed after reviewing test errors and is not part of the four-method test comparison. The accompanying group report explains the sampling, development decisions, errors, and limitations in detail.
+</details>
 
 ## Sources
 
