@@ -42,6 +42,16 @@ Windows PowerShell:
 
 The model needs enough memory for a 16,384-token context. One character may still take several calls. Refresh the interface to see the new run. The same script can process all 30 targets by omitting `--word`.
 
+### Let the Agent use the tools through the API
+
+The Agent has two corpus tools: `search_corpus` finds the construction chapters that contain a character, and `get_passages` reads complete chapters. By default it calls them as Python functions. It can also call them through the project's HTTP API. Keep `run_ui.py` running in one terminal, then run this in another, using the address that the first terminal prints:
+
+```bash
+.venv/bin/python scripts/run_qwen_agent.py --word 君 --max-revisions 1 --num-ctx 16384 --tools-api http://127.0.0.1:8000
+```
+
+On Windows, start the command with `.\.venv\Scripts\python.exe`. The first terminal shows each request the Agent makes. Both options send the same passages to the model, and each run records which one it used under `tool_access` in `config.json`.
+
 ## Study design and results
 
 We cleaned 499 bilingual chapters and froze a chapter split of 349 construction, 75 development, and 75 test chapters. Selection used only construction text and BNU reference IDs. It produced 73 eligible characters; a fixed random sample of ten from each of three frequency groups produced the 30 targets. The two-character pilot, 道 and 信, was kept separate.
@@ -55,7 +65,7 @@ We cleaned 499 bilingual chapters and froze a chapter split of 349 construction,
 
 The test set contains 78 sampled occurrences across 28 characters. 舉 and 多 have no test occurrence, so their test coverage is not applicable. We jointly wrote each contextual reference meaning before scoring the generated entries. A score of 2 means clear coverage, 1 means partial or overly broad coverage, and 0 means missing or wrong coverage. The scores measure coverage of these examples, not the correctness of every proposed sense or citation. E3 has the highest total points; E1 has the most score-2 examples.
 
-The Agent saves each request, response, search choice, retrieved chapter ID, revision, and final entry. Its batch experiment calls Python retrieval functions. The web service separately exposes construction-corpus search and passage retrieval through HTTP endpoints at `/api/tools/search_corpus` and `/api/tools/get_passages`; the batch Agent does not call those HTTP endpoints.
+The Agent saves each request, response, search choice, retrieved chapter ID, revision, and final entry. The saved main experiment called its two corpus tools as Python functions. The same tools are available over HTTP at `/api/tools/search_corpus` and `/api/tools/get_passages`, and the Agent can use them there with `--tools-api`.
 
 ## Script guide
 
