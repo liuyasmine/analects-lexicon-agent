@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Build a separate, human-curated E3 lexicon from completed post-test review.
-
-This never changes the original model output or its held-out test scores.
-The curated lexicon has no independent held-out score on the same examples.
-"""
+"""Apply recorded human corrections to a separate E3 display lexicon."""
 
 import argparse
 import copy
@@ -39,6 +35,7 @@ def read_jsonl(path):
 
 
 def one_definition(rows):
+    """Require one bilingual definition for examples sharing a change."""
     definitions = {(row["curated_definition_zh"].strip(), row["curated_definition_en"].strip()) for row in rows}
     if len(definitions) != 1 or any(not part for pair in definitions for part in pair):
         raise ValueError(f"Conflicting or incomplete definitions: {[row['example_id'] for row in rows]}")
@@ -46,14 +43,13 @@ def one_definition(rows):
 
 
 def main():
+    """Rebuild the curated lexicon without changing the model run or scores."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--out", type=Path, default=Path("outputs/post_test_curated_e3/curation_v1"))
     args = parser.parse_args()
     root = args.root.resolve()
     out = args.out if args.out.is_absolute() else root / args.out
-    if out.exists():
-        raise FileExistsError(f"Curated output already exists: {out}")
 
     manifest = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
     paths = {
@@ -146,8 +142,9 @@ def main():
         entry["method"] = "post_test_curated_e3"
         entry["run_id"] = out.name
         entry["review_status"] = "partially_curated_post_test" if entry["word"] in changed_words else "unreviewed_original_e3"
-    out.mkdir(parents=True)
-    with (out / "lexicon.jsonl").open("x", encoding="utf-8") as stream:
+    out.mkdir(parents=True, exist_ok=True)
+    # This directory contains derived outputs; the human review CSV remains untouched.
+    with (out / "lexicon.jsonl").open("w", encoding="utf-8") as stream:
         for word in targets:
             stream.write(json.dumps(entries[word], ensure_ascii=False) + "\n")
     (out / "changes.json").write_text(json.dumps(changes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -160,7 +157,6 @@ def main():
         "model_calls": 0, "change_count": len(changes), "changed_words": sorted(changed_words),
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Created {len(targets)} curated entries with {len(changes)} distinct changes in {out}")
-    print("This human-assisted version has no independent held-out score on the original 78 examples.")
 
 
 if __name__ == "__main__":

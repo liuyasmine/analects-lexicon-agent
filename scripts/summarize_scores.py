@@ -15,6 +15,7 @@ COLUMNS = ["method", "evaluated_words", "test_occurrences", "score_2", "score_1"
 
 
 def metrics(method, rows):
+    """Count complete, partial and missing coverage for one method."""
     counts = Counter(int(row["coverage_score_0_1_2"]) for row in rows)
     n = len(rows)
     return {"method": method, "evaluated_words": len({row["word"] for row in rows}),
@@ -25,6 +26,7 @@ def metrics(method, rows):
 
 
 def main():
+    """Compare completed scoring sheets on the same reference examples."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scores", type=Path, nargs="+", required=True,
                         help="Completed scoring CSV files, one per method")
@@ -50,7 +52,7 @@ def main():
             example_id = row["example_id"]
             if example_id in reference:
                 raise ValueError(f"Duplicate occurrence: {example_id}")
-            if not row["reference_meaning_zh"].strip() or row.get("reference_status") == "pending":
+            if not row["reference_meaning_zh"].strip():
                 raise ValueError(f"Reference meaning is not ready: {example_id}")
             score = row["coverage_score_0_1_2"].strip()
             if score not in {"0", "1", "2"}:
@@ -67,21 +69,19 @@ def main():
     words = (json.loads(args.targets.read_text(encoding="utf-8"))["words"] if args.targets
              else sorted({row["word"] for row in batches[0][1]}))
     word_output = args.out.with_name(args.out.stem + "_by_word.csv")
-    if args.out.exists() or word_output.exists():
-        raise FileExistsError("A summary already exists; choose a new --out filename.")
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    with args.out.open("x", encoding="utf-8-sig", newline="") as stream:
+    # Summaries are derived from reviewed sheets and can be regenerated.
+    with args.out.open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=COLUMNS)
         writer.writeheader()
         writer.writerows(metrics(method, rows) for method, rows in batches)
-    with word_output.open("x", encoding="utf-8-sig", newline="") as stream:
+    with word_output.open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=["word"] + COLUMNS)
         writer.writeheader()
         for method, rows in batches:
             for word in words:
                 writer.writerow({"word": word, **metrics(method, [row for row in rows if row["word"] == word])})
     print(f"Created {args.out} and {word_output}")
-    print("exact_coverage = number of score-2 rows / scored occurrences; no semantic score is inferred.")
 
 
 if __name__ == "__main__":

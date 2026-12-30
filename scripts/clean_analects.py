@@ -1,14 +1,5 @@
 #!/usr/bin/env python3
-"""Reassemble the checked Gutenberg 4094 bilingual Analects TXT (Python 3.10+).
-
-Usage from the project directory: python3 scripts/clean_analects.py
-Defaults: data/raw/pg4094.txt -> data/processed, relative to project location.
-Optional --input and --out arguments can override these defaults.
-No third-party packages. Original input is never edited. No machine translation.
-Output: analects_aligned.txt, parallel_passages.jsonl, cleaning_report.json.
-Chapter IDs follow this Legge edition; they may differ from other editions.
-Structural alignment is not certification of wording or translation accuracy.
-"""
+"""Align the checked Gutenberg #4094 Chinese and English chapters."""
 import argparse
 import hashlib
 import json
@@ -33,12 +24,14 @@ BOUNDARIES = {
 
 
 def roman(text):
+    """Convert a chapter label to its integer position."""
     values = {'I':1,'V':5,'X':10,'L':50,'C':100}
     return sum(-values[c] if i+1<len(text) and values[c]<values[text[i+1]] else values[c]
                for i,c in enumerate(text))
 
 
 def chinese_number(text):
+    """Convert a Chinese chapter label to its integer position."""
     digits = dict(zip('一二三四五六七八九',range(1,10)))
     text = text.replace('廿','二十').replace('卅','三十')
     if '十' in text:
@@ -48,6 +41,7 @@ def chinese_number(text):
 
 
 def clean(data):
+    """Align chapter pairs, applying only the recorded label repairs."""
     digest = hashlib.sha256(data).hexdigest()
     if digest != SOURCE_SHA256:
         raise ValueError('This input differs from the checked Gutenberg 4094 file. '
@@ -124,6 +118,7 @@ def clean(data):
 
 
 def main():
+    """Write aligned text, JSONL passages and a cleaning audit."""
     parser = argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     project_root = Path(__file__).resolve().parent.parent
     parser.add_argument("--input", type=Path, default=project_root / "data/raw/pg4094.txt")
@@ -133,18 +128,17 @@ def main():
         rows,report = clean(args.input.read_bytes())
         names = ['analects_aligned.txt','parallel_passages.jsonl','cleaning_report.json']
         paths = [args.out/name for name in names]
-        if any(p.exists() or p.resolve()==args.input.resolve() for p in paths):
-            raise ValueError('Output exists. Choose a new --out directory to preserve previous work.')
         args.out.mkdir(parents=True,exist_ok=True)
         readable = '\n\n'.join(f"{r['passage_id']}　{r['book_title']}　第{r['chapter']}章\n"
             f"原文：{r['zh']}\n英译：{r['en']}" for r in rows)
         header = ('《论语》理雅各中英对照整理版\n'
                   '按 Gutenberg #4094 的篇章划分；只整理结构，内容待核查。\n\n')
-        with paths[0].open('x',encoding='utf-8') as f:
+        # The source hash pins the edition, so rerunning may replace derived files.
+        with paths[0].open('w',encoding='utf-8') as f:
             f.write(header+readable+'\n')
-        with paths[1].open('x',encoding='utf-8') as f:
+        with paths[1].open('w',encoding='utf-8') as f:
             f.writelines(json.dumps(r,ensure_ascii=False)+'\n' for r in rows)
-        with paths[2].open('x',encoding='utf-8') as f:
+        with paths[2].open('w',encoding='utf-8') as f:
             f.write(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
         print(f"Created {len(rows)} chapter pairs from 20 books in {args.out}")
     except (OSError,ValueError) as error:

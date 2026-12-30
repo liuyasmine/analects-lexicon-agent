@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare one joint human-annotation sheet from the fixed dev or test split.
-
-No model is called. BNU senses are exported only as candidates, not gold labels.
-Run from any directory: python3 scripts/prepare_evaluation.py
-Requires openpyxl for reading the supplied BNU .xlsx workbook.
-"""
+"""Prepare occurrence, reference-annotation and BNU candidate CSVs."""
 
 import argparse
 import csv
@@ -33,6 +28,7 @@ BNU_COLUMNS = [
 
 
 def project_path(root, value):
+    """Resolve user-supplied paths relative to the project."""
     path = Path(value)
     return path if path.is_absolute() else root / path
 
@@ -44,6 +40,7 @@ def evaluation_directory(root, split, targets_path):
 
 
 def sha256(path):
+    """Record the exact input versions used for annotation."""
     digest = hashlib.sha256()
     with path.open("rb") as stream:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
@@ -57,6 +54,7 @@ def read_jsonl(path):
 
 
 def split_occurrences(split_rows, discovery_rows, other_rows, words, split):
+    """Find target occurrences while preserving offsets in the original text."""
     split_ids = [row["passage_id"] for row in split_rows]
     discovery_ids = {row["passage_id"] for row in discovery_rows}
     other_ids = {row["passage_id"] for row in other_rows}
@@ -91,6 +89,7 @@ def split_occurrences(split_rows, discovery_rows, other_rows, words, split):
 
 
 def bnu_candidates(path, words, aliases=None):
+    """Export possible senses without treating them as gold labels."""
     try:
         from openpyxl import load_workbook
     except ImportError as error:
@@ -130,6 +129,7 @@ def bnu_candidates(path, words, aliases=None):
 
 
 def write_csv(path, columns, rows):
+    """Create a new CSV; never overwrite a human-edited sheet."""
     with path.open("x", newline="", encoding="utf-8-sig") as stream:
         writer = csv.DictWriter(stream, fieldnames=columns)
         writer.writeheader()
@@ -137,7 +137,7 @@ def write_csv(path, columns, rows):
 
 
 def sample_occurrences(occurrences, words, maximum, seed):
-    """不看模型结果，每字随机抽取至多 maximum 个词例；无上限时沿用原方法。"""
+    """Sample up to maximum occurrences per word without using model results."""
     if maximum is None:
         return occurrences
     rng = random.Random(seed)
@@ -165,6 +165,7 @@ def reference_mapping(root, targets_path, bnu_path):
 
 
 def main():
+    """Save an auditable reference sheet for joint human review."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent,
                         help="Project directory; defaults to the script's parent project")
@@ -235,10 +236,9 @@ def main():
     if set(words).intersection(aliases):
         manifest["reference_mapping_sha256"] = sha256(mapping_path)
     (output / files[3]).write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Created {len(selected)} annotation rows from {len(occurrences)} {args.split} occurrences and {len(candidates)} BNU candidate senses in {output}")
+    print(f"Saved {len(selected)} annotation rows and BNU candidates to {output}")
     if manifest["words_without_occurrences"]:
         print("No held-out occurrences (not zero scores): " + ", ".join(manifest["words_without_occurrences"]))
-    print("The BNU list is not a gold lexicon. Review each occurrence together before assigning a sense.")
 
 
 if __name__ == "__main__":

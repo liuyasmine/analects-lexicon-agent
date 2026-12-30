@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Split the Analects by chapter; run python3 scripts/split_data.py from the project root.
-
-Uses only the Python standard library. Input and output paths are relative to this project.
-The same input and configuration produce the same files. Re-running overwrites splits.
-Do not change the seed or split rules after evaluation to select a favorable test result.
-"""
+"""Create the frozen chapter split and keep duplicate chapters together."""
 
 import hashlib
 import json
@@ -118,6 +113,7 @@ def write_json(path, value):
 
 
 def main():
+    """Write discovery, dev, test and the split manifest."""
     source_bytes = INPUT.read_bytes()
     rows = [json.loads(line) for line in source_bytes.decode("utf-8").splitlines() if line.strip()]
     assigned, duplicate_groups = make_split(rows)
@@ -154,11 +150,7 @@ def main():
     })
     write_json(OUTPUT / "target_words_pilot_2.json", {"stage": "pilot_2_chars", "words": TARGET_WORDS})
 
-    print(f"Created {OUTPUT}")
-    for name, count in counts.items():
-        detail = "; ".join(f"{word}: {v['chapters']} chapters/{v['occurrences']} occurrences"
-                          for word, v in count["target_words"].items())
-        print(f"{name}: {count['chapters']} chapters; {detail}")
+    print(f"Saved chapter splits and manifest to {OUTPUT}")
 
 
 if __name__ == "__main__":

@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Join reviewed dev or test examples with a generated lexicon for human scoring.
-
-This script does not judge meanings. Pass one or more lexicon.jsonl files;
-together they must contain one entry per target word in the chosen split.
-"""
+"""Join reviewed examples with saved lexicon entries for human scoring."""
 
 import argparse
 import csv
@@ -24,11 +20,13 @@ OUTPUT_COLUMNS = [
 
 
 def project_path(root, value):
+    """Resolve a file path relative to the project."""
     path = Path(value)
     return path if path.is_absolute() else root / path
 
 
 def read_jsonl(path):
+    """Load entries or passages from a JSONL file."""
     with path.open(encoding="utf-8") as stream:
         return [json.loads(line) for line in stream if line.strip()]
 
@@ -41,7 +39,8 @@ def read_table(path):
         return list(csv.DictReader(stream))
 
 
-def read_annotations(path, include_pending=False):
+def read_annotations(path):
+    """Keep only examples with a completed contextual meaning."""
     rows = read_table(path)
     seen = set()
     for row in rows:
@@ -49,10 +48,11 @@ def read_annotations(path, include_pending=False):
         if example_id in seen:
             raise ValueError(f"Duplicate example_id: {example_id}")
         seen.add(example_id)
-    return rows if include_pending else [row for row in rows if row["meaning_zh"].strip()]
+    return [row for row in rows if row["meaning_zh"].strip()]
 
 
 def sha256(path):
+    """Check that the test inputs still match the saved manifest."""
     digest = hashlib.sha256()
     with path.open("rb") as stream:
         for block in iter(lambda: stream.read(1024 * 1024), b""):
@@ -97,6 +97,7 @@ def check_test_inputs(root, annotation_rows, evaluation=None, targets_path=None)
 
 
 def load_lexicon(paths):
+    """Combine saved entries, requiring one entry per target."""
     entries = {}
     for path in paths:
         for entry in read_jsonl(path):
@@ -114,6 +115,7 @@ def load_lexicon(paths):
 
 
 def main():
+    """Write a new scoring sheet without overwriting human judgments."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent,
                         help="Project directory; defaults to the script's parent project")
@@ -130,8 +132,6 @@ def main():
                         help="Directory containing this experiment's manifest and occurrence list")
     parser.add_argument("--annotations", type=Path,
                         help="Human reference CSV; defaults to reference_annotations.csv in --eval-dir")
-    parser.add_argument("--template", action="store_true",
-                        help="Preview layout even before reference meanings are filled; not ready for scoring")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_]+", args.method):
         parser.error("--method must contain only letters, digits, or underscores")
@@ -139,7 +139,7 @@ def main():
     targets_path = project_path(root, args.targets)
     eval_dir = project_path(root, args.eval_dir) if args.eval_dir else evaluation_directory(root, args.split, targets_path)
     source = project_path(root, args.annotations) if args.annotations else eval_dir / "reference_annotations.csv"
-    annotation_rows = read_annotations(source, include_pending=args.template)
+    annotation_rows = read_annotations(source)
     if not annotation_rows:
         raise ValueError(f"No completed {args.split} meanings in {source}")
     if args.split == "test":
@@ -149,8 +149,7 @@ def main():
     missing = {row["word"] for row in annotation_rows} - entries.keys()
     if missing:
         raise ValueError(f"No generated lexicon entry for: {', '.join(sorted(missing))}")
-    suffix = "_template" if args.template else ""
-    output = project_path(root, args.out) if args.out else eval_dir / f"scoring_{args.method}{suffix}.csv"
+    output = project_path(root, args.out) if args.out else eval_dir / f"scoring_{args.method}.csv"
     output.parent.mkdir(parents=True, exist_ok=True)
 
     with output.open("x", encoding="utf-8-sig", newline="") as stream:
@@ -180,9 +179,6 @@ def main():
                 "reviewer_notes": "",
             })
     print(f"Created {len(annotation_rows)} {args.split} scoring rows in {output}")
-    print("Human reviewers must fill matching_sense_id, coverage_score_0_1_2, and error notes.")
-    if args.template:
-        print("PREVIEW ONLY: finish the separate reference sheet, then rerun without --template before scoring.")
 
 
 if __name__ == "__main__":

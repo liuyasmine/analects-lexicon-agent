@@ -31,6 +31,7 @@ COLUMNS = ["candidate_rank", "word", "normalized_word", "discovery_chapters",
 
 
 def sha256(path):
+    """Record input versions in the selection manifest."""
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
@@ -39,11 +40,12 @@ def project_path(root, value):
 
 
 def write_json(path, value):
-    with path.open("x", encoding="utf-8") as stream:
+    with path.open("w", encoding="utf-8") as stream:
         stream.write(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
 
 
 def candidate_pool(discovery_path, reference_path):
+    """Filter construction characters using chapter counts and BNU IDs."""
     from opencc import OpenCC
     from openpyxl import load_workbook
 
@@ -129,6 +131,7 @@ def draw(records):
 
 
 def main():
+    """Save the auditable candidate pool and fixed 30-character draw."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--out", type=Path, default=Path("evaluation/main_30_chars/selection"))
@@ -140,9 +143,6 @@ def main():
     discovery = root / "data/splits/discovery.jsonl"
     reference = root / "data/raw/1113_icip_ancient_chinese_annotation_corpus.xlsx"
     files = [output / "candidates.csv", output / "manifest.json", output / "METHOD.md", targets_path]
-    if any(path.exists() for path in files):
-        raise FileExistsError("Selection artifacts already exist. Reproduce with new --out and --targets-out paths.")
-
     records, chapter_count = candidate_pool(discovery, reference)
     selected = draw(records)
     words = [record["word"] for record in selected]
@@ -173,7 +173,8 @@ def main():
     }
     output.mkdir(parents=True, exist_ok=True)
     targets_path.parent.mkdir(parents=True, exist_ok=True)
-    with files[0].open("x", newline="", encoding="utf-8-sig") as stream:
+    # The seeded draw is deterministic; reruns replace these derived artifacts.
+    with files[0].open("w", newline="", encoding="utf-8-sig") as stream:
         writer = csv.DictWriter(stream, fieldnames=COLUMNS)
         writer.writeheader()
         writer.writerows(records)
@@ -194,8 +195,7 @@ Eight chapters is a pragmatic availability threshold matched to the existing ret
 This protocol was fixed after an earlier qualitative exploration; it is not an original preregistration. The original protocol identifier, rule30_v1, is retained for provenance. See manifest.json for inputs, software versions and the selected list.
 """, encoding="utf-8"
     )
-    print(f"Selected 10 characters from each of three groups ({len(records)} candidates): {' / '.join(words)}")
-    print(f"Candidate audit: {files[0]}\nTarget list: {targets_path}")
+    print(f"Saved {len(words)} targets and selection audit to {output}")
 
 
 if __name__ == "__main__":

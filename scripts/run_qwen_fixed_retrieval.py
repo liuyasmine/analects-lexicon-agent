@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""Run the one-shot Qwen keyword-retrieval baseline on discovery passages only.
-
-For each target word, select the first eight discovery chapters containing the
-exact Chinese character, sorted by passage_id. The ranking and K are fixed
-before dev scoring. There is one retrieval and one model call per word; no
-revision, reference dictionary, dev examples, or test examples are supplied.
-"""
+"""Build Qwen entries from the first eight matching discovery chapters."""
 
 import argparse
 import hashlib
@@ -23,6 +17,7 @@ DISCOVERY = ROOT / "data/splits/discovery.jsonl"
 
 
 def load_discovery():
+    """Load construction passages and hash the evidence source."""
     raw = DISCOVERY.read_bytes()
     rows = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
     ids = set()
@@ -46,9 +41,11 @@ def retrieve(rows, word):
 
 
 def make_request(word, passages):
+    """Ask for senses supported by the fixed bilingual evidence set."""
     context = "\n\n".join(
         f"[{row['passage_id']}] 古文：{row['zh']}\n英译：{row['en']}" for row in passages
     )
+    # The translation helps interpret context but is not a word-level gold gloss.
     # English translation for reference (paper appendix)
     # Create a Classical Chinese–English dictionary entry for the target word “[target]”
     # in the Analects.
@@ -95,6 +92,7 @@ def make_request(word, passages):
 
 
 def main():
+    """Save retrieved passages, requests, responses and entries."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--word", help="Run one character instead of the full target list")
     parser.add_argument("--targets", type=Path, default=ROOT / "data/splits/target_words_main_30.json",
@@ -156,9 +154,6 @@ def main():
             }
             lexicon.write(json.dumps(record, ensure_ascii=False) + "\n")
             lexicon.flush()
-            for sense in senses:
-                print(f"  {sense['sense_id']}: {sense['definition_zh']} / {sense['definition_en']}")
-    print("Completed. Retrieved pairs and generated senses have not been manually reviewed.")
 
 
 if __name__ == "__main__":

@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Run the GPT-5 direct-generation baseline through Vercel AI Gateway.
-
-Set AI_GATEWAY_API_KEY, then explicitly select --targets or --word.
-Only target characters are supplied; no corpus or reference answers are read.
-"""
+"""Run GPT-5 direct generation through Vercel AI Gateway."""
 
 import argparse
 import hashlib
@@ -66,6 +62,7 @@ def parse_response(response, word):
 
 
 def main():
+    """Save provider requests, raw replies, usage and lexicon entries."""
     parser = argparse.ArgumentParser(description=__doc__)
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--word", help="Run only the explicitly selected character")
@@ -77,7 +74,7 @@ def main():
         parser.error("Choose --check, --word or --targets explicitly; no batch runs by default.")
     key = os.environ.get("AI_GATEWAY_API_KEY", "").strip()
     if not key:
-        parser.error("Set AI_GATEWAY_API_KEY in your environment; see docs/PROVIDERS.md for configuration.")
+        parser.error("Set AI_GATEWAY_API_KEY in your environment; see README.md for configuration.")
 
     # Catalogue lookup does not generate entries or establish available inference quota.
     models = call_gateway("/models", key)["data"]
@@ -136,8 +133,6 @@ def main():
             }
             lexicon.write(json.dumps(record, ensure_ascii=False) + "\n")
             lexicon.flush()
-            print(f"  Saved {len(senses)} proposed senses; usage: {record['usage']}")
-    print("Completed. Entries are not human-verified. Check Vercel AI Gateway logs for usage and cost.")
 
 
 if __name__ == "__main__":

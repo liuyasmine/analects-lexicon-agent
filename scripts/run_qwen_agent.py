@@ -1,21 +1,15 @@
 #!/usr/bin/env python3
-"""Run a bounded Qwen lexicon agent using discovery passages only.
-
-The agent sees four fixed bilingual chapters, proposes senses, and chooses
-which additional discovery chapters to inspect from concordance previews.
-The main experiment allows one revision. The two-revision setting is retained
-only for reproducing historical 道/信 pilot runs. At most eight full pairs are shown.
-All choices, tool results, prompts, and raw model replies are saved.
-"""
+"""Run bounded evidence selection and one revision for each target."""
 
 import argparse
 import json
 import math
-import fcntl
 import re
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+
+from filelock import FileLock
 
 from run_qwen_direct import MODEL, OPTIONS, ROOT, SYSTEM, api, save_json
 from run_qwen_fixed_retrieval import load_discovery
@@ -65,6 +59,7 @@ def get_passages(by_id, ids):
 
 
 def make_request(word, seen, previews, previous, budget):
+    """Present full chapters as evidence and previews only as search choices."""
     passages = "\n\n".join(
         f"[{row['passage_id']}] 古文：{row['zh']}\n英译：{row['en']}" for row in seen
     )
@@ -97,6 +92,7 @@ def make_request(word, seen, previews, previous, budget):
         # You must complete the entry in this round. Return an empty array in
         # next_passage_ids.
         next_instruction = "本轮必须完成词条；next_passage_ids 返回空数组。"
+    # The Chinese prompt requires bilingual senses, full-chapter citations and no external data.
     # English translation for reference (paper appendix)
     # Create a Classical Chinese–English dictionary entry for the target character
     # “[target]” in the Analects so that each sense can be traced to its source. Use
@@ -150,10 +146,10 @@ def make_request(word, seen, previews, previous, budget):
 
 
 class CitationError(ValueError):
-    pass
-
+    """A sense cites a preview or an unread chapter."""
 
 def validate_decision(entry, word, seen_ids, candidate_ids, budget):
+    """Validate structure and citation provenance, not sense accuracy."""
     if not isinstance(entry, dict) or entry.get("word") != word:
         raise ValueError(f"Invalid agent decision for {word}: target word mismatch.")
     senses = entry.get("senses")
@@ -181,6 +177,7 @@ def validate_decision(entry, word, seen_ids, candidate_ids, budget):
 
 
 def run_word(word, rows, by_id, max_revisions, output, index):
+    """Run one target, preserving every model decision and tool action."""
     initial = [row for row in sorted(rows, key=lambda item: item["passage_id"]) if word in row["zh"]][:INITIAL_K]
     if len(initial) < INITIAL_K:
         raise ValueError(f"Fewer than {INITIAL_K} discovery chapters contain {word}.")
@@ -224,7 +221,6 @@ def run_word(word, rows, by_id, max_revisions, output, index):
                 response = json.loads((output / f"{stem}_response.json").read_text())
             else:
                 save_json(output / f"{stem}_request.json", request)
-                print(f"  Step {step}: {len(seen)} full passages, {len(previews)} previews", flush=True)
                 response = api("/api/chat", request)
                 save_json(output / f"{stem}_response.json", response)
                 if not response.get("done") or response.get("done_reason") == "length":
@@ -239,7 +235,6 @@ def run_word(word, rows, by_id, max_revisions, output, index):
             except CitationError as error:
                 if retry:
                     raise
-                print(f"  {word}: checking citations again.", flush=True)
                 trace.setdefault("citation_retries", []).append({
                     "step": step, "rejected_response": f"{stem}_response.json",
                     "prompt_tokens": response.get("prompt_eval_count"),
@@ -250,6 +245,7 @@ def run_word(word, rows, by_id, max_revisions, output, index):
                 while (output / f"{stem}_request.json").exists():
                     stem += "_retry"
                 request = make_request(word, seen, previews, previous, budget)
+                # Ask for a corrected complete entry; retain the rejected draft in the trace.
                 # English translation for reference (paper appendix)
                 # If a citation fails validation, the program appends the following
                 # instruction to the prompt for that round.
@@ -283,10 +279,6 @@ def run_word(word, rows, by_id, max_revisions, output, index):
             else:
                 novel_ids.append(pid)
         next_ids = novel_ids[:budget]
-        if len(novel_ids) > budget:
-            print(f"  Search request capped from {len(novel_ids)} novel IDs to {budget}", flush=True)
-        if ignored_ids:
-            print(f"  Ignored {len(ignored_ids)} already viewed or duplicate IDs", flush=True)
         provisional_ids = sorted({
             pid for sense in decision["senses"] for pid in sense["evidence_passage_ids"]
             if pid not in seen_ids
@@ -339,6 +331,7 @@ def run_word(word, rows, by_id, max_revisions, output, index):
 
 
 def main():
+    """Start or resume a run without replacing completed entries."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--word", help="Run one character from the selected target list")
     parser.add_argument("--max-revisions", type=int, choices=(1, 2), default=1,
@@ -392,8 +385,10 @@ def main():
         save_json(output / "config.json", config)
     print(f"Run output: {output}", flush=True)
     failures = []
-    with (output / "lexicon.jsonl").open("a+" if not args.resume else "r+", encoding="utf-8") as lexicon:
-        fcntl.flock(lexicon, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    # Lock the run, including resume checks and writes, on Windows, macOS and Linux.
+    with FileLock(str(output / ".run.lock"), timeout=0), (output / "lexicon.jsonl").open(
+        "a+" if not args.resume else "r+", encoding="utf-8"
+    ) as lexicon:
         lexicon.seek(0)
         completed = [json.loads(line)["word"] for line in lexicon if line.strip()]
         if len(set(completed)) != len(completed) or not set(completed) <= set(words):
@@ -417,7 +412,6 @@ def main():
             print(f"  Saved {len(record['senses'])} senses, {len(record['evidence_passage_ids'])} full passages, {len(trace['model_calls'])} model calls", flush=True)
     if failures:
         raise SystemExit("Partial run. Retry missing characters with --resume: " + ", ".join(failures))
-    print("Completed. Evidence support and generated senses need human review.")
 
 
 if __name__ == "__main__":

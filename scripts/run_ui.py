@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Start the local lexicon UI and read-only tools API; no Ollama or API key needed."""
+"""Serve saved lexicon entries through the local UI and read-only API."""
 
 import argparse
 import errno
@@ -34,6 +34,7 @@ def open_when_ready(server, url, stopped):
 
 
 def main():
+    """Choose a free local port and optionally open the browser."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8000,
                         help="Starting port; automatically try the next if occupied (default: 8000)")
@@ -51,7 +52,6 @@ def main():
         if port != args.port:
             print(f"Port {args.port} is occupied. Using port {port} instead.", flush=True)
         print(f"Lexicon UI: {url}", flush=True)
-        print(f"Tool API docs: {url}/docs", flush=True)
         server = uvicorn.Server(uvicorn.Config(
             create_app(), host="127.0.0.1", port=port, log_level="info"
         ))

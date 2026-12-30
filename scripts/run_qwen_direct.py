@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Qwen direct-generation baseline; run python3 scripts/run_qwen_direct.py.
-
-The model sees the target character and Analects scope, but no corpus examples or gold data.
-Requires a local Ollama qwen3:8b model. The Python code uses the standard library only.
-"""
+"""Generate one Qwen lexicon entry per target without retrieved passages."""
 
 import argparse
 import json
@@ -39,6 +35,7 @@ SCHEMA = {
     "required": ["word", "senses"],
     "additionalProperties": False,
 }
+# The prompt asks for distinct senses; the JSON schema fixes the output shape.
 # English translation for reference (paper appendix)
 # You are an assistant compiling a dictionary of Classical Chinese. Follow the specified
 # JSON format, distinguish between senses, and do not invent evidence.
@@ -59,6 +56,7 @@ def save_json(path, value):
 
 def make_request(word):
     """Query each word independently, without carrying over earlier answers."""
+    # Ask for distinct Analects senses in modern Chinese and English, using no passages.
     # English translation for reference (paper appendix)
     # Create a Classical Chinese–English dictionary entry for the target word “[target]”
     # in the Analects.
@@ -107,6 +105,7 @@ def validate(entry, word):
 
 
 def main():
+    """Save requests, raw responses and a JSONL lexicon for audit."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--word", help="Run one character instead of the full target list")
     parser.add_argument("--targets", type=Path, default=ROOT / "data/splits/target_words_main_30.json",
@@ -159,9 +158,6 @@ def main():
             }
             lexicon.write(json.dumps(record, ensure_ascii=False) + "\n")
             lexicon.flush()
-            for sense in senses:
-                print(f"  {sense['sense_id']}：{sense['definition_zh']} / {sense['definition_en']}")
-    print("Completed. Generated entries have not been manually reviewed.")
 
 
 if __name__ == "__main__":
