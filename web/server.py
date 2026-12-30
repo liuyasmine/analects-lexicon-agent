@@ -1,5 +1,6 @@
 """Local UI plus read-only resource tools exposed through FastAPI."""
 
+import hashlib
 import logging
 from pathlib import Path
 
@@ -23,6 +24,7 @@ class PassageRequest(BaseModel):
 
 def create_app(root=ROOT):
     store = ProjectStore(root)
+    corpus_sha256 = hashlib.sha256((Path(root) / "data/splits/discovery.jsonl").read_bytes()).hexdigest()
     app = FastAPI(title="Analects Lexicon Agent: Data and Tool API", version="1.1.0",
                   description="Browse saved bilingual entries and Agent traces. Search and retrieve construction-set passages. Read-only; no model calls or evaluation writes.")
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
@@ -39,7 +41,8 @@ def create_app(root=ROOT):
 
     @app.get("/api/health", summary="Check service status")
     def health():
-        return {"status": "ok", "read_only": True, "model_calls_enabled": False}
+        return {"status": "ok", "read_only": True, "model_calls_enabled": False,
+                "construction_corpus_sha256": corpus_sha256}
 
     @app.get("/api/catalog", summary="List experiments, methods and saved runs")
     def catalog():
@@ -59,7 +62,7 @@ def create_app(root=ROOT):
         return checked(store.trace, word, canonical_experiment(experiment), method, run_id)
 
     @app.get("/api/tools/search_corpus", tags=["Construction corpus tools"], summary="Search construction-set passages")
-    def search_corpus(word: str, limit: int = Query(default=8, ge=1, le=8)):
+    def search_corpus(word: str, limit: int = Query(default=8, ge=1, le=349)):
         """Keyword search over discovery Chinese; returns previews and IDs, not semantic judgments."""
         logger.info("search_corpus word=%s limit=%s", word, limit)
         return checked(store.search, word, limit)
