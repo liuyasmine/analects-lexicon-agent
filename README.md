@@ -2,7 +2,7 @@
 
 **Explore Classical Chinese from more than 2,000 years ago.** Many characters in *The Analects* are still used today, but often with different meanings. This project uses an AI agent to build a small lexicon of the text, with definitions in modern Chinese and English.
 
-We compare the agent with three simpler methods on the same 30 characters. The repository includes the code, a web interface, the saved outputs, and our human evaluation.
+We compare four methods on the same 30 characters: GPT-5 and Qwen3-8B writing entries directly, Qwen3-8B with a fixed set of passages, and our Qwen3-8B agent, which chooses some of its own passages and can revise its draft. The repository includes the code, a web interface, the saved outputs, and our human evaluation.
 
 **To look at the results, you only need Python.** No API key or local model is required: see [Run the project](#run-the-project).
 
