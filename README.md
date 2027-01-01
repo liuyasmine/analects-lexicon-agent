@@ -6,18 +6,18 @@ We compare four methods on the same 30 characters: GPT-5 and Qwen3-8B writing en
 
 **Read more:** [Paper (PDF)](Paper_Classical_Chinese_Lexicon.pdf) · [Report (PDF)](Report_Classical_Chinese_Lexicon.pdf)
 
-**To browse the results in the web interface, you only need Python.** No API key or local model is required: see [Run the project](#run-the-project).
+**To browse the results in the web interface, you only need Python.** No API key or local model is required: see [Run the project](#2-run-the-project).
 
 ## Table of contents
 
- 1. [Interface preview](#interface-preview)
- 2. [Run the project](#run-the-project)
- 3. [How the Agent works](#how-the-agent-works)
- 4. [Tools and API](#tools-and-api)
- 5. [Results](#results)
- 6. [Repository structure](#repository-structure)
- 7. [Reproduce the experiment](#reproduce-the-experiment)
- 8. [Sources](#sources)
+1. [Interface preview](#1-interface-preview)
+2. [Run the project](#2-run-the-project)
+3. [How the Agent works](#3-how-the-agent-works)
+4. [Tools and API](#4-tools-and-api)
+5. [Results](#5-results)
+6. [Repository structure](#6-repository-structure)
+7. [Reproduce the experiment](#7-reproduce-the-experiment)
+8. [Sources](#8-sources)
 
 ## 1. Interface preview
 
@@ -131,6 +131,7 @@ The Agent has two tools. Both are also available through a local HTTP API:
 ```
 
 On Windows, start the command with `.\.venv\Scripts\python.exe`. If `run_ui.py` prints a different address, use that one. Both options send the same passages to the model.
+
 ## 5. Results
 
 We tested the four methods on 78 occurrences of 28 characters. The other two do not occur in the test chapters.
