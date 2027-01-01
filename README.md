@@ -24,7 +24,7 @@ We compare four methods on the same 30 characters: GPT-5 and Qwen3-8B writing en
 Choose a character and a method, then read the entry with its source passages, in English or Chinese.
 
 <details>
-<summary><b><mark>Show interface preview</mark></b></summary>
+<summary><b><mark>Click to show interface preview</mark></b></summary>
 
 **Choose a character**
 
