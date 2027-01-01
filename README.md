@@ -67,14 +67,37 @@ Then open the address printed in the terminal, usually `http://127.0.0.1:8000`. 
 
 ### Run the Agent yourself (optional)
 
-This step needs [Ollama](https://ollama.com). With Ollama running, download the model once, then generate an entry for one of the 30 characters, for example 君:
+You can skip this step if you only want to browse the saved results. It needs Ollama and a model of about 5 GB.
+
+**1. Install Ollama.** Download it from [ollama.com/download](https://ollama.com/download), install it, and open it. Then reopen the terminal and check that it works:
+
+```bash
+ollama --version
+```
+
+If you see `could not connect to a running Ollama instance`, open the Ollama app, or run `ollama serve` in another terminal.
+
+**2. Download the model once.**
 
 ```bash
 ollama pull qwen3:8b
+```
+
+**3. Run the Agent** for one of the 30 characters, for example 君.
+
+macOS or Linux:
+
+```bash
 .venv/bin/python scripts/run_qwen_agent.py --word 君 --max-revisions 1 --num-ctx 16384
 ```
 
-On Windows, start the command with `.\.venv\Scripts\python.exe`. Click **Refresh runs** in the interface to see the new entry.
+Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_qwen_agent.py --word 君 --max-revisions 1 --num-ctx 16384
+```
+
+When you see `Saved ... senses`, click **Refresh runs** in the interface to see the new entry.
 
 ## How the Agent works
 
