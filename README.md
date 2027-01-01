@@ -10,17 +10,16 @@ We compare four methods on the same 30 characters: GPT-5 and Qwen3-8B writing en
 
 ## Table of contents
 
-- [Interface preview](#interface-preview)
-- [Run the project](#run-the-project)
-  - [Run the Agent yourself](#run-the-agent-yourself-optional)
-- [How the Agent works](#how-the-agent-works)
-  - [Tools and API](#tools-and-api)
-- [Results](#results)
-- [Repository structure](#repository-structure)
-- [Reproduce the experiment](#reproduce-the-experiment)
-- [Sources](#sources)
+ 1. [Interface preview](#interface-preview)
+ 2. [Run the project](#run-the-project)
+ 3. [How the Agent works](#how-the-agent-works)
+ 4. [Tools and API](#tools-and-api)
+ 5. [Results](#results)
+ 6. [Repository structure](#repository-structure)
+ 7. [Reproduce the experiment](#reproduce-the-experiment)
+ 8. [Sources](#sources)
 
-## Interface preview
+## 1. Interface preview
 
 Choose a character and a method, then read the entry with its source passages, in English or Chinese.
 
@@ -45,7 +44,7 @@ Choose a character and a method, then read the entry with its source passages, i
 
 </details>
 
-## Run the project
+## 2. Run the project
 
 You need Python **3.10 or newer**. Download the repository, open a terminal in its folder, and run:
 
@@ -107,14 +106,14 @@ Windows PowerShell:
 
 The files are in a new folder with the same timestamp, under `outputs/qwen_agent/`.
 
-## How the Agent works
+## 3. How the Agent works
 
 1. **Read.** The program gives Qwen the first four chapters that contain the character, and short previews of the other matches.
 2. **Draft.** Qwen writes a first entry and can ask for up to four more chapters.
 3. **Revise.** If it asked for chapters, Qwen reads them and can revise its entry once.
 4. **Check and save.** Each sense must cite a chapter that Qwen has read in full. The program saves the entry and every step.
 
-### Tools and API
+## 4. Tools and API
 
 The Agent has two tools. Both are also available through a local HTTP API:
 
@@ -132,7 +131,7 @@ The Agent has two tools. Both are also available through a local HTTP API:
 ```
 
 On Windows, start the command with `.\.venv\Scripts\python.exe`. If `run_ui.py` prints a different address, use that one. Both options send the same passages to the model.
-## Results
+## 5. Results
 
 We tested the four methods on 78 occurrences of 28 characters. The other two do not occur in the test chapters.
 
@@ -145,7 +144,7 @@ We tested the four methods on 78 occurrences of 28 characters. The other two do 
 
 Each example receives 2 points for clear coverage, 1 for partial coverage, and 0 if the meaning is missing or wrong. The two authors scored the entries together. The accompanying report explains the method, the errors, and the limitations.
 
-## Repository structure
+## 6. Repository structure
 
 ```text
 analects-lexicon-agent/
@@ -211,7 +210,7 @@ To browse the saved results, run only `run_ui.py`. The other scripts reproduce o
 
 </details>
 
-## Reproduce the experiment
+## 7. Reproduce the experiment
 
 <details>
 <summary><b>Show the commands for all four methods</b></summary>
@@ -234,7 +233,7 @@ Each new output needs a new human review. The scripts do not assign semantic sco
 
 </details>
 
-## Sources
+## 8. Sources
 
 - *The Analects*, translated by James Legge, [Project Gutenberg ebook 4094](https://www.gutenberg.org/ebooks/4094).
 - Beijing Normal University, *Ancient Chinese Corpus with Word Sense Annotation*. The supplied workbook is in `data/raw/` and was used for selection metadata and human reference review, not given to the generation models.
