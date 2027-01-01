@@ -12,7 +12,7 @@
   },
   "input_sha256": {
     "scoring_qwen_fixed_retrieval.csv": "ef3383003d2f12e48be0050f6363851d978dfa4264f4a1f240367b86c0735bc3",
-    "reference_annotations.csv": "749d2200f9f1e47316ec8a9a7068007c4bb5866f2a425c1363e3b026595e0d66",
+    "reference_annotations.csv": "0063f1fac60a847bc2412fcb5ec98983cae805c398c388019ca614b3baf46a79",
     "base_lexicon.jsonl": "64d3c390d5e1e81b03b119cd4e33151cdd68fbc51fd7407b053ab987e8603a9f"
   },
   "evaluation_boundary": "The original E3 lexicon and its 78-row test scores are frozen. Any curated lexicon made from these test examples is a separate human-assisted resource and must not be rescored on the same 78 examples as a held-out result.",
@@ -26,7 +26,7 @@
       "scoring_qwen_agent_1rev.csv": "e225e4f82b31151c34d7f66e1b30d84d581ee876c8dd1922ef56d4a41d38e7cc"
     },
     "new_file_sha256": {
-      "reference_annotations.csv": "749d2200f9f1e47316ec8a9a7068007c4bb5866f2a425c1363e3b026595e0d66",
+      "reference_annotations.csv": "0063f1fac60a847bc2412fcb5ec98983cae805c398c388019ca614b3baf46a79",
       "scoring_qwen_direct.csv": "69df4767afee97ab080cbd3a1836c2926cb36e1b6f4fecb4c20f93bf7399597e",
       "scoring_qwen_fixed_retrieval.csv": "ef3383003d2f12e48be0050f6363851d978dfa4264f4a1f240367b86c0735bc3",
       "scoring_qwen_agent_1rev.csv": "b7bb69f5d4c9bb1d25673c5f106146a663caeaed0c2c96ed6385ba6bc82b8adf"
