@@ -96,6 +96,7 @@ Windows PowerShell:
 ```powershell
 .\.venv\Scripts\python.exe scripts\run_qwen_agent.py --word 君 --max-revisions 1 --num-ctx 16384
 ```
+
 **👀 See your new entry.** When the terminal shows `Saved ... senses`:
 
 1. Click **Refresh runs** at the top right of the interface.
@@ -120,14 +121,15 @@ The Agent has two tools. Both are also available through a local HTTP API:
 | `search_corpus` | Finds the construction chapters that contain a character | `GET /api/tools/search_corpus` |
 | `get_passages` | Returns complete chapters in Chinese and English | `POST /api/tools/get_passages` |
 
-By default, the Agent calls them as Python functions, as in our main experiment. To use the API instead, keep `run_ui.py` running and add this option to the Agent command above, in a second terminal:
+**Try the API in the browser.** With `run_ui.py` running, click **Tool API** at the top right of the interface. Open `search_corpus`, click **Try it out**, enter a character such as 君, and click **Execute**.
 
-```text
---tools-api http://127.0.0.1:8000
+**Let the Agent use the API (optional).** By default, the Agent calls the tools as Python functions, as in our main experiment. To use the API instead, keep `run_ui.py` running and run this in a second terminal:
+
+```bash
+.venv/bin/python scripts/run_qwen_agent.py --word 君 --max-revisions 1 --num-ctx 16384 --tools-api http://127.0.0.1:8000
 ```
 
-Use the address that `run_ui.py` prints. Both options send the same passages to the model. The API documentation is at `/docs` on the same address.
-
+On Windows, start the command with `.\.venv\Scripts\python.exe`. If `run_ui.py` prints a different address, use that one. Both options send the same passages to the model.
 ## Results
 
 We tested the four methods on 78 occurrences of 28 characters. The other two do not occur in the test chapters.
