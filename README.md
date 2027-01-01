@@ -4,7 +4,9 @@
 
 We compare four methods on the same 30 characters: GPT-5 and Qwen3-8B writing entries directly, Qwen3-8B with a fixed set of passages, and our Qwen3-8B agent, which chooses some of its own passages and can revise its draft. The repository includes the code, a web interface, the saved outputs, and our human evaluation.
 
-**To look at the results, you only need Python.** No API key or local model is required: see [Run the project](#run-the-project).
+**Read more:** [Paper (PDF)](Paper_Classical_Chinese_Lexicon.pdf) · [Report (PDF)](Report_Classical_Chinese_Lexicon.pdf)
+
+**To browse the results in the web interface, you only need Python.** No API key or local model is required: see [Run the project](#run-the-project).
 
 ## Table of contents
 
@@ -116,6 +118,8 @@ Each example receives 2 points for clear coverage, 1 for partial coverage, and 0
 ```text
 analects-lexicon-agent/
 ├── README.md
+├── Paper_Classical_Chinese_Lexicon.pdf
+├── Report_Classical_Chinese_Lexicon.pdf
 ├── requirements.txt            # Python packages
 ├── data/
 │   ├── raw/                    # Bilingual Analects and BNU workbook
