@@ -45,7 +45,7 @@ Choose a character and a method, then read the entry with its source passages, i
 
 ## Run the project
 
-You need Python 3.10 or newer. Download the repository, open a terminal in its folder, and run:
+You need Python **3.10 or newer**. Download the repository, open a terminal in its folder, and run:
 
 **macOS or Linux**
 
