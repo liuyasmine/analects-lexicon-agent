@@ -96,8 +96,7 @@ Windows PowerShell:
 ```powershell
 .\.venv\Scripts\python.exe scripts\run_qwen_agent.py --word 君 --max-revisions 1 --num-ctx 16384
 ```
-
-When you see `Saved ... senses`, click **Refresh runs** in the interface to see the new entry.
+When you see `Saved ... senses`, the new entry is in a new timestamped folder under `outputs/qwen_agent/`. Click **Refresh runs** in the interface to see it.
 
 ## How the Agent works
 
