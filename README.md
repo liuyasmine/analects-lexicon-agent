@@ -12,7 +12,9 @@ We compare four methods on the same 30 characters: GPT-5 and Qwen3-8B writing en
 
 - [Interface preview](#interface-preview)
 - [Run the project](#run-the-project)
+  - [Run the Agent yourself](#run-the-agent-yourself-optional)
 - [How the Agent works](#how-the-agent-works)
+  - [Tools and API](#tools-and-api)
 - [Results](#results)
 - [Repository structure](#repository-structure)
 - [Reproduce the experiment](#reproduce-the-experiment)
